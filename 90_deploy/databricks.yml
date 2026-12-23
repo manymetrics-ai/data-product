@@ -1,0 +1,53 @@
+# Declarative Automation Bundle of the data-product repository.
+# Deploy from this folder:  databricks bundle deploy -t dev
+bundle:
+  name: data_product
+
+sync:
+  paths:
+    - ../10_products
+
+variables:
+  catalog:
+    description: Unity Catalog catalog of the target
+  schema:
+    description: Schema that holds the landing Volume
+  landing_volume:
+    description: Landing Volume (files as downloaded, before bronze)
+
+resources:
+  jobs:
+    graduate_employability_ingest:
+      name: graduate_employability_ingest
+      description: Downloads the public sources of graduate_employability into the landing Volume.
+      tasks:
+        - task_key: ingest_sources
+          environment_key: default
+          spark_python_task:
+            python_file: ../10_products/graduate_employability/ingest/ingest_sources.py
+            parameters:
+              - --sources
+              - ${workspace.file_path}/10_products/graduate_employability/ingest/sources.yaml
+              - --landing
+              - /Volumes/${var.catalog}/${var.schema}/${var.landing_volume}
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "2"
+            dependencies:
+              - pyyaml
+              - requests
+      schedule:
+        quartz_cron_expression: "0 0 7 ? * MON"   # every Monday 07:00
+        timezone_id: Europe/Madrid
+        pause_status: PAUSED                       # switched on after the first manual run
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      # Test objects created in story DF-9. Final names are set before production.
+      catalog: workspace
+      schema: prueba
+      landing_volume: llegada

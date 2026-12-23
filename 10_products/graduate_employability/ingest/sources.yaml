@@ -1,0 +1,50 @@
+# Sources of graduate_employability. Verified by API on 2026-12-23 (story DF-8 and DF-11).
+sources:
+  - source_name: ine_epa_employment_rate_quarterly
+    publisher: INE
+    role: current_data
+    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/67562?nult=12
+    format: json
+    licence: CC BY 4.0
+    citation: "Fuente: INE"
+    enabled: true
+  - source_name: ine_epa_unemployment_rate_quarterly
+    publisher: INE
+    role: current_data
+    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/67576?nult=12
+    format: json
+    licence: CC BY 4.0
+    citation: "Fuente: INE"
+    enabled: true
+  - source_name: ine_epa_activity_rate_by_field
+    publisher: INE
+    role: detail_by_field
+    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65607?nult=5
+    format: json
+    licence: CC BY 4.0
+    citation: "Fuente: INE"
+    enabled: true
+  - source_name: ine_epa_unemployment_rate_by_field
+    publisher: INE
+    role: detail_by_field
+    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65618?nult=5
+    format: json
+    licence: CC BY 4.0
+    citation: "Fuente: INE"
+    enabled: true
+  - source_name: eurostat_recent_graduates_employment
+    publisher: Eurostat
+    role: eu_comparison
+    url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_24?geo=ES&geo=EU27_2020&sex=T&age=Y20-34&lang=en
+    format: json
+    licence: Eurostat reuse policy, acknowledgement required
+    citation: "Source: Eurostat"
+    enabled: true
+  - source_name: siiu_graduate_affiliation
+    publisher: Ministerio de Ciencia, Innovación y Universidades
+    role: complement
+    url: null            # PC-Axis download address to be confirmed
+    format: px
+    licence: Reuse citing the source, without distorting the information
+    citation: "Origen de los datos: Ministerio de Ciencia, Innovación y Universidades"
+    enabled: false
