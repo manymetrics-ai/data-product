@@ -9,7 +9,6 @@ The landing Volume is not bronze: files are kept untouched for the pipeline to v
 import argparse
 import hashlib
 import json
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -62,4 +61,8 @@ if __name__ == "__main__":
     parser.add_argument("--sources", required=True)
     parser.add_argument("--landing", required=True, help="/Volumes/<catalog>/<schema>/<volume>")
     args = parser.parse_args()
-    sys.exit(1 if run(args.sources, args.landing) else 0)
+    failed = run(args.sources, args.landing)
+    if failed:
+        # Fail the task only when a source could not be downloaded; never call sys.exit(0)
+        raise RuntimeError(f"{failed} source(s) failed; see the lines marked FAIL above")
+    print("All enabled sources downloaded.")
