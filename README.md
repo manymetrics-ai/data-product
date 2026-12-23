@@ -1,10 +1,10 @@
 # data-product
 
+[Versión en español](README_ES.md)
+
 Open data products built on Databricks Free Edition, with data contracts, quality gates before bronze, governance as code and metric views.
 
 > **Prototype.** This repository is a public prototype by manymetrics.ai. It uses only public, aggregated statistics. It is not an official statistic and it is not affiliated with any of the data publishers listed below.
-
-[Versión en español](README.es.md)
 
 ## Products
 
@@ -47,3 +47,7 @@ SIIU follows each graduating cohort for four years, so it always lags. It is alw
 
 - Data contracts: Open Data Contract Standard (ODCS) v3.
 - Product cards: Open Data Product Standard (ODPS).
+
+## Licence
+
+Code and documentation in this repository: [MIT](LICENSE). The data keep the licence of each source, listed above.
