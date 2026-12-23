@@ -40,6 +40,7 @@ SIIU sigue a cada promoción durante cuatro años, así que siempre va con retra
 | `00_policies` | Convención de nombres, política de esquema y las diez dimensiones que declara cada ficha |
 | `01_glossary` | Glosario común (inglés y español) para todos los productos |
 | `02_ai_inventory` | Sistemas de IA de los prototipos con su clasificación de riesgo |
+| `03_project` | Backlog, cronograma (Gantt) y avance de cada producto |
 | `10_products` | Una carpeta por producto: ficha (ODPS), contratos (ODCS), pipelines y metric views |
 | `90_deploy` | Declarative Automation Bundles y comprobaciones de la CI |
 

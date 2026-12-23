@@ -40,6 +40,7 @@ SIIU follows each graduating cohort for four years, so it always lags. It is alw
 | `00_policies` | Naming convention, schema policy and the ten dimensions every product card must declare |
 | `01_glossary` | Shared glossary (English and Spanish) used by every product |
 | `02_ai_inventory` | AI systems used in the prototypes, with their risk classification |
+| `03_project` | Backlog, schedule (Gantt) and progress of each product |
 | `10_products` | One folder per data product: product card (ODPS), contracts (ODCS), pipelines and metric views |
 | `90_deploy` | Declarative Automation Bundles and the CI checks |
 
