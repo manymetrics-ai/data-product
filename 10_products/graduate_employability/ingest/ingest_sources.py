@@ -2,7 +2,7 @@
 
 Each run writes, per source:
   <landing>/<source_name>/<run_date>/data.<format>
-  <landing>/<source_name>/<run_date>/_manifest.json  (source, url, licence, citation,
+  <landing>/<source_name>/<run_date>/manifest.json  (source, url, licence, citation,
                                                        extracted_at, http_status, bytes, sha256)
 The landing Volume is not bronze: files are kept untouched for the pipeline to validate.
 """
@@ -50,7 +50,7 @@ def run(sources_file: str, landing: str, timeout: int = 60) -> int:
             "sha256": hashlib.sha256(body).hexdigest() if ok else None,
             "ok": ok,
         }
-        (target / "_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+        (target / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
         print(f"{'ok' if ok else 'FAIL'} {name}: status={status} bytes={len(body)}")
         failures += 0 if ok else 1
     return failures

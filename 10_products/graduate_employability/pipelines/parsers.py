@@ -5,6 +5,14 @@ parse_eurostat: Eurostat JSON-stat 2.0 dataset.
 Every row keeps the raw value; checks are applied later by the pipeline rules.
 """
 import json
+from datetime import datetime, timezone
+
+
+def _ms_to_date(ms):
+    """INE dates come as epoch milliseconds; keep only the date (UTC)."""
+    if ms is None:
+        return None
+    return datetime.fromtimestamp(ms / 1000, tz=timezone.utc).date()
 
 
 def parse_ine(text: str, source_name: str) -> list[dict]:
@@ -17,12 +25,12 @@ def parse_ine(text: str, source_name: str) -> list[dict]:
                 "series_name": series.get("Nombre"),
                 "unit_code": str(series.get("FK_Unidad")) if series.get("FK_Unidad") is not None else None,
                 "scale_code": str(series.get("FK_Escala")) if series.get("FK_Escala") is not None else None,
-                "year": point.get("Anyo"),
+                "year_code": str(point.get("Anyo")) if point.get("Anyo") is not None else None,
                 "period_code": str(point.get("FK_Periodo")) if point.get("FK_Periodo") is not None else None,
-                "period_start_ms": point.get("Fecha"),
+                "period_start_date": _ms_to_date(point.get("Fecha")),
                 "data_type_code": str(point.get("FK_TipoDato")) if point.get("FK_TipoDato") is not None else None,
-                "value": float(point["Valor"]) if point.get("Valor") is not None else None,
-                "is_secret": bool(point.get("Secreto", False)),
+                "value_pct": float(point["Valor"]) if point.get("Valor") is not None else None,
+                "secret_flag": bool(point.get("Secreto", False)),
             })
     return rows
 
@@ -53,7 +61,7 @@ def parse_eurostat(text: str, source_name: str) -> list[dict]:
             "age_code": coords.get("age"),
             "duration_code": coords.get("duration"),
             "unit_code": coords.get("unit"),
-            "value": float(value) if value is not None else None,
+            "value_pct": float(value) if value is not None else None,
             "status_code": status.get(key),
         })
     return rows

@@ -1,4 +1,5 @@
-# Naming convention (confirmed by the owner on 2026-12-23)
+# Naming convention (confirmed by the owner on 2026-12-23).
+# Applies to every layer: bronze, silver, gold and quarantine.
 language: en
 case: snake_case            # lowercase letters, digits and underscores
 pattern: "^[a-z][a-z0-9_]*$"
@@ -13,7 +14,12 @@ column_suffixes:            # every gold column ends with what it holds
   _cnt: count
   _amt: amount in euros
   _id: surrogate or technical key
+  _flag: true or false
 column_exceptions:          # technical columns allowed without suffix
   - source_name
   - source_url
   - extracted_at
+layer_table_prefixes:       # bronze, silver and quarantine tables start with their layer
+  bronze_: bronze
+  silver_: silver
+  quarantine_: quarantine
