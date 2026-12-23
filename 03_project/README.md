@@ -8,9 +8,9 @@ Last update: 2026-12-23. Effort is estimated in hours; a story is done when its 
 
 | Product | Done | Total | Progress |
 |---|---|---|---|
-| graduate_employability | 22 h (stories 1 to 4) | 74 h | 30 % |
+| graduate_employability | 28 h (stories 1 to 5) | 74 h | 38 % |
 | Insurance Data Product (planned) | 0 h | 45 h | 0 % |
-| All | 22 h | 119 h | 18 % |
+| All | 28 h | 119 h | 24 % |
 
 ## graduate_employability
 
@@ -26,7 +26,7 @@ gantt
   3 Repository and CI         :done, t3, 2026-12-23, 1d
   section E2 Ingestion
   4 Download sources          :done, t4, 2026-12-23, 1d
-  5 Pipeline with expectations :t5, 2026-12-28, 2d
+  5 Pipeline with expectations :done, t5, 2026-12-23, 1d
   6 Dimensions                :t6, 2027-01-02, 1d
   section E3 Contract
   7 Source contracts          :t7, 2027-01-03, 1d
@@ -52,7 +52,7 @@ gantt
 | 2 | E1 | Test catalogs, bundles, file upload and service principals in the workspace | Tests documented | 4 | 26/12 | Done 23/12 |
 | 3 | E1 | Repository with READMEs, glossary, policies and CI | CI runs on every pull request | 8 | 27/12 | Done 23/12 |
 | 4 | E2 | Download INE, Eurostat and SIIU into the landing Volume automatically | Files with source and extraction date | 6 | 29/12 | Done 23/12 (SIIU pending its download address) |
-| 5 | E2 | Pipeline with expectations and quarantine before bronze | Failing rows in quarantine with their reason | 6 | 31/12 | To do |
+| 5 | E2 | Pipeline with expectations and quarantine before bronze | Failing rows in quarantine with their reason | 6 | 31/12 | Done 23/12 |
 | 6 | E2 | Education, degree and territory dimensions | Every level and field in the facts has a match | 8 | 02/01 | To do |
 | 7 | E3 | One contract per source | Contracts valid against the ODCS JSON Schema | 3 | 03/01 | To do |
 | 8 | E3 | Output contracts and ODPS card with the ten dimensions | CI validates contract and card | 4 | 03/01 | To do |

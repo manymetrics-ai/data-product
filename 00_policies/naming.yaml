@@ -1,5 +1,5 @@
 # Naming convention (confirmed by the owner on 2026-12-23).
-# Applies to every layer: bronze, silver, gold and quarantine.
+# Applies to every data product and every layer: bronze, silver, gold and quarantine.
 language: en
 case: snake_case            # lowercase letters, digits and underscores
 pattern: "^[a-z][a-z0-9_]*$"
