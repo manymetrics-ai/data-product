@@ -1,0 +1,7 @@
+# Schema policy: checked in CI and applied as Unity Catalog metadata
+table:
+  required: [description, owner]
+  required_tags: [product, layer, source, licence, classification]
+gold_column:
+  required: [description, glossary_term]
+classification_values: [public, internal, confidential]

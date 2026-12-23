@@ -1,0 +1,14 @@
+# The ten dimensions every product card (odps.yaml) must declare, with evidence
+dimensions:
+  d1_business_value: Business Value
+  d2_ownership: Ownership
+  d3_data_architecture: Data Architecture
+  d4_data_quality: Data Quality
+  d5_data_ai_governance: Data and AI Governance
+  d6_metadata_semantics: Metadata & Semantics
+  d7_contracts_interoperability: Contracts & Interoperability
+  d8_security_privacy: Security & Privacy
+  d9_operations_performance: Operations & Performance
+  ar_ai_readiness: AI Readiness
+required_fields_per_dimension: [status, evidence]
+status_values: [pending, partial, met]

@@ -1,0 +1,19 @@
+# Naming convention (confirmed by the owner on 2026-12-23)
+language: en
+case: snake_case            # lowercase letters, digits and underscores
+pattern: "^[a-z][a-z0-9_]*$"
+gold_table_prefixes:        # every gold table starts with its role
+  dim_: dimension
+  fct_: fact
+column_suffixes:            # every gold column ends with what it holds
+  _code: code from a standard classification
+  _name: label
+  _date: date or period start date
+  _pct: percentage (0 to 100)
+  _cnt: count
+  _amt: amount in euros
+  _id: surrogate or technical key
+column_exceptions:          # technical columns allowed without suffix
+  - source_name
+  - source_url
+  - extracted_at

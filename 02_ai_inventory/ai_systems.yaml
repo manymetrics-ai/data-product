@@ -1,0 +1,10 @@
+# AI systems used in the prototypes
+systems:
+  - id: genie_graduate_employability
+    product: graduate_employability
+    type: natural language questions over metric views (Databricks Genie)
+    purpose: let users ask questions about public, aggregated labour statistics
+    data: public aggregated statistics only; no personal data
+    human_oversight: test question set reviewed before publication
+    risk_classification: pending   # to be set by the owner
+    status: planned

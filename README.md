@@ -1,0 +1,49 @@
+# data-product
+
+Open data products built on Databricks Free Edition, with data contracts, quality gates before bronze, governance as code and metric views.
+
+> **Prototype.** This repository is a public prototype by manymetrics.ai. It uses only public, aggregated statistics. It is not an official statistic and it is not affiliated with any of the data publishers listed below.
+
+[Versión en español](README.es.md)
+
+## Products
+
+| Folder | Product | Question it answers | Status |
+|---|---|---|---|
+| `10_products/graduate_employability` | Graduate employability | How do people with higher education fare in the labour market in Spain, by education level and field, and how does Spain compare with the EU? | In progress (first wave) |
+
+## Data sources
+
+Every figure is shown next to its reference period.
+
+| Source | Role | Access | Licence and citation |
+|---|---|---|---|
+| INE, Labour Force Survey (EPA), quarterly tables 67562 and 67576 | Current data | INE API | CC BY 4.0. "Source: INE" |
+| INE, EPA sub-sample variables, tables 65607 and 65618 | Detail by field of education | INE API | CC BY 4.0. "Source: INE" |
+| Eurostat, `edat_lfse_24` | EU comparison | Eurostat API | Reuse allowed with acknowledgement. "Source: Eurostat" |
+| Ministry of Science, Innovation and Universities, SIIU graduate Social Security affiliation | Complement, by degree | Download address (PC-Axis) | Reuse allowed citing "Origen de los datos: Ministerio de Ciencia, Innovación y Universidades" |
+
+SIIU follows each graduating cohort for four years, so it always lags. It is always labelled with its cohort (currently 2019-2020, followed until 2024) and never shown as current data.
+
+## How it is built
+
+1. A scheduled job in Databricks calls the public APIs and stores the raw response in a landing Volume.
+2. A pipeline reads the Volume and applies the source contract as expectations. Rows that fail go to quarantine with the reason; rows that pass go to bronze.
+3. Silver cleans and normalises. Gold is a star schema.
+4. Metric views define each figure once. They feed an AI/BI dashboard and a Genie space.
+5. Every pull request runs the checks in `90_deploy/ci`: naming convention, glossary, data contracts and the ten dimensions of each product card.
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `00_policies` | Naming convention, schema policy and the ten dimensions every product card must declare |
+| `01_glossary` | Shared glossary (English and Spanish) used by every product |
+| `02_ai_inventory` | AI systems used in the prototypes, with their risk classification |
+| `10_products` | One folder per data product: product card (ODPS), contracts (ODCS), pipelines and metric views |
+| `90_deploy` | Declarative Automation Bundles and the CI checks |
+
+## Standards
+
+- Data contracts: Open Data Contract Standard (ODCS) v3.
+- Product cards: Open Data Product Standard (ODPS).

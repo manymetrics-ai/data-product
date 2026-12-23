@@ -1,0 +1,35 @@
+# Product card in Open Data Product Standard (ODPS) format.
+# The ten dimensions are declared as custom properties, each with status and evidence.
+apiVersion: v1.0.0
+kind: DataProduct
+id: graduate_employability
+name: graduate_employability
+version: 0.1.0
+status: draft
+description:
+  purpose: >-
+    Labour market outcomes of people with higher education in Spain,
+    by education level and field of education, compared with the EU.
+team:
+  name: manymetrics.ai
+customProperties:
+  - property: d1_business_value
+    value: {status: partial, evidence: "Use cases defined in the product note"}
+  - property: d2_ownership
+    value: {status: met, evidence: "Single owner: manymetrics.ai"}
+  - property: d3_data_architecture
+    value: {status: partial, evidence: "Landing Volume, bronze, silver, gold star schema"}
+  - property: d4_data_quality
+    value: {status: pending, evidence: "Expectations generated from source contracts (story DF-12)"}
+  - property: d5_data_ai_governance
+    value: {status: partial, evidence: "00_policies and 02_ai_inventory"}
+  - property: d6_metadata_semantics
+    value: {status: partial, evidence: "Shared glossary in 01_glossary"}
+  - property: d7_contracts_interoperability
+    value: {status: pending, evidence: "ODCS contract per source (story DF-14)"}
+  - property: d8_security_privacy
+    value: {status: met, evidence: "Public aggregated data only, no personal data"}
+  - property: d9_operations_performance
+    value: {status: pending, evidence: "Freshness checks against the publication calendar"}
+  - property: ar_ai_readiness
+    value: {status: pending, evidence: "Genie space with a reviewed test question set"}
