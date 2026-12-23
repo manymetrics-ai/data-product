@@ -30,6 +30,11 @@ resources:
               - ${workspace.file_path}/10_products/graduate_employability/ingest/sources.yaml
               - --landing
               - /Volumes/${var.catalog}/${var.schema}/${var.landing_volume}
+        - task_key: refresh_bronze
+          depends_on:
+            - task_key: ingest_sources
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.graduate_employability_bronze.id}
       environments:
         - environment_key: default
           spec:
@@ -41,6 +46,20 @@ resources:
         quartz_cron_expression: "0 0 7 ? * MON"   # every Monday 07:00
         timezone_id: Europe/Madrid
         pause_status: PAUSED                       # switched on after the first manual run
+
+  pipelines:
+    graduate_employability_bronze:
+      name: graduate_employability_bronze
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      root_path: ../10_products/graduate_employability/pipelines
+      libraries:
+        - file:
+            path: ../10_products/graduate_employability/pipelines/bronze.py
+      configuration:
+        landing_path: /Volumes/${var.catalog}/${var.schema}/${var.landing_volume}
+        source_dir: ${workspace.file_path}/10_products/graduate_employability/pipelines
 
 targets:
   dev:

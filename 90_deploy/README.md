@@ -1,6 +1,6 @@
 # 90_deploy
 
-- `databricks.yml`: Declarative Automation Bundle. Today it deploys the ingestion job `graduate_employability_ingest`.
+- `databricks.yml`: Declarative Automation Bundle. It deploys the job `graduate_employability_ingest` (download, then refresh of the pipeline) and the pipeline `graduate_employability_bronze` (quality gate, bronze and quarantine).
 - `ci/validate.py`: checks run on every pull request (naming, glossary, product cards, contracts).
 
 ## Deploy to dev and run the ingestion once
