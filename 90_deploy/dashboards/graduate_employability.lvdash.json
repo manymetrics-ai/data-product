@@ -404,6 +404,13 @@
                   "displayName": "Tasa de empleo (%)",
                   "axis": {
                     "title": "Tasa de empleo (%)"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
                   }
                 },
                 "label": {
@@ -469,6 +476,13 @@
                   "displayName": "Tasa de paro (%)",
                   "axis": {
                     "title": "Tasa de paro (%)"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
                   }
                 },
                 "label": {
@@ -687,6 +701,13 @@
                   "displayName": "Tasa de empleo (%)",
                   "axis": {
                     "title": "Tasa de empleo (%)"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
                   }
                 },
                 "label": {
@@ -759,6 +780,13 @@
                   "displayName": "Puntos",
                   "axis": {
                     "title": "Puntos"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
                   }
                 },
                 "label": {
@@ -1044,19 +1072,6 @@
               "widgetType": "bar",
               "encodings": {
                 "x": {
-                  "fieldName": "field_of_education_name",
-                  "scale": {
-                    "type": "categorical",
-                    "sort": {
-                      "by": "y-reversed"
-                    }
-                  },
-                  "displayName": "Campo",
-                  "axis": {
-                    "title": "Campo"
-                  }
-                },
-                "y": {
                   "fieldName": "employment_rate_pct",
                   "scale": {
                     "type": "quantitative"
@@ -1064,6 +1079,26 @@
                   "displayName": "Tasa de empleo (%)",
                   "axis": {
                     "title": "Tasa de empleo (%)"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "field_of_education_name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  },
+                  "displayName": "Campo",
+                  "axis": {
+                    "title": "Campo"
                   }
                 },
                 "label": {
@@ -1074,15 +1109,15 @@
                 "showTitle": true,
                 "title": "Tasa de empleo por campo (%), calculada",
                 "showDescription": true,
-                "description": "EPA · Anual. Empleo = actividad × (1 − paro / 100). Si falta un dato, la cifra queda vacía, nunca a 0."
+                "description": "EPA · Anual. Personas formadas en el campo (incluye FP y estudios universitarios). Empleo = actividad × (1 − paro / 100). Si falta un dato, la cifra queda vacía, nunca a 0."
               }
             }
           },
           "position": {
             "x": 0,
             "y": 3,
-            "width": 3,
-            "height": 8
+            "width": 6,
+            "height": 7
           }
         },
         {
@@ -1244,10 +1279,10 @@
             }
           },
           "position": {
-            "x": 3,
-            "y": 3,
-            "width": 3,
-            "height": 8
+            "x": 0,
+            "y": 10,
+            "width": 6,
+            "height": 6
           }
         },
         {
@@ -1281,16 +1316,6 @@
               "widgetType": "bar",
               "encodings": {
                 "x": {
-                  "fieldName": "field_of_education_name",
-                  "scale": {
-                    "type": "categorical"
-                  },
-                  "displayName": "Campo",
-                  "axis": {
-                    "title": "Campo"
-                  }
-                },
-                "y": {
                   "fieldName": "employment_rate_pct",
                   "scale": {
                     "type": "quantitative"
@@ -1298,6 +1323,23 @@
                   "displayName": "Tasa de empleo (%)",
                   "axis": {
                     "title": "Tasa de empleo (%)"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "field_of_education_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Campo",
+                  "axis": {
+                    "title": "Campo"
                   }
                 },
                 "label": {
@@ -1315,7 +1357,7 @@
                 "showTitle": true,
                 "title": "Tasa de empleo de mujeres y hombres por campo (%), calculada",
                 "showDescription": true,
-                "description": "EPA · Anual. El filtro de sexo no se aplica a este gráfico"
+                "description": "EPA · Anual. Personas formadas en el campo (incluye FP y estudios universitarios). El filtro de sexo no se aplica a este gráfico"
               },
               "mark": {
                 "layout": "group"
@@ -1324,9 +1366,9 @@
           },
           "position": {
             "x": 0,
-            "y": 11,
-            "width": 4,
-            "height": 8
+            "y": 16,
+            "width": 6,
+            "height": 9
           }
         },
         {
@@ -1518,10 +1560,10 @@
             }
           },
           "position": {
-            "x": 4,
-            "y": 11,
-            "width": 2,
-            "height": 8
+            "x": 0,
+            "y": 25,
+            "width": 6,
+            "height": 3
           }
         },
         {
@@ -1531,7 +1573,7 @@
           },
           "position": {
             "x": 0,
-            "y": 19,
+            "y": 28,
             "width": 6,
             "height": 1
           }
@@ -1743,6 +1785,13 @@
                   "displayName": "Tasa de empleo (%)",
                   "axis": {
                     "title": "Tasa de empleo (%)"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
                   }
                 },
                 "label": {
@@ -1819,6 +1868,13 @@
                   "displayName": "Puntos",
                   "axis": {
                     "title": "Puntos"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
                   }
                 },
                 "label": {
