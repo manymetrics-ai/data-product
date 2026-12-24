@@ -5,11 +5,13 @@ licence, citation, extracted_at), parses it, evaluates the rules below and route
   - every rule passes  -> bronze_* table
   - any rule fails     -> quarantine_* table, with the failed rules in failed_rules_name
 The same rules are also declared as expectations (warn) so their pass rates appear in the
-pipeline event log. In story DF-14 the rules move to the ODCS contract of each source.
+pipeline event log. The rules are read from the ODCS contract of each source (contracts/).
 """
+import os
 import sys
 
 import dlt
+import yaml
 from pyspark.sql import functions as F
 from pyspark.sql.types import (BooleanType, DateType, DoubleType, StringType, StructField,
                                StructType)
@@ -47,26 +49,21 @@ EUROSTAT_SCHEMA = StructType([
     StructField("status_code", StringType()),
 ])
 
-# Rule name -> SQL condition that must be TRUE for a valid row
-INE_RULES = {
-    "manifest_ok": "manifest_ok_flag = true",
-    "extracted_at_present": "extracted_at IS NOT NULL",
-    "series_name_present": "series_name IS NOT NULL",
-    "indicator_known": "indicator_code IS NOT NULL",
-    "sex_known": "sex_code IS NOT NULL",
-    "age_group_known": "age_group_code IS NOT NULL",
-    "year_in_range": "CAST(year_code AS INT) BETWEEN 2000 AND 2100",
-    "value_present_unless_secret": "value_pct IS NOT NULL OR secret_flag = true",
-    "rate_between_0_and_100": "value_pct IS NULL OR value_pct BETWEEN 0 AND 100",
-}
-EUROSTAT_RULES = {
-    "manifest_ok": "manifest_ok_flag = true",
-    "extracted_at_present": "extracted_at IS NOT NULL",
-    "geo_present": "geo_code IS NOT NULL",
-    "time_is_year": "time_code RLIKE '^[0-9]{4}$'",
-    "value_present": "value_pct IS NOT NULL",
-    "rate_between_0_and_100": "value_pct IS NULL OR value_pct BETWEEN 0 AND 100",
-}
+# Quality rules come from the ODCS source contracts (story DF-14): rule name -> SQL condition
+CONTRACTS = os.path.join(os.path.dirname(spark.conf.get("source_dir")), "contracts")  # noqa: F821
+RULE_ENGINE = "databricks-lakeflow-expectations"
+
+
+def _rules(contract_file):
+    with open(os.path.join(CONTRACTS, contract_file), encoding="utf-8") as f:
+        contract = yaml.safe_load(f)
+    return {q["name"]: q["implementation"]
+            for obj in contract.get("schema", []) for q in obj.get("quality", []) or []
+            if q.get("engine") == RULE_ENGINE}
+
+
+INE_RULES = _rules("ine_epa.odcs.yaml")
+EUROSTAT_RULES = _rules("eurostat_edat_lfse_24.odcs.yaml")
 
 
 def _files(sources, data_file):

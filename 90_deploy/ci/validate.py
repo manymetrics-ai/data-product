@@ -4,15 +4,17 @@
 2. Glossary: every term has an id, English and Spanish labels and definitions, and a source.
 3. Product cards: every odps.yaml declares the ten dimensions of 00_policies/dimensions.yaml,
    each with an allowed status and non-empty evidence.
-4. Contracts: every ODCS contract parses and its column names follow the naming convention;
-   gold columns must reference a glossary term.
+4. Contracts: every contract is valid ODCS v3.2.0; table and column names follow the naming
+   convention in every layer; gold columns must reference a glossary term.
 Exit code 1 if any check fails.
 """
+import json
 import re
 import sys
 from pathlib import Path
 
 import yaml
+from jsonschema import Draft201909Validator
 
 ROOT = Path(__file__).resolve().parents[2]
 errors: list[str] = []
@@ -30,6 +32,8 @@ naming = load(ROOT / "00_policies/naming.yaml")
 name_re = re.compile(naming.get("pattern", r"^[a-z][a-z0-9_]*$"))
 suffixes = tuple(naming.get("column_suffixes", {}).keys())
 exceptions = set(naming.get("column_exceptions", []))
+layer_prefixes = {v: k for k, v in naming.get("layer_table_prefixes", {}).items()}
+odcs = Draft201909Validator(json.loads((ROOT / "00_policies/odcs-json-schema-v3.2.0.json").read_text(encoding="utf-8")))
 dims_policy = load(ROOT / "00_policies/dimensions.yaml")
 dimensions = list(dims_policy.get("dimensions", {}).keys())
 status_values = set(dims_policy.get("status_values", []))
@@ -75,23 +79,28 @@ for product in sorted(p for p in products_dir.iterdir() if p.is_dir()):
         if not value.get("evidence"):
             errors.append(f"{rel}/odps.yaml: dimension '{dim}' has no evidence")
 
-    # 4. Contracts
+    # 4. Contracts: valid ODCS, naming convention in every layer, glossary terms in Gold
     for contract_path in sorted((product / "contracts").glob("*.yaml")):
         crel = contract_path.relative_to(ROOT)
         contract = load(contract_path)
-        if contract.get("kind") != "DataContract":
-            errors.append(f"{crel}: kind must be DataContract (ODCS)")
-        layer = (contract.get("customProperties") and {
-            p.get("property"): p.get("value") for p in contract["customProperties"]
-        }.get("layer"))
+        for err in sorted(odcs.iter_errors(contract), key=str)[:5]:
+            errors.append(f"{crel}: not valid ODCS v3.2.0 at {err.json_path}: {err.message[:120]}")
+        props = {p.get("property"): p.get("value") for p in contract.get("customProperties", []) or []}
+        layer = props.get("layer")
         for schema in contract.get("schema", []):
+            table = schema.get("physicalName") or schema.get("name", "")
+            prefix = layer_prefixes.get(layer)
+            if layer == "gold" and not table.startswith(("dim_", "fct_")):
+                errors.append(f"{crel}: gold table '{table}' must start with dim_ or fct_")
+            elif prefix and not table.startswith(prefix):
+                errors.append(f"{crel}: {layer} table '{table}' must start with {prefix}")
             for col in schema.get("properties", []):
                 name = col.get("name", "")
                 if not name_re.match(name):
                     errors.append(f"{crel}: column '{name}' breaks the naming convention")
+                if name not in exceptions and not name.endswith(suffixes):
+                    errors.append(f"{crel}: column '{name}' has no allowed suffix")
                 if layer == "gold" and name not in exceptions:
-                    if not name.endswith(suffixes):
-                        errors.append(f"{crel}: gold column '{name}' has no allowed suffix")
                     term = col.get("businessName") or col.get("glossary_term")
                     if term not in term_ids:
                         errors.append(f"{crel}: gold column '{name}' is not linked to a glossary term")

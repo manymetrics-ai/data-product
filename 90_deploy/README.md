@@ -17,6 +17,6 @@ The weekly schedule is deployed paused. Turn it on after the first manual run.
 ## Run the checks locally
 
 ```bash
-pip install pyyaml
+pip install pyyaml jsonschema
 python 90_deploy/ci/validate.py
 ```

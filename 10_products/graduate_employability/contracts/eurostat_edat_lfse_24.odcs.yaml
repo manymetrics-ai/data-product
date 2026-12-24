@@ -1,0 +1,174 @@
+# Data contract (ODCS v3.2.0). Its quality rules are applied by the pipeline as the quality gate before Bronze.
+apiVersion: v3.2.0
+kind: DataContract
+id: graduate_employability_source_eurostat_edat_lfse_24
+name: Eurostat employment rates of recent graduates
+version: 1.0.0
+status: active
+domain: labour_market
+dataProduct: graduate_employability
+description:
+  purpose: Employment rates of recent graduates (20 to 34 years), Eurostat dataset edat_lfse_24.
+  usage: 'Source contract of the Bronze layer: its quality rules are the quality gate before Bronze.'
+  limitations: 'Public aggregated statistics. Licence: Eurostat reuse policy, acknowledgement required.'
+tags:
+- graduate_employability
+- source
+- bronze
+servers:
+- server: dev
+  type: databricks
+  host: https://dbc-603e49c2-97a5.cloud.databricks.com
+  catalog: workspace
+  schema: prueba
+schema:
+- name: bronze_eurostat_values
+  physicalName: bronze_eurostat_values
+  physicalType: table
+  businessName: Eurostat employment rates of recent graduates
+  description: Employment rates of recent graduates (20 to 34 years), Eurostat dataset edat_lfse_24.
+  dataGranularityDescription: One row per published value
+  authoritativeDefinitions:
+  - type: businessDefinition
+    url: https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_24/default/table
+  properties:
+  - name: source_name
+    logicalType: string
+    physicalType: string
+    description: Source identifier in sources.yaml
+    required: true
+  - name: freq_code
+    logicalType: string
+    physicalType: string
+    description: Frequency
+  - name: geo_code
+    logicalType: string
+    physicalType: string
+    description: Country or aggregate (Eurostat geo)
+    required: true
+  - name: time_code
+    logicalType: string
+    physicalType: string
+    description: Reference year
+    required: true
+  - name: isced11_code
+    logicalType: string
+    physicalType: string
+    description: Education level (ISCED 2011, Eurostat codes)
+  - name: sex_code
+    logicalType: string
+    physicalType: string
+    description: Sex
+  - name: age_code
+    logicalType: string
+    physicalType: string
+    description: Age group
+  - name: duration_code
+    logicalType: string
+    physicalType: string
+    description: Years since completing education
+  - name: unit_code
+    logicalType: string
+    physicalType: string
+    description: 'Unit (PC: percentage)'
+  - name: value_pct
+    logicalType: number
+    physicalType: double
+    description: Employment rate in percent
+  - name: status_code
+    logicalType: string
+    physicalType: string
+    description: 'Eurostat status flag (for example p: provisional)'
+  - name: source_url
+    logicalType: string
+    physicalType: string
+    description: Address the file was downloaded from
+  - name: licence_name
+    logicalType: string
+    physicalType: string
+    description: Licence of the source
+  - name: citation_name
+    logicalType: string
+    physicalType: string
+    description: How the source must be cited
+  - name: extracted_at
+    logicalType: timestamp
+    physicalType: timestamp
+    required: true
+    description: When the file was downloaded
+  - name: manifest_ok_flag
+    logicalType: boolean
+    physicalType: boolean
+    description: True when the download returned HTTP 200 and a non-empty body
+  - name: content_sha256_code
+    logicalType: string
+    physicalType: string
+    description: SHA-256 of the downloaded file
+  - name: source_file_name
+    logicalType: string
+    physicalType: string
+    description: Path of the file in the landing Volume
+  quality:
+  - name: manifest_ok
+    description: The download of the file was correct
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: manifest_ok_flag = true
+  - name: extracted_at_present
+    description: The extraction date is known
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: extracted_at IS NOT NULL
+  - name: geo_present
+    description: Every row has a country or aggregate
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: geo_code IS NOT NULL
+  - name: time_is_year
+    description: The reference period is a four-digit year
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: time_code RLIKE '^[0-9]{4}$'
+  - name: value_present
+    description: The value is present
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_pct IS NOT NULL
+  - name: rate_between_0_and_100
+    description: A rate is between 0 and 100
+    type: custom
+    dimension: accuracy
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_pct IS NULL OR value_pct BETWEEN 0 AND 100
+team:
+  name: manymetrics.ai
+  members:
+  - username: manymetrics.ai
+    role: owner
+support:
+- channel: issues
+  url: https://github.com/manymetrics-ai/data-product/issues
+customProperties:
+- property: layer
+  value: bronze
+- property: qualityEngine
+  value: databricks-lakeflow-expectations
+- property: quarantineTable
+  value: quarantine_eurostat_values

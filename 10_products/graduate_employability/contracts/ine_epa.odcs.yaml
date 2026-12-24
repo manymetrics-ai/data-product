@@ -1,0 +1,235 @@
+# Data contract (ODCS v3.2.0). Its quality rules are applied by the pipeline as the quality gate before Bronze.
+apiVersion: v3.2.0
+kind: DataContract
+id: graduate_employability_source_ine_epa
+name: INE Labour Force Survey rates
+version: 1.0.0
+status: active
+domain: labour_market
+dataProduct: graduate_employability
+description:
+  purpose: Employment, unemployment and activity rates of the INE Labour Force Survey (EPA), tables 67562, 67576, 65607 and
+    65618.
+  usage: 'Source contract of the Bronze layer: its quality rules are the quality gate before Bronze.'
+  limitations: 'Public aggregated statistics. Licence: CC BY 4.0, cite INE.'
+tags:
+- graduate_employability
+- source
+- bronze
+servers:
+- server: dev
+  type: databricks
+  host: https://dbc-603e49c2-97a5.cloud.databricks.com
+  catalog: workspace
+  schema: prueba
+schema:
+- name: bronze_ine_series_values
+  physicalName: bronze_ine_series_values
+  physicalType: table
+  businessName: INE Labour Force Survey rates
+  description: Employment, unemployment and activity rates of the INE Labour Force Survey (EPA), tables 67562, 67576, 65607
+    and 65618.
+  dataGranularityDescription: One row per published value
+  authoritativeDefinitions:
+  - type: businessDefinition
+    url: https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176918
+  properties:
+  - name: source_name
+    logicalType: string
+    physicalType: string
+    description: Source identifier in sources.yaml
+    required: true
+  - name: series_code
+    logicalType: string
+    physicalType: string
+    description: INE series code
+  - name: series_name
+    logicalType: string
+    physicalType: string
+    description: INE series name
+    required: true
+  - name: unit_name
+    logicalType: string
+    physicalType: string
+    description: Unit as published by INE
+  - name: ine_territory_code
+    logicalType: string
+    physicalType: string
+    description: INE territory code
+  - name: ine_sex_name
+    logicalType: string
+    physicalType: string
+    description: Sex as published by INE
+  - name: sex_code
+    logicalType: string
+    physicalType: string
+    description: 'Sex: T total, M men, F women'
+    required: true
+  - name: ine_age_group_name
+    logicalType: string
+    physicalType: string
+    description: Age group as published by INE
+  - name: age_group_code
+    logicalType: string
+    physicalType: string
+    description: Age group code, for example Y25T34
+    required: true
+  - name: ine_education_level_name
+    logicalType: string
+    physicalType: string
+    description: Education level as published by INE
+  - name: ine_field_of_education_name
+    logicalType: string
+    physicalType: string
+    description: Field of education as published by INE
+  - name: ine_data_type_name
+    logicalType: string
+    physicalType: string
+    description: Type of data as published by INE
+  - name: indicator_code
+    logicalType: string
+    physicalType: string
+    description: employment_rate, unemployment_rate or activity_rate
+    required: true
+  - name: year_code
+    logicalType: string
+    physicalType: string
+    description: Reference year
+    required: true
+  - name: period_code
+    logicalType: string
+    physicalType: string
+    description: 'Period: T1 to T4 for quarters, A for a year'
+  - name: period_start_date
+    logicalType: date
+    physicalType: date
+    description: First day of the period
+  - name: data_status_name
+    logicalType: string
+    physicalType: string
+    description: Status of the data as published by INE (for example Definitivo)
+  - name: value_pct
+    logicalType: number
+    physicalType: double
+    description: Rate in percent
+  - name: secret_flag
+    logicalType: boolean
+    physicalType: boolean
+    description: True when INE marks the value as secret
+  - name: source_url
+    logicalType: string
+    physicalType: string
+    description: Address the file was downloaded from
+  - name: licence_name
+    logicalType: string
+    physicalType: string
+    description: Licence of the source
+  - name: citation_name
+    logicalType: string
+    physicalType: string
+    description: How the source must be cited
+  - name: extracted_at
+    logicalType: timestamp
+    physicalType: timestamp
+    required: true
+    description: When the file was downloaded
+  - name: manifest_ok_flag
+    logicalType: boolean
+    physicalType: boolean
+    description: True when the download returned HTTP 200 and a non-empty body
+  - name: content_sha256_code
+    logicalType: string
+    physicalType: string
+    description: SHA-256 of the downloaded file
+  - name: source_file_name
+    logicalType: string
+    physicalType: string
+    description: Path of the file in the landing Volume
+  quality:
+  - name: manifest_ok
+    description: The download of the file was correct
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: manifest_ok_flag = true
+  - name: extracted_at_present
+    description: The extraction date is known
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: extracted_at IS NOT NULL
+  - name: series_name_present
+    description: Every row belongs to a named series
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: series_name IS NOT NULL
+  - name: indicator_known
+    description: The type of data is a known rate
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: indicator_code IS NOT NULL
+  - name: sex_known
+    description: The sex label is known
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: sex_code IS NOT NULL
+  - name: age_group_known
+    description: The age group label is known
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: age_group_code IS NOT NULL
+  - name: year_in_range
+    description: The reference year is between 2000 and 2100
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: CAST(year_code AS INT) BETWEEN 2000 AND 2100
+  - name: value_present_unless_secret
+    description: The value is present unless INE marks it as secret
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_pct IS NOT NULL OR secret_flag = true
+  - name: rate_between_0_and_100
+    description: A rate is between 0 and 100
+    type: custom
+    dimension: accuracy
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_pct IS NULL OR value_pct BETWEEN 0 AND 100
+team:
+  name: manymetrics.ai
+  members:
+  - username: manymetrics.ai
+    role: owner
+support:
+- channel: issues
+  url: https://github.com/manymetrics-ai/data-product/issues
+customProperties:
+- property: layer
+  value: bronze
+- property: qualityEngine
+  value: databricks-lakeflow-expectations
+- property: quarantineTable
+  value: quarantine_ine_series_values
