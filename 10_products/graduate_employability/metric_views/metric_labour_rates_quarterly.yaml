@@ -51,7 +51,7 @@ dimensions:
     expr: citation_name
 measures:
   - name: employment_rate_pct
-    expr: CASE WHEN COUNT(1) FILTER (WHERE indicator_code = 'employment_rate') = 1
+    expr: ROUND(CASE WHEN COUNT(1) FILTER (WHERE indicator_code = 'employment_rate') = 1
       THEN MAX(rate_pct) FILTER (WHERE indicator_code = 'employment_rate') END
     comment: Employment rate in percent; NULL unless the query fixes one row
     synonyms: [tasa de empleo]
@@ -64,7 +64,7 @@ measures:
     expr: CASE WHEN COUNT(1) FILTER (WHERE indicator_code = 'employment_rate' AND source.education_level_code = 'ED5-8') = 1
       AND COUNT(1) FILTER (WHERE indicator_code = 'employment_rate' AND source.education_level_code = 'ED3_4') = 1
       THEN MAX(rate_pct) FILTER (WHERE indicator_code = 'employment_rate' AND source.education_level_code = 'ED5-8')
-      - MAX(rate_pct) FILTER (WHERE indicator_code = 'employment_rate' AND source.education_level_code = 'ED3_4') END
+      - MAX(rate_pct) FILTER (WHERE indicator_code = 'employment_rate' AND source.education_level_code = 'ED3_4') END, 2)
     comment: Percentage points of employment rate of higher education (ED5-8) minus upper secondary (ED3_4), same quarter, sex and age group
     synonyms: [ventaja de los estudios superiores]
   - name: row_cnt

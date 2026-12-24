@@ -44,8 +44,8 @@ measures:
     comment: Employment rate in percent; NULL unless the query fixes one band and one row
     synonyms: [tasa de empleo]
   - name: employment_gap_spain_eu_pct
-    expr: CASE WHEN COUNT(1) FILTER (WHERE source.territory_code = 'ES') = 1 AND COUNT(1) FILTER (WHERE source.territory_code = 'EU27_2020') = 1
-      THEN MAX(source.employment_rate_pct) FILTER (WHERE source.territory_code = 'ES') - MAX(source.employment_rate_pct) FILTER (WHERE source.territory_code = 'EU27_2020') END
+    expr: ROUND(CASE WHEN COUNT(1) FILTER (WHERE source.territory_code = 'ES') = 1 AND COUNT(1) FILTER (WHERE source.territory_code = 'EU27_2020') = 1
+      THEN MAX(source.employment_rate_pct) FILTER (WHERE source.territory_code = 'ES') - MAX(source.employment_rate_pct) FILTER (WHERE source.territory_code = 'EU27_2020') END, 2)
     comment: Percentage points of Spain minus EU-27, same year, level and band
     synonyms: [diferencia España UE]
   - name: row_cnt

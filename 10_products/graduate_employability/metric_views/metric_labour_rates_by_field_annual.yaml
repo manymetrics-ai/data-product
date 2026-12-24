@@ -57,8 +57,8 @@ measures:
     comment: Employment rate in percent, derived; NULL unless the query fixes one row or an input is missing
     synonyms: [tasa de empleo]
   - name: employment_gap_women_men_pct
-    expr: CASE WHEN COUNT(1) FILTER (WHERE sex_code = 'F') = 1 AND COUNT(1) FILTER (WHERE sex_code = 'M') = 1
-      THEN MAX(source.employment_rate_pct) FILTER (WHERE sex_code = 'F') - MAX(source.employment_rate_pct) FILTER (WHERE sex_code = 'M') END
+    expr: ROUND(CASE WHEN COUNT(1) FILTER (WHERE sex_code = 'F') = 1 AND COUNT(1) FILTER (WHERE sex_code = 'M') = 1
+      THEN MAX(source.employment_rate_pct) FILTER (WHERE sex_code = 'F') - MAX(source.employment_rate_pct) FILTER (WHERE sex_code = 'M') END, 2)
     comment: Percentage points of employment rate of women minus men, same year, field and age group
     synonyms: [brecha de género, diferencia entre mujeres y hombres]
   - name: row_cnt

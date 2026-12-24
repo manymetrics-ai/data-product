@@ -8,9 +8,9 @@ Last update: 2026-12-24. Effort is estimated in hours; a story is done when its 
 
 | Product | Done | Total | Progress |
 |---|---|---|---|
-| graduate_employability | 49 h (stories 1 to 10 and 17; story 11 in progress) | 85 h | 58 % |
+| graduate_employability | 57 h (stories 1 to 11 and 17) | 85 h | 67 % |
 | Insurance Data Product (planned) | 0 h | 46 h | 0 % |
-| All | 49 h | 131 h | 37 % |
+| All | 57 h | 131 h | 44 % |
 
 ## graduate_employability
 
@@ -35,7 +35,7 @@ gantt
   10 Codes and glossary       :done, t10, 2026-12-24, 1d
   section E4 Product
   17 Data and crossings review :done, t17, 2026-12-24, 1d
-  11 Gold tables and metric views :active, t11, 2026-12-24, 1d
+  11 Gold tables and metric views :done, t11, 2026-12-24, 1d
   section E5 Benchmarking
   12 Spain vs EU, Bachelor vs Master :t12, 2027-01-07, 2d
   section E6 Consumption
@@ -61,11 +61,11 @@ gantt
 | 8 | E3 | Output contracts and ODPS card with the ten dimensions | CI validates contract and card | 4 | 03/01 | Done 24/12 |
 | 9 | E3 | CI rejects changes without contract, dimensions or glossary term | An incomplete change fails in CI | 3 | 04/01 | Done 24/12 |
 | 10 | E3 | Standard codes and glossary terms on every gold column | 100 % of gold columns with a code or term | 2 | 04/01 | Done 24/12 |
-| 11 | E4 | Gold tables and metric views (EPA and SIIU) | Control queries match the source | 8 | 07/01 | In progress (Gold facts done 24/12) |
+| 11 | E4 | Gold tables and metric views (EPA and SIIU) | Control queries match the source | 8 | 07/01 | Done 24/12 (SIIU when enabled) |
 | 12 | E5 | Compare Spain with the EU and Bachelor with Master | Benchmark metric view and three comparisons | 6 | 08/01 | To do |
 | 13 | E6 | Published dashboard | Visible with the publisher's permissions | 4 | 09/01 | To do |
 | 14 | E6 | Genie space | Six test questions match the control queries | 4 | 09/01 | To do |
-| 15 | E7 | Rehearsal and short video | Video under 3 minutes | 3 | 10/01 | To do |
+| 15 | E7 | Rehearsal and short video | Video of 60 to 90 seconds (presentation standard for executives) | 3 | 10/01 | To do |
 | 16 | E7 | Presentation script | Script reviewed | 1 | 10/01 | To do |
 | 17 | E4 | Data and crossings review with the owner | Owner's decision recorded before the dimensions are extended | 1 | 24/12 | Done 24/12 |
 | 18 | E7 | Executive report: document, one-page summary and deck from one source | Every figure with its period and source | 6 | 10/01 | To do |
