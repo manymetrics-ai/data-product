@@ -19,7 +19,7 @@ resources:
   jobs:
     graduate_employability_ingest:
       name: graduate_employability_ingest
-      description: Downloads the public sources of graduate_employability into the landing Volume.
+      description: Downloads the public sources of graduate_employability, refreshes the pipeline and creates the metric views.
       tasks:
         - task_key: ingest_sources
           environment_key: default
@@ -35,6 +35,19 @@ resources:
             - task_key: ingest_sources
           pipeline_task:
             pipeline_id: ${resources.pipelines.graduate_employability_bronze.id}
+        - task_key: create_metric_views
+          depends_on:
+            - task_key: refresh_bronze
+          environment_key: default
+          spark_python_task:
+            python_file: ../10_products/graduate_employability/metric_views/create_metric_views.py
+            parameters:
+              - --dir
+              - ${workspace.file_path}/10_products/graduate_employability/metric_views
+              - --catalog
+              - ${var.catalog}
+              - --schema
+              - ${var.schema}
       environments:
         - environment_key: default
           spec:

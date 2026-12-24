@@ -57,6 +57,23 @@ for term in glossary.get("terms", []):
     if not term.get("source"):
         errors.append(f"glossary: term '{tid}' has no source")
 
+# 6. Metric views: file name with the metric_ prefix, valid YAML 1.1, source is a gold fact
+mv_prefix = naming.get("metric_view_prefix", "metric_")
+for mv in sorted((ROOT / "10_products").glob("*/metric_views/*.yaml")):
+    rel = mv.relative_to(ROOT)
+    if not mv.stem.startswith(mv_prefix) or not name_re.match(mv.stem):
+        errors.append(f"{rel}: metric view name must start with '{mv_prefix}' and follow the naming convention")
+    d = load(mv)
+    if str(d.get("version")) != "1.1":
+        errors.append(f"{rel}: metric view must use YAML specification 1.1")
+    if ".fct_" not in str(d.get("source", "")):
+        errors.append(f"{rel}: metric view source must be a gold fact (fct_ table)")
+    if not d.get("comment"):
+        errors.append(f"{rel}: metric view needs a comment")
+    for m in d.get("measures", []) or []:
+        if not m.get("comment") and m.get("name") != "row_cnt":
+            errors.append(f"{rel}: measure '{m.get('name')}' needs a comment")
+
 # 1 and 3. Products
 products_dir = ROOT / "10_products"
 for product in sorted(p for p in products_dir.iterdir() if p.is_dir()):

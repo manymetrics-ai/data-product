@@ -1,0 +1,52 @@
+# Metric view over fct_recent_graduates_employment_annual (analysis A5 of the data review).
+# Bands of years since graduation overlap: a rate is returned only when the query fixes one band (and one row).
+version: 1.1
+comment: >-
+  Annual employment rate of graduates aged 20 to 34 by years since graduation (Eurostat edat_lfse_24), Spain and EU-27.
+  Recent graduates are years_since_graduation_code Y1-3. Bands overlap, so always filter one band; values of
+  different bands are never added or averaged. Parallel view to the EPA figures, not directly comparable.
+  Always show reference_period_code next to each figure. Source: Eurostat.
+source: ${catalog}.${schema}.fct_recent_graduates_employment_annual
+joins:
+  - name: territory
+    source: ${catalog}.${schema}.dim_territory
+    'on': source.territory_code = territory.territory_code
+  - name: education_level
+    source: ${catalog}.${schema}.dim_education_level
+    'on': source.education_level_code = education_level.education_level_code
+dimensions:
+  - name: reference_period_code
+    expr: reference_period_code
+    synonyms: [año, periodo]
+  - name: territory_code
+    expr: source.territory_code
+    comment: ES Spain, EU27_2020 European Union
+    synonyms: [territorio, país]
+  - name: territory_name
+    expr: territory.territory_es_name
+  - name: education_level_code
+    expr: source.education_level_code
+    synonyms: [nivel de formación, nivel educativo]
+  - name: education_level_name
+    expr: education_level.education_level_es_name
+  - name: years_since_graduation_code
+    expr: years_since_graduation_code
+    comment: Y1-3 recent graduates; Y_LE3, Y_GT3, Y_LE5, Y_GT5 and TOTAL overlap and are never combined
+    synonyms: [años desde la titulación, titulados recientes]
+  - name: cell_status_code
+    expr: cell_status_code
+    comment: break_in_series and definition_differs come from Eurostat flags
+  - name: citation_name
+    expr: citation_name
+measures:
+  - name: employment_rate_pct
+    expr: CASE WHEN COUNT(1) = 1 THEN MAX(source.employment_rate_pct) END
+    comment: Employment rate in percent; NULL unless the query fixes one band and one row
+    synonyms: [tasa de empleo]
+  - name: employment_gap_spain_eu_pct
+    expr: CASE WHEN COUNT(1) FILTER (WHERE source.territory_code = 'ES') = 1 AND COUNT(1) FILTER (WHERE source.territory_code = 'EU27_2020') = 1
+      THEN MAX(source.employment_rate_pct) FILTER (WHERE source.territory_code = 'ES') - MAX(source.employment_rate_pct) FILTER (WHERE source.territory_code = 'EU27_2020') END
+    comment: Percentage points of Spain minus EU-27, same year, level and band
+    synonyms: [diferencia España UE]
+  - name: row_cnt
+    expr: COUNT(1)

@@ -1,0 +1,66 @@
+# Metric view over fct_labour_rates_by_field_annual (analyses A3 and A6 of the data review).
+# Rates are returned only when the query fixes one row of the fact; rates of different groups are never averaged.
+version: 1.1
+comment: >-
+  Annual activity, unemployment and employment rates by field of education (EPA sub-sample variables, INE).
+  The employment rate is derived: activity_rate_pct * (1 - unemployment_rate_pct / 100). People trained in each
+  field, vocational and university education. Fields 00 and 99 are residual categories and are shown apart.
+  Always show reference_period_code next to each figure. Source: INE (CC BY 4.0).
+source: ${catalog}.${schema}.fct_labour_rates_by_field_annual
+joins:
+  - name: field
+    source: ${catalog}.${schema}.dim_field_of_education
+    'on': source.field_of_education_code = field.field_of_education_code
+dimensions:
+  - name: reference_period_code
+    expr: reference_period_code
+    synonyms: [año, periodo]
+  - name: territory_code
+    expr: territory_code
+    synonyms: [territorio, país]
+  - name: sex_code
+    expr: sex_code
+    comment: T total, M men, F women
+    synonyms: [sexo]
+  - name: age_group_code
+    expr: age_group_code
+    comment: Y-GE16 is the total of 16 and over
+    synonyms: [grupo de edad, tramo de edad]
+  - name: age_group_name
+    expr: ine_age_group_name
+  - name: field_of_education_code
+    expr: source.field_of_education_code
+    comment: ISCED-F 2013 broad field (INE uses CNED-2014, equivalent)
+    synonyms: [campo de formación, rama]
+  - name: field_of_education_name
+    expr: field.field_of_education_es_name
+    comment: Field of education in Spanish
+  - name: residual_category_flag
+    expr: residual_category_flag
+    comment: True for 00 and 99; shown apart from real fields
+    synonyms: [categoría residual]
+  - name: cell_status_code
+    expr: cell_status_code
+  - name: citation_name
+    expr: citation_name
+measures:
+  - name: activity_rate_pct
+    expr: CASE WHEN COUNT(1) = 1 THEN MAX(source.activity_rate_pct) END
+    comment: Activity rate in percent (published); NULL unless the query fixes one row
+    synonyms: [tasa de actividad]
+  - name: unemployment_rate_pct
+    expr: CASE WHEN COUNT(1) = 1 THEN MAX(source.unemployment_rate_pct) END
+    comment: Unemployment rate in percent (published); NULL unless the query fixes one row
+    synonyms: [tasa de paro, tasa de desempleo]
+  - name: employment_rate_pct
+    expr: CASE WHEN COUNT(1) = 1 THEN MAX(source.employment_rate_pct) END
+    comment: Employment rate in percent, derived; NULL unless the query fixes one row or an input is missing
+    synonyms: [tasa de empleo]
+  - name: employment_gap_women_men_pct
+    expr: CASE WHEN COUNT(1) FILTER (WHERE sex_code = 'F') = 1 AND COUNT(1) FILTER (WHERE sex_code = 'M') = 1
+      THEN MAX(source.employment_rate_pct) FILTER (WHERE sex_code = 'F') - MAX(source.employment_rate_pct) FILTER (WHERE sex_code = 'M') END
+    comment: Percentage points of employment rate of women minus men, same year, field and age group
+    synonyms: [brecha de género, diferencia entre mujeres y hombres]
+  - name: row_cnt
+    expr: COUNT(1)
+    comment: Rows of the fact behind the figure; a rate needs exactly one

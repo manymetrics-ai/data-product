@@ -1,0 +1,72 @@
+# Metric view over fct_labour_rates_quarterly (analyses A1, A2 and A4 of the data review).
+# A rate is returned only when the query fixes one row of the fact (COUNT = 1). If a query groups several
+# age groups, levels, sexes or quarters together, the rate is NULL: rates of different groups are never averaged.
+version: 1.1
+comment: >-
+  EPA quarterly employment and unemployment rates by education level and age group (INE, current data).
+  Fix indicator, quarter, territory, sex, age group and education level to get a rate; rates of different
+  groups are never averaged. Always show reference_period_code next to each figure. Source: INE (CC BY 4.0).
+source: ${catalog}.${schema}.fct_labour_rates_quarterly
+joins:
+  - name: education_level
+    source: ${catalog}.${schema}.dim_education_level
+    'on': source.education_level_code = education_level.education_level_code
+dimensions:
+  - name: reference_period_code
+    expr: reference_period_code
+    comment: Quarter, for example 2026-Q3
+    synonyms: [trimestre, periodo]
+  - name: period_start_date
+    expr: period_start_date
+    comment: First day of the quarter
+  - name: year_code
+    expr: year_code
+    synonyms: [año]
+  - name: territory_code
+    expr: territory_code
+    comment: Eurostat code; ES is Spain
+    synonyms: [territorio, país]
+  - name: sex_code
+    expr: sex_code
+    comment: T total, M men, F women
+    synonyms: [sexo]
+  - name: age_group_code
+    expr: age_group_code
+    comment: Age group as INE publishes it for each indicator; employment and unemployment use different groups
+    synonyms: [grupo de edad, tramo de edad]
+  - name: age_group_name
+    expr: ine_age_group_name
+    comment: Age group label in Spanish, as INE publishes it
+  - name: education_level_code
+    expr: source.education_level_code
+    comment: ISCED 2011 group; ED5-8 is higher education, ED3_4 upper secondary
+    synonyms: [nivel de formación, nivel educativo]
+  - name: education_level_name
+    expr: education_level.education_level_es_name
+    comment: Education level in Spanish
+  - name: cell_status_code
+    expr: cell_status_code
+    synonyms: [estado de la celda]
+  - name: citation_name
+    expr: citation_name
+measures:
+  - name: employment_rate_pct
+    expr: CASE WHEN COUNT(1) FILTER (WHERE indicator_code = 'employment_rate') = 1
+      THEN MAX(rate_pct) FILTER (WHERE indicator_code = 'employment_rate') END
+    comment: Employment rate in percent; NULL unless the query fixes one row
+    synonyms: [tasa de empleo]
+  - name: unemployment_rate_pct
+    expr: CASE WHEN COUNT(1) FILTER (WHERE indicator_code = 'unemployment_rate') = 1
+      THEN MAX(rate_pct) FILTER (WHERE indicator_code = 'unemployment_rate') END
+    comment: Unemployment rate in percent; NULL unless the query fixes one row
+    synonyms: [tasa de paro, tasa de desempleo]
+  - name: employment_advantage_higher_education_pct
+    expr: CASE WHEN COUNT(1) FILTER (WHERE indicator_code = 'employment_rate' AND source.education_level_code = 'ED5-8') = 1
+      AND COUNT(1) FILTER (WHERE indicator_code = 'employment_rate' AND source.education_level_code = 'ED3_4') = 1
+      THEN MAX(rate_pct) FILTER (WHERE indicator_code = 'employment_rate' AND source.education_level_code = 'ED5-8')
+      - MAX(rate_pct) FILTER (WHERE indicator_code = 'employment_rate' AND source.education_level_code = 'ED3_4') END
+    comment: Percentage points of employment rate of higher education (ED5-8) minus upper secondary (ED3_4), same quarter, sex and age group
+    synonyms: [ventaja de los estudios superiores]
+  - name: row_cnt
+    expr: COUNT(1)
+    comment: Rows of the fact behind the figure; a rate needs exactly one
