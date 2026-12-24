@@ -101,7 +101,8 @@ def silver_eurostat_recent_graduates():
              .withColumns(_eurostat_metadata())
              .select("source_name", F.lit("employment_rate_recent_graduates").alias("indicator_code"),
                      "territory_code", "sex_code", F.col("age_code").alias("age_group_code"),
-                     "education_level_code", "duration_code", F.col("time_code").alias("year_code"),
+                     "education_level_code", F.col("duration_code").alias("years_since_graduation_code"),
+                     F.col("time_code").alias("year_code"),
                      "reference_period_code", "source_frequency_code", "target_population_code",
                      "employment_concept_code", "value_origin_code", "cell_status_code",
                      "value_pct", F.col("status_code").alias("source_flag_code"), "source_url",

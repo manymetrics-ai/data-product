@@ -19,6 +19,8 @@ column_exceptions:          # technical columns allowed without suffix
   - source_name
   - source_url
   - extracted_at
+metric_view_prefix: metric_  # metric views in Gold (confirmed by the owner on 2026-12-24; mv_ is avoided because
+                              # in Databricks it reads as materialized view)
 layer_table_prefixes:       # bronze, silver and quarantine tables start with their layer
   bronze_: bronze
   silver_: silver

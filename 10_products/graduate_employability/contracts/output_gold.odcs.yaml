@@ -954,10 +954,11 @@ schema:
     authoritativeDefinitions:
     - type: businessDefinition
       url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
-  - name: duration_code
+  - name: years_since_graduation_code
     logicalType: string
     physicalType: string
-    description: Years since completing education
+    description: 'Years since graduation as Eurostat codes it: Y1-3, Y_LE3, Y_GT3, Y_LE5, Y_GT5 or TOTAL. The bands overlap,
+      so this column is a mandatory filter: values of different bands are never added or averaged'
     required: true
     primaryKey: true
     customProperties:
@@ -990,7 +991,8 @@ schema:
   - name: target_population_code
     logicalType: string
     physicalType: string
-    description: 'Population the figure measures: recent_graduates_1_3_years when duration_code is Y1-3, otherwise graduates_by_years_since_graduation'
+    description: 'Population the figure measures: recent_graduates_1_3_years when years_since_graduation_code is Y1-3, otherwise
+      graduates_by_years_since_graduation'
     required: true
     customProperties:
     - property: glossaryTerm
@@ -1075,6 +1077,19 @@ schema:
     - type: businessDefinition
       url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#cell_status
   quality:
+  - name: years_since_graduation_allowed
+    description: Only the bands Eurostat publishes
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: years_since_graduation_code IN ('Y1-3', 'Y_LE3', 'Y_GT3', 'Y_LE5', 'Y_GT5', 'TOTAL')
+  - name: no_aggregation_across_years_since_graduation
+    type: text
+    dimension: consistency
+    description: Bands of years since graduation overlap. Every query, metric view and Genie answer filters one band; values
+      of different bands are never added or averaged.
   - name: employment_rate_pct_between_0_and_100
     description: A rate is between 0 and 100
     type: custom
@@ -1149,13 +1164,13 @@ schema:
     engine: databricks-lakeflow-expectations
     implementation: citation_name IS NOT NULL AND trim(citation_name) <> ''
   - name: one_row_per_grain
-    description: One row per year_code, territory_code, sex_code, age_group_code, education_level_code, duration_code (checked
-      after the run)
+    description: One row per year_code, territory_code, sex_code, age_group_code, education_level_code, years_since_graduation_code
+      (checked after the run)
     type: sql
     dimension: uniqueness
     severity: error
     businessImpact: operational
-    query: SELECT COUNT(*) FROM (SELECT year_code, territory_code, sex_code, age_group_code, education_level_code, duration_code
+    query: SELECT COUNT(*) FROM (SELECT year_code, territory_code, sex_code, age_group_code, education_level_code, years_since_graduation_code
       FROM ${table} GROUP BY ALL HAVING COUNT(*) > 1)
     mustBe: 0
 slaProperties:

@@ -77,10 +77,11 @@ def fct_labour_rates_by_field_annual():
            table_properties=PROPS)
 @dlt.expect_all(_rules("fct_recent_graduates_employment_annual"))
 def fct_recent_graduates_employment_annual():
+    # Years-since-graduation bands overlap (up to 3, more than 3, up to 5...): never add or average across them
     s = dlt.read("silver_eurostat_recent_graduates")
     return s.select(
         "year_code", "reference_period_code", "territory_code", "sex_code", "age_group_code",
-        "education_level_code", "duration_code", F.col("value_pct").alias("employment_rate_pct"),
+        "education_level_code", "years_since_graduation_code", F.col("value_pct").alias("employment_rate_pct"),
         "source_frequency_code", "target_population_code", "employment_concept_code", "value_origin_code",
         F.lit(None).cast("string").alias("derivation_formula_name"), "cell_status_code", "source_flag_code",
         "citation_name", "licence_name")
