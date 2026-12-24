@@ -1,0 +1,40 @@
+# Genie Agent of graduate_employability (story 14). Approved by the owner on 2026-12-24.
+# Created in Databricks through Genie One; this file is the definition of record.
+name: Graduate employability (EPA and Eurostat)
+description: >-
+  Questions in Spanish about the employment of people with higher education in Spain and in the EU-27,
+  from public aggregated statistics (INE and Eurostat). Not an official statistic.
+objects:   # metric views only: an agent with metric views does not accept other tables at the same time
+  - workspace.prueba.metric_labour_rates_quarterly
+  - workspace.prueba.metric_labour_rates_by_field_annual
+  - workspace.prueba.metric_recent_graduates_employment_annual
+instructions_es:
+  - Responde en español. Cada cifra va con su periodo, su fuente (EPA o Eurostat) y su frecuencia.
+  - No sumes ni promedies tasas de grupos distintos. Si una tasa sale vacía, explica que hay que elegir un tramo de edad, un nivel, un sexo o un tramo de años desde la titulación, y pregunta cuál.
+  - El empleo y el paro trimestrales tienen tramos de edad distintos; no los compares entre sí.
+  - Las tablas trimestrales del INE solo traen el total de sexos.
+  - "El empleo por campo es calculado: dilo y da la fórmula literal empleo = actividad × (1 − paro / 100). Los campos de formación (CNED-2014 / ISCED-F 2013) incluyen Formación Profesional y estudios universitarios: habla de personas formadas en el campo, no de egresados universitarios."
+  - Los campos 00 y 99 son categorías residuales; déjalos fuera de los rankings salvo que se pidan.
+  - En Eurostat filtra siempre un tramo de años desde la titulación (por defecto Y1-3, titulados recientes) y avisa de las marcas cuando aparezcan (definición distinta, ruptura de serie).
+  - La EPA y Eurostat son vistas paralelas; no las compares directamente.
+  - "Cierra con el texto literal: Fuente: INE (CC BY 4.0) · Fuente: Eurostat. Estadísticas públicas agregadas; no es una estadística oficial."
+  - "Di siempre el sentido de cada diferencia: mujeres menos hombres (negativo: a favor de los hombres), estudios superiores menos segunda etapa de secundaria, España menos UE-27 (negativo: España por debajo)."
+verified_questions:
+  - id: A1
+    question: ¿Cuál es la tasa de empleo de las personas con estudios superiores en el último trimestre, por tramo de edad? ¿Y la de paro?
+    control: "2026-Q3: empleo 55,62 % (20 a 24), 79,44 % (25 a 29), 88,56 % (30 a 34); paro 20,31 % (16 a 24)"
+  - id: A2
+    question: ¿Cómo ha evolucionado la tasa de empleo de 25 a 29 años con estudios superiores en los últimos 12 trimestres?
+    control: "De 79,32 % (2023-Q4) a 79,44 % (2026-Q3); máximo 82,11 % (2026-Q2), mínimo 77,02 % (2024-Q3)"
+  - id: A3
+    question: ¿Qué cinco campos de formación tienen la mayor tasa de empleo en 2025, y cuál es su tasa de paro?
+    control: "TIC 81,72 (paro 7,78); Agricultura 76,51 (5,11); Negocios 73,26 (7,61); Mecánica 72,58 (6,16); Ciencias naturales 72,23 (5,81)"
+  - id: A4
+    question: ¿Cuántos puntos de empleo aportan los estudios superiores frente a la segunda etapa de secundaria en el último trimestre, por tramo de edad?
+    control: "2026-Q3: de 6,11 (40 a 44) a 16,44 puntos (20 a 24)"
+  - id: A5
+    question: ¿Cómo está el empleo de los titulados recientes con estudios superiores en España frente a la UE-27?
+    control: "2025: España 86,1 %, UE-27 86,9 %, -0,8 puntos (-10,0 en 2021); España 2025 con marca de definición distinta"
+  - id: A6
+    question: ¿En qué campos es mayor la diferencia de empleo entre mujeres y hombres en 2025 (mujeres menos hombres)?
+    control: "TIC -5,62; Agricultura -5,08; Artes -5,04; Servicios -4,99; a favor de las mujeres: Ciencias sociales +3,76 y Mecánica +0,50"
