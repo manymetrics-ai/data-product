@@ -8,9 +8,9 @@ Last update: 2026-12-24. Effort is estimated in hours; a story is done when its 
 
 | Product | Done | Total | Progress |
 |---|---|---|---|
-| graduate_employability | 63 h (stories 1 to 13 and 17) | 81 h | 78 % |
+| graduate_employability | 67 h (stories 1 to 14 and 17) | 81 h | 83 % |
 | Insurance Data Product (planned) | 0 h | 46 h | 0 % |
-| All | 63 h | 127 h | 50 % |
+| All | 67 h | 127 h | 53 % |
 
 ## graduate_employability
 
@@ -40,7 +40,7 @@ gantt
   12 Spain vs EU :done, t12, 2026-12-24, 1d
   section E6 Consumption
   13 Dashboard                :done, t13, 2026-12-24, 1d
-  14 Genie space              :t14, 2027-01-08, 2d
+  14 Genie space              :done, t14, 2026-12-24, 1d
   19 Public results page      :t19, 2027-01-09, 2d
   section E7 Rehearsal
   15 Rehearsal and short video :t15, 2027-01-10, 1d
@@ -64,7 +64,7 @@ gantt
 | 11 | E4 | Gold tables and metric views (EPA and SIIU) | Control queries match the source | 8 | 07/01 | Done 24/12 (SIIU when enabled) |
 | 12 | E5 | Compare Spain with the EU (Bachelor with Master out of v1: depends on SIIU) | Three comparisons verified against Gold | 2 | 08/01 | Done 24/12 |
 | 13 | E6 | Published dashboard | Visible with the publisher's permissions | 4 | 09/01 | Done 24/12 |
-| 14 | E6 | Genie space | Six test questions match the control queries | 4 | 09/01 | To do |
+| 14 | E6 | Genie space | Six test questions match the control queries | 4 | 09/01 | Done 24/12 |
 | 15 | E7 | Rehearsal and short video | Video of 60 to 90 seconds (presentation standard for executives) | 3 | 10/01 | To do |
 | 16 | E7 | Presentation script | Script reviewed | 1 | 10/01 | To do |
 | 17 | E4 | Data and crossings review with the owner | Owner's decision recorded before the dimensions are extended | 1 | 24/12 | Done 24/12 |
