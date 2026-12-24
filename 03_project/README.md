@@ -8,9 +8,9 @@ Last update: 2026-12-24. Effort is estimated in hours; a story is done when its 
 
 | Product | Done | Total | Progress |
 |---|---|---|---|
-| graduate_employability | 57 h (stories 1 to 11 and 17) | 85 h | 67 % |
+| graduate_employability | 59 h (stories 1 to 12 and 17) | 81 h | 73 % |
 | Insurance Data Product (planned) | 0 h | 46 h | 0 % |
-| All | 57 h | 131 h | 44 % |
+| All | 59 h | 127 h | 46 % |
 
 ## graduate_employability
 
@@ -37,7 +37,7 @@ gantt
   17 Data and crossings review :done, t17, 2026-12-24, 1d
   11 Gold tables and metric views :done, t11, 2026-12-24, 1d
   section E5 Benchmarking
-  12 Spain vs EU, Bachelor vs Master :t12, 2027-01-07, 2d
+  12 Spain vs EU, Bachelor vs Master :done, t12, 2026-12-24, 1d
   section E6 Consumption
   13 Dashboard                :t13, 2027-01-08, 2d
   14 Genie space              :t14, 2027-01-08, 2d
@@ -62,7 +62,7 @@ gantt
 | 9 | E3 | CI rejects changes without contract, dimensions or glossary term | An incomplete change fails in CI | 3 | 04/01 | Done 24/12 |
 | 10 | E3 | Standard codes and glossary terms on every gold column | 100 % of gold columns with a code or term | 2 | 04/01 | Done 24/12 |
 | 11 | E4 | Gold tables and metric views (EPA and SIIU) | Control queries match the source | 8 | 07/01 | Done 24/12 (SIIU when enabled) |
-| 12 | E5 | Compare Spain with the EU and Bachelor with Master | Benchmark metric view and three comparisons | 6 | 08/01 | To do |
+| 12 | E5 | Compare Spain with the EU (Bachelor with Master out of v1: depends on SIIU) | Three comparisons verified against Gold | 2 | 08/01 | Done 24/12 |
 | 13 | E6 | Published dashboard | Visible with the publisher's permissions | 4 | 09/01 | To do |
 | 14 | E6 | Genie space | Six test questions match the control queries | 4 | 09/01 | To do |
 | 15 | E7 | Rehearsal and short video | Video of 60 to 90 seconds (presentation standard for executives) | 3 | 10/01 | To do |
