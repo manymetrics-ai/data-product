@@ -8,9 +8,9 @@ Last update: 2026-12-24. Effort is estimated in hours; a story is done when its 
 
 | Product | Done | Total | Progress |
 |---|---|---|---|
-| graduate_employability | 48 h (stories 1 to 10) | 74 h | 65 % |
-| Insurance Data Product (planned) | 0 h | 45 h | 0 % |
-| All | 48 h | 119 h | 40 % |
+| graduate_employability | 49 h (stories 1 to 10 and 17) | 81 h | 60 % |
+| Insurance Data Product (planned) | 0 h | 46 h | 0 % |
+| All | 49 h | 127 h | 39 % |
 
 ## graduate_employability
 
@@ -34,6 +34,7 @@ gantt
   9 Governance CI             :done, t9, 2026-12-24, 1d
   10 Codes and glossary       :done, t10, 2026-12-24, 1d
   section E4 Product
+  17 Data and crossings review :done, t17, 2026-12-24, 1d
   11 Gold tables and metric views :t11, 2027-01-05, 2d
   section E5 Benchmarking
   12 Spain vs EU, Bachelor vs Master :t12, 2027-01-07, 2d
@@ -43,6 +44,7 @@ gantt
   section E7 Rehearsal
   15 Rehearsal and short video :t15, 2027-01-10, 1d
   16 Presentation script      :t16, 2027-01-10, 1d
+  18 Executive report         :t18, 2027-01-09, 2d
   First presentation          :milestone, m1, 2027-01-11, 0d
 ```
 
@@ -64,6 +66,8 @@ gantt
 | 14 | E6 | Genie space | Six test questions match the control queries | 4 | 09/01 | To do |
 | 15 | E7 | Rehearsal and short video | Video under 3 minutes | 3 | 10/01 | To do |
 | 16 | E7 | Presentation script | Script reviewed | 1 | 10/01 | To do |
+| 17 | E4 | Data and crossings review with the owner | Owner's decision recorded before the dimensions are extended | 1 | 24/12 | Done 24/12 |
+| 18 | E7 | Executive report: document, one-page summary and deck from one source | Every figure with its period and source | 6 | 10/01 | To do |
 
 ## Insurance Data Product (planned)
 
@@ -84,6 +88,7 @@ gantt
   5 Contracts and product card :t5, 2027-01-16, 1d
   6 Solvency II lines of business and glossary :t6, 2027-01-16, 1d
   section E4 Product
+  11 Data and crossings review :t11, 2027-01-15, 1d
   7 Gold tables and metric views :t7, 2027-01-19, 2d
   section E5 Consumption
   8 Dashboard                 :t8, 2027-01-21, 2d
@@ -104,3 +109,4 @@ gantt
 | 8 | E5 | Benchmark dashboard | Published with the publisher's permissions | 4 | 22/01 | To do |
 | 9 | E5 | Genie space | Five correct test questions | 4 | 22/01 | To do |
 | 10 | E6 | README and short video | Video under 3 minutes | 3 | 23/01 | To do |
+| 11 | E4 | Data and crossings review with the owner | Owner's decision recorded before the gold tables | 1 | 15/01 | To do |
