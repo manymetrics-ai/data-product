@@ -3,7 +3,7 @@
 # Every figure has a control query against the metric views; before publishing, every query must return the value.
 # Language of statements: Spanish (audience). Decided by the owner on 2026-12-24.
 product: graduate_employability
-verified_on: "2026-12-24"
+verified_on: "2026-12-24"  # all control queries returned the figures (Genie One)
 latest_periods: {quarterly: "2026-Q3", annual_by_field: "2025", eurostat: "2025"}
 citation: "Fuente: INE (CC BY 4.0) · Fuente: Eurostat. Estadísticas públicas agregadas; no es una estadística oficial."
 findings:
