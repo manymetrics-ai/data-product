@@ -8,9 +8,9 @@ Last update: 2026-12-24. Effort is estimated in hours; a story is done when its 
 
 | Product | Done | Total | Progress |
 |---|---|---|---|
-| graduate_employability | 36 h (stories 1 to 6) | 74 h | 49 % |
+| graduate_employability | 39 h (stories 1 to 7) | 74 h | 53 % |
 | Insurance Data Product (planned) | 0 h | 45 h | 0 % |
-| All | 36 h | 119 h | 30 % |
+| All | 39 h | 119 h | 33 % |
 
 ## graduate_employability
 
@@ -29,7 +29,7 @@ gantt
   5 Pipeline with expectations :done, t5, 2026-12-23, 1d
   6 Dimensions                :done, t6, 2026-12-24, 1d
   section E3 Contract
-  7 Source contracts          :t7, 2027-01-03, 1d
+  7 Source contracts          :done, t7, 2026-12-24, 1d
   8 Output contracts and card :t8, 2027-01-03, 1d
   9 Governance CI             :t9, 2027-01-04, 1d
   10 Codes and glossary       :t10, 2027-01-04, 1d
@@ -54,7 +54,7 @@ gantt
 | 4 | E2 | Download INE, Eurostat and SIIU into the landing Volume automatically | Files with source and extraction date | 6 | 29/12 | Done 23/12 (SIIU pending its download address) |
 | 5 | E2 | Pipeline with expectations and quarantine before bronze | Failing rows in quarantine with their reason | 6 | 31/12 | Done 23/12 |
 | 6 | E2 | Education, degree and territory dimensions | Every level and field in the facts has a match | 8 | 02/01 | Done 24/12 (degree dimension waits for SIIU) |
-| 7 | E3 | One contract per source | Contracts valid against the ODCS JSON Schema | 3 | 03/01 | To do |
+| 7 | E3 | One contract per source | Contracts valid against the ODCS JSON Schema | 3 | 03/01 | Done 24/12 |
 | 8 | E3 | Output contracts and ODPS card with the ten dimensions | CI validates contract and card | 4 | 03/01 | To do |
 | 9 | E3 | CI rejects changes without contract, dimensions or glossary term | An incomplete change fails in CI | 3 | 04/01 | To do (partly covered by the current CI) |
 | 10 | E3 | Standard codes and glossary terms on every gold column | 100 % of gold columns with a code or term | 2 | 04/01 | To do |
