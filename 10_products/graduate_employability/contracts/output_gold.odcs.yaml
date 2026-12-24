@@ -251,121 +251,11 @@ schema:
     authoritativeDefinitions:
     - type: businessDefinition
       url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
-  - name: territory_code
+  - name: reference_period_code
     logicalType: string
     physicalType: string
-    description: Territory
+    description: 'Normalised reference period: 2026-Q3 for a quarter, 2025 for a year'
     required: true
-    primaryKey: true
-    customProperties:
-    - property: glossaryTerm
-      value: territory
-    authoritativeDefinitions:
-    - type: businessDefinition
-      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
-  - name: sex_code
-    logicalType: string
-    physicalType: string
-    description: 'Sex: T, M or F'
-    required: true
-    primaryKey: true
-    customProperties:
-    - property: glossaryTerm
-      value: sex
-    authoritativeDefinitions:
-    - type: businessDefinition
-      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#sex
-  - name: age_group_code
-    logicalType: string
-    physicalType: string
-    description: Age group
-    required: true
-    primaryKey: true
-    customProperties:
-    - property: glossaryTerm
-      value: age_group
-    authoritativeDefinitions:
-    - type: businessDefinition
-      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#age_group
-  - name: education_level_code
-    logicalType: string
-    physicalType: string
-    description: Education level
-    required: true
-    primaryKey: true
-    customProperties:
-    - property: glossaryTerm
-      value: education_level
-    authoritativeDefinitions:
-    - type: businessDefinition
-      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
-  - name: rate_pct
-    logicalType: number
-    physicalType: double
-    description: Value of the indicator in percent
-    customProperties:
-    - property: glossaryTerm
-      value: indicator
-    authoritativeDefinitions:
-    - type: businessDefinition
-      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#indicator
-  - &id001
-    name: citation_name
-    logicalType: string
-    physicalType: string
-    description: How the source must be cited
-    required: true
-    customProperties:
-    - property: glossaryTerm
-      value: citation
-    authoritativeDefinitions:
-    - type: businessDefinition
-      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#citation
-  - &id002
-    name: licence_name
-    logicalType: string
-    physicalType: string
-    description: Licence of the source
-    required: true
-    customProperties:
-    - property: glossaryTerm
-      value: licence
-    authoritativeDefinitions:
-    - type: businessDefinition
-      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#licence
-  quality:
-  - name: rate_pct_between_0_and_100
-    description: A rate is between 0 and 100
-    type: custom
-    dimension: accuracy
-    severity: error
-    businessImpact: operational
-    engine: databricks-lakeflow-expectations
-    implementation: rate_pct IS NULL OR rate_pct BETWEEN 0 AND 100
-  - name: one_row_per_grain
-    description: One row per indicator, quarter, territory, sex, age group and education level
-    type: custom
-    dimension: uniqueness
-    severity: error
-    businessImpact: operational
-    engine: databricks-lakeflow-expectations
-    implementation: COUNT(*) OVER (PARTITION BY indicator_code, period_start_date, territory_code, sex_code, age_group_code,
-      education_level_code) = 1
-- name: fct_labour_rates_by_field_annual
-  physicalName: fct_labour_rates_by_field_annual
-  physicalType: table
-  businessName: Annual labour market rates by field of education
-  description: 'Activity, unemployment and employment rates by field of education (EPA sub-sample variables). The employment
-    rate is derived: activity rate x (1 - unemployment rate / 100); for ICT in 2025 it gives 81.72, the figure published by
-    INE.'
-  dataGranularityDescription: One row per year, territory, sex, age group and field of education
-  properties:
-  - name: year_code
-    logicalType: string
-    physicalType: string
-    description: Year
-    required: true
-    primaryKey: true
     customProperties:
     - property: glossaryTerm
       value: reference_period
@@ -408,6 +298,299 @@ schema:
     authoritativeDefinitions:
     - type: businessDefinition
       url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#age_group
+  - name: ine_age_group_name
+    logicalType: string
+    physicalType: string
+    description: Age group exactly as INE publishes it
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: age_group
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#age_group
+  - name: education_level_code
+    logicalType: string
+    physicalType: string
+    description: Education level
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: education_level
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
+  - name: rate_pct
+    logicalType: number
+    physicalType: double
+    description: Value of the indicator in percent
+    customProperties:
+    - property: glossaryTerm
+      value: indicator
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#indicator
+  - name: source_frequency_code
+    logicalType: string
+    physicalType: string
+    description: 'Frequency of the source: quarterly'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: source_frequency
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#source_frequency
+  - name: target_population_code
+    logicalType: string
+    physicalType: string
+    description: 'Population the figure measures: total_population_by_age'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: target_population
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#target_population
+  - name: employment_concept_code
+    logicalType: string
+    physicalType: string
+    description: 'How employment is measured: lfs_survey_es'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: employment_concept
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#employment_concept
+  - name: value_origin_code
+    logicalType: string
+    physicalType: string
+    description: published (the value comes from INE as it is)
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: value_origin
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#value_origin
+  - name: derivation_formula_name
+    logicalType: string
+    physicalType: string
+    description: Formula of a derived value; required when value_origin_code is derived
+    customProperties:
+    - property: glossaryTerm
+      value: derivation_formula
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#derivation_formula
+  - name: cell_status_code
+    logicalType: string
+    physicalType: string
+    description: 'Status of the cell as the source publishes it: ok, secret, low_reliability, provisional, break_in_series,
+      definition_differs, not_applicable'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: cell_status
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#cell_status
+  - name: citation_name
+    logicalType: string
+    physicalType: string
+    description: How the source must be cited
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: citation
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#citation
+  - name: licence_name
+    logicalType: string
+    physicalType: string
+    description: Licence of the source
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: licence
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#licence
+  quality:
+  - name: rate_pct_between_0_and_100
+    description: A rate is between 0 and 100
+    type: custom
+    dimension: accuracy
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: rate_pct IS NULL OR rate_pct BETWEEN 0 AND 100
+  - name: age_groups_of_each_indicator
+    description: Each indicator only has the age groups INE publishes for it; groups are never mixed
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: (indicator_code = 'employment_rate' AND age_group_code IN ('Y20T24', 'Y25T29', 'Y30T34', 'Y35T39', 'Y40T44',
+      'Y45T49', 'Y50T54', 'Y55T64')) OR (indicator_code = 'unemployment_rate' AND age_group_code IN ('Y16T24', 'Y25T54', 'Y55T74'))
+  - name: rate_present_unless_secret
+    description: A rate is missing only when INE marks it as secret
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: rate_pct IS NOT NULL OR cell_status_code = 'secret'
+  - name: source_frequency_allowed
+    description: Frequency is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: source_frequency_code IN ('quarterly')
+  - name: target_population_allowed
+    description: Population is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: target_population_code IN ('total_population_by_age')
+  - name: employment_concept_allowed
+    description: Employment concept is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: employment_concept_code IN ('lfs_survey_es')
+  - name: value_origin_allowed
+    description: Origin is published or derived
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_origin_code IN ('published', 'derived')
+  - name: cell_status_allowed
+    description: Cell status is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: cell_status_code IN ('ok', 'secret', 'low_reliability', 'provisional', 'break_in_series', 'definition_differs',
+      'not_applicable')
+  - name: formula_required_if_derived
+    description: A derived value carries its formula
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_origin_code <> 'derived' OR derivation_formula_name IS NOT NULL
+  - name: citation_not_empty
+    description: Every row carries the citation of its source
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: citation_name IS NOT NULL AND trim(citation_name) <> ''
+  - name: one_row_per_grain
+    description: One row per indicator_code, period_start_date, territory_code, sex_code, age_group_code, education_level_code
+      (checked after the run)
+    type: sql
+    dimension: uniqueness
+    severity: error
+    businessImpact: operational
+    query: SELECT COUNT(*) FROM (SELECT indicator_code, period_start_date, territory_code, sex_code, age_group_code, education_level_code
+      FROM ${table} GROUP BY ALL HAVING COUNT(*) > 1)
+    mustBe: 0
+- name: fct_labour_rates_by_field_annual
+  physicalName: fct_labour_rates_by_field_annual
+  physicalType: table
+  businessName: Annual labour market rates by field of education
+  description: 'Activity, unemployment and employment rates by field of education (EPA sub-sample variables). The employment
+    rate is derived: activity rate x (1 - unemployment rate / 100); for ICT in 2025 it gives 81.72, the figure published by
+    INE.'
+  dataGranularityDescription: One row per year, territory, sex, age group and field of education
+  properties:
+  - name: year_code
+    logicalType: string
+    physicalType: string
+    description: Year
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: reference_period
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
+  - name: reference_period_code
+    logicalType: string
+    physicalType: string
+    description: 'Normalised reference period: 2026-Q3 for a quarter, 2025 for a year'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: reference_period
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
+  - name: territory_code
+    logicalType: string
+    physicalType: string
+    description: Territory
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: territory
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+  - name: sex_code
+    logicalType: string
+    physicalType: string
+    description: 'Sex: T, M or F'
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: sex
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#sex
+  - name: age_group_code
+    logicalType: string
+    physicalType: string
+    description: Age group
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: age_group
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#age_group
+  - name: ine_age_group_name
+    logicalType: string
+    physicalType: string
+    description: Age group exactly as INE publishes it
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: age_group
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#age_group
   - name: field_of_education_code
     logicalType: string
     physicalType: string
@@ -420,6 +603,28 @@ schema:
     authoritativeDefinitions:
     - type: businessDefinition
       url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#field_of_education
+  - name: field_classification_code
+    logicalType: string
+    physicalType: string
+    description: 'Classification of the field: CNED-2014/ISCED-F-2013'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: field_classification
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#field_classification
+  - name: residual_category_flag
+    logicalType: boolean
+    physicalType: boolean
+    description: True for 00 (generic programmes) and 99 (not stated); shown apart
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: residual_category
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#residual_category
   - name: activity_rate_pct
     logicalType: number
     physicalType: double
@@ -450,8 +655,94 @@ schema:
     authoritativeDefinitions:
     - type: businessDefinition
       url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#employment_rate
-  - *id001
-  - *id002
+  - name: source_frequency_code
+    logicalType: string
+    physicalType: string
+    description: 'Frequency of the source: annual'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: source_frequency
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#source_frequency
+  - name: target_population_code
+    logicalType: string
+    physicalType: string
+    description: 'Population the figure measures: total_population_by_age'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: target_population
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#target_population
+  - name: employment_concept_code
+    logicalType: string
+    physicalType: string
+    description: 'How employment is measured: lfs_survey_es'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: employment_concept
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#employment_concept
+  - name: value_origin_code
+    logicalType: string
+    physicalType: string
+    description: 'derived: employment_rate_pct is calculated; activity and unemployment rates are published'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: value_origin
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#value_origin
+  - name: derivation_formula_name
+    logicalType: string
+    physicalType: string
+    description: Formula of a derived value; required when value_origin_code is derived
+    customProperties:
+    - property: glossaryTerm
+      value: derivation_formula
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#derivation_formula
+  - name: cell_status_code
+    logicalType: string
+    physicalType: string
+    description: 'Status of the cell as the source publishes it: ok, secret, low_reliability, provisional, break_in_series,
+      definition_differs, not_applicable'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: cell_status
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#cell_status
+  - name: citation_name
+    logicalType: string
+    physicalType: string
+    description: How the source must be cited
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: citation
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#citation
+  - name: licence_name
+    logicalType: string
+    physicalType: string
+    description: Licence of the source
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: licence
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#licence
   quality:
   - name: activity_rate_pct_between_0_and_100
     description: A rate is between 0 and 100
@@ -486,6 +777,105 @@ schema:
     engine: databricks-lakeflow-expectations
     implementation: employment_rate_pct IS NULL OR ABS(employment_rate_pct - ROUND(activity_rate_pct * (1 - unemployment_rate_pct
       / 100), 2)) < 0.01
+  - name: age_groups_allowed
+    description: Only the age groups INE publishes for this table
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: age_group_code IN ('Y-GE16', 'Y16T24', 'Y25T34', 'Y35T44', 'Y45T54', 'Y-GE55')
+  - name: field_classification_allowed
+    description: Field classification is CNED-2014/ISCED-F-2013
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: field_classification_code = 'CNED-2014/ISCED-F-2013'
+  - name: residual_flag_matches_field
+    description: Residual flag is true exactly for fields 00 and 99
+    type: custom
+    dimension: consistency
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: residual_category_flag = (field_of_education_code IN ('00', '99'))
+  - name: employment_null_if_input_missing
+    description: The derived rate is null when an input is missing, never 0
+    type: custom
+    dimension: consistency
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: (employment_rate_pct IS NULL) = (activity_rate_pct IS NULL OR unemployment_rate_pct IS NULL)
+  - name: source_frequency_allowed
+    description: Frequency is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: source_frequency_code IN ('annual')
+  - name: target_population_allowed
+    description: Population is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: target_population_code IN ('total_population_by_age')
+  - name: employment_concept_allowed
+    description: Employment concept is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: employment_concept_code IN ('lfs_survey_es')
+  - name: value_origin_allowed
+    description: Origin is published or derived
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_origin_code IN ('published', 'derived')
+  - name: cell_status_allowed
+    description: Cell status is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: cell_status_code IN ('ok', 'secret', 'low_reliability', 'provisional', 'break_in_series', 'definition_differs',
+      'not_applicable')
+  - name: formula_required_if_derived
+    description: A derived value carries its formula
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_origin_code <> 'derived' OR derivation_formula_name IS NOT NULL
+  - name: citation_not_empty
+    description: Every row carries the citation of its source
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: citation_name IS NOT NULL AND trim(citation_name) <> ''
+  - name: one_row_per_grain
+    description: One row per year_code, territory_code, sex_code, age_group_code, field_of_education_code (checked after the
+      run)
+    type: sql
+    dimension: uniqueness
+    severity: error
+    businessImpact: operational
+    query: SELECT COUNT(*) FROM (SELECT year_code, territory_code, sex_code, age_group_code, field_of_education_code FROM
+      ${table} GROUP BY ALL HAVING COUNT(*) > 1)
+    mustBe: 0
 - name: fct_recent_graduates_employment_annual
   physicalName: fct_recent_graduates_employment_annual
   physicalType: table
@@ -505,6 +895,17 @@ schema:
     authoritativeDefinitions:
     - type: businessDefinition
       url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
+  - name: reference_period_code
+    logicalType: string
+    physicalType: string
+    description: 'Normalised reference period: 2026-Q3 for a quarter, 2025 for a year'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: reference_period
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
   - name: territory_code
     logicalType: string
     physicalType: string
@@ -517,6 +918,30 @@ schema:
     authoritativeDefinitions:
     - type: businessDefinition
       url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+  - name: sex_code
+    logicalType: string
+    physicalType: string
+    description: 'Sex: T, M or F'
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: sex
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#sex
+  - name: age_group_code
+    logicalType: string
+    physicalType: string
+    description: Age group (Eurostat code)
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: age_group
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#age_group
   - name: education_level_code
     logicalType: string
     physicalType: string
@@ -551,8 +976,104 @@ schema:
     authoritativeDefinitions:
     - type: businessDefinition
       url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#recent_graduate
-  - *id001
-  - *id002
+  - name: source_frequency_code
+    logicalType: string
+    physicalType: string
+    description: 'Frequency of the source: annual'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: source_frequency
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#source_frequency
+  - name: target_population_code
+    logicalType: string
+    physicalType: string
+    description: 'Population the figure measures: recent_graduates_1_3_years when duration_code is Y1-3, otherwise graduates_by_years_since_graduation'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: target_population
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#target_population
+  - name: employment_concept_code
+    logicalType: string
+    physicalType: string
+    description: 'How employment is measured: lfs_survey_eu'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: employment_concept
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#employment_concept
+  - name: value_origin_code
+    logicalType: string
+    physicalType: string
+    description: published (the value comes from Eurostat as it is)
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: value_origin
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#value_origin
+  - name: derivation_formula_name
+    logicalType: string
+    physicalType: string
+    description: Formula of a derived value; required when value_origin_code is derived
+    customProperties:
+    - property: glossaryTerm
+      value: derivation_formula
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#derivation_formula
+  - name: cell_status_code
+    logicalType: string
+    physicalType: string
+    description: 'Status of the cell as the source publishes it: ok, secret, low_reliability, provisional, break_in_series,
+      definition_differs, not_applicable'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: cell_status
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#cell_status
+  - name: citation_name
+    logicalType: string
+    physicalType: string
+    description: How the source must be cited
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: citation
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#citation
+  - name: licence_name
+    logicalType: string
+    physicalType: string
+    description: Licence of the source
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: licence
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#licence
+  - name: source_flag_code
+    logicalType: string
+    physicalType: string
+    description: Eurostat flag as published (b, d, bd...)
+    customProperties:
+    - property: glossaryTerm
+      value: cell_status
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#cell_status
   quality:
   - name: employment_rate_pct_between_0_and_100
     description: A rate is between 0 and 100
@@ -562,6 +1083,81 @@ schema:
     businessImpact: operational
     engine: databricks-lakeflow-expectations
     implementation: employment_rate_pct IS NULL OR employment_rate_pct BETWEEN 0 AND 100
+  - name: age_group_allowed
+    description: Eurostat publishes this indicator for ages 20 to 34
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: age_group_code = 'Y20-34'
+  - name: source_frequency_allowed
+    description: Frequency is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: source_frequency_code IN ('annual')
+  - name: target_population_allowed
+    description: Population is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: target_population_code IN ('recent_graduates_1_3_years', 'graduates_by_years_since_graduation')
+  - name: employment_concept_allowed
+    description: Employment concept is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: employment_concept_code IN ('lfs_survey_eu')
+  - name: value_origin_allowed
+    description: Origin is published or derived
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_origin_code IN ('published', 'derived')
+  - name: cell_status_allowed
+    description: Cell status is one of the agreed values
+    type: custom
+    dimension: conformity
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: cell_status_code IN ('ok', 'secret', 'low_reliability', 'provisional', 'break_in_series', 'definition_differs',
+      'not_applicable')
+  - name: formula_required_if_derived
+    description: A derived value carries its formula
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: value_origin_code <> 'derived' OR derivation_formula_name IS NOT NULL
+  - name: citation_not_empty
+    description: Every row carries the citation of its source
+    type: custom
+    dimension: completeness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: citation_name IS NOT NULL AND trim(citation_name) <> ''
+  - name: one_row_per_grain
+    description: One row per year_code, territory_code, sex_code, age_group_code, education_level_code, duration_code (checked
+      after the run)
+    type: sql
+    dimension: uniqueness
+    severity: error
+    businessImpact: operational
+    query: SELECT COUNT(*) FROM (SELECT year_code, territory_code, sex_code, age_group_code, education_level_code, duration_code
+      FROM ${table} GROUP BY ALL HAVING COUNT(*) > 1)
+    mustBe: 0
 slaProperties:
 - property: frequency
   value: 1

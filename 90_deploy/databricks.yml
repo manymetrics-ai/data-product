@@ -61,6 +61,8 @@ resources:
             path: ../10_products/graduate_employability/pipelines/gold_dims.py
         - file:
             path: ../10_products/graduate_employability/pipelines/silver.py
+        - file:
+            path: ../10_products/graduate_employability/pipelines/gold_facts.py
       configuration:
         landing_path: /Volumes/${var.catalog}/${var.schema}/${var.landing_volume}
         source_dir: ${workspace.file_path}/10_products/graduate_employability/pipelines

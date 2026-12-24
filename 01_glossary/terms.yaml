@@ -168,3 +168,90 @@ terms:
   source: Terms of use of each source
   related:
   - citation
+- id: source_frequency
+  label:
+    en: Source frequency
+    es: Frecuencia de la fuente
+  definition:
+    en: How often the source publishes the figure (quarterly, annual or once per graduate cohort).
+    es: Cada cuánto publica la fuente la cifra (trimestral, anual o una vez por promoción).
+  source: Data review of graduate_employability, 24/12/2026
+  related:
+  - reference_period
+- id: target_population
+  label:
+    en: Target population
+    es: Población objetivo
+  definition:
+    en: The group of people a figure refers to, such as the whole population of an age group or recent graduates.
+      Figures of different populations are shown side by side, never mixed.
+    es: Grupo de personas al que se refiere una cifra, como toda la población de un tramo de edad o los titulados
+      recientes. Las cifras de poblaciones distintas se muestran en paralelo, nunca mezcladas.
+  source: Data review of graduate_employability, 24/12/2026
+  related:
+  - age_group
+  - years_since_graduation
+- id: employment_concept
+  label:
+    en: Employment concept
+    es: Concepto de empleo
+  definition:
+    en: How employment is measured. A labour force survey asks people; Social Security affiliation counts
+      registrations. They do not give the same figure.
+    es: Cómo se mide el empleo. La encuesta de población activa pregunta a las personas; la afiliación a la Seguridad
+      Social cuenta altas. No dan la misma cifra.
+  source: INE, Labour Force Survey methodology; Eurostat, EU Labour Force Survey
+  related:
+  - employment_rate
+- id: field_classification
+  label:
+    en: Field classification
+    es: Clasificación de campos
+  definition:
+    en: Classification used for fields of education. INE uses CNED-2014, equivalent to the international ISCED-F 2013.
+    es: Clasificación de los campos de formación. El INE usa la CNED-2014, equivalente a la internacional ISCED-F 2013.
+  source: INE, CNED-2014; UNESCO, ISCED-F 2013
+  related:
+  - field_of_education
+- id: residual_category
+  label:
+    en: Residual category
+    es: Categoría residual
+  definition:
+    en: A category that is not a real field (generic programmes or not stated). It is kept and shown apart.
+    es: Categoría que no es un campo real (programas generales o no consta). Se conserva y se muestra aparte.
+  source: Data review of graduate_employability, 24/12/2026
+  related:
+  - field_of_education
+- id: value_origin
+  label:
+    en: Value origin
+    es: Origen del valor
+  definition:
+    en: Whether a value is published by the source or derived by this product from published values.
+    es: Si un valor lo publica la fuente o lo calcula este producto a partir de valores publicados.
+  source: Data review of graduate_employability, 24/12/2026
+  related:
+  - derivation_formula
+- id: derivation_formula
+  label:
+    en: Derivation formula
+    es: Fórmula de cálculo
+  definition:
+    en: The formula used to derive a value. Every derived value carries it.
+    es: Fórmula con la que se calcula un valor. Todo valor calculado la lleva.
+  source: Data review of graduate_employability, 24/12/2026
+  related:
+  - value_origin
+- id: cell_status
+  label:
+    en: Cell status
+    es: Estado de la celda
+  definition:
+    en: Status of a figure as the source publishes it (ok, secret, low reliability, provisional, break in series,
+      definition differs or not applicable).
+    es: Estado de una cifra tal como lo publica la fuente (correcta, secreta, baja fiabilidad, provisional, ruptura
+      de serie, definición distinta o no aplicable).
+  source: INE (secret and provisional data); Eurostat flags
+  related:
+  - indicator
