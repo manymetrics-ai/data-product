@@ -20,3 +20,11 @@ The weekly schedule is deployed paused. Turn it on after the first manual run.
 pip install pyyaml jsonschema
 python 90_deploy/ci/validate.py
 ```
+
+## Dashboard
+
+`dashboards/graduate_employability.lvdash.json` is the AI/BI dashboard of graduate_employability (story 13): four pages,
+one per group of analyses (A1 to A6). Every dataset reads a metric view, so rates are never averaged.
+It is deployed with the bundle (`resources.dashboards`) on the warehouse named "Serverless Starter Warehouse" and shared
+only inside the Databricks account (`embed_credentials: false`). Outside the account, results are shared with the
+public results page. Dataset queries name `workspace.prueba`, the dev target.

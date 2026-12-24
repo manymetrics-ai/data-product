@@ -1,0 +1,1676 @@
+{
+  "datasets": [
+    {
+      "name": "ds_q_higher",
+      "displayName": "EPA trimestral, estudios superiores",
+      "queryLines": [
+        "SELECT reference_period_code, sex_code, age_group_code, age_group_name,\n",
+        "  MEASURE(employment_rate_pct) AS employment_rate_pct, MEASURE(unemployment_rate_pct) AS unemployment_rate_pct\n",
+        "FROM workspace.prueba.metric_labour_rates_quarterly\n",
+        "WHERE territory_code = 'ES' AND education_level_code = 'ED5-8'\n",
+        "GROUP BY ALL"
+      ]
+    },
+    {
+      "name": "ds_q_kpi",
+      "displayName": "EPA trimestral, cifras destacadas",
+      "queryLines": [
+        "SELECT reference_period_code, sex_code,\n",
+        "  MAX(CASE WHEN age_group_code = 'Y25T29' THEN employment_rate_pct END) AS employment_25_29_pct,\n",
+        "  MAX(CASE WHEN age_group_code = 'Y30T34' THEN employment_rate_pct END) AS employment_30_34_pct,\n",
+        "  MAX(CASE WHEN age_group_code = 'Y16T24' THEN unemployment_rate_pct END) AS unemployment_16_24_pct\n",
+        "FROM (SELECT reference_period_code, sex_code, age_group_code,\n",
+        "        MEASURE(employment_rate_pct) AS employment_rate_pct, MEASURE(unemployment_rate_pct) AS unemployment_rate_pct\n",
+        "      FROM workspace.prueba.metric_labour_rates_quarterly WHERE territory_code = 'ES' AND education_level_code = 'ED5-8' GROUP BY ALL)\n",
+        "GROUP BY reference_period_code, sex_code"
+      ]
+    },
+    {
+      "name": "ds_q_levels",
+      "displayName": "EPA trimestral, por nivel (últimos 12 trimestres)",
+      "queryLines": [
+        "SELECT * FROM (\n",
+        "  SELECT period_start_date, reference_period_code, sex_code, age_group_code, age_group_name, education_level_name,\n",
+        "    MEASURE(employment_rate_pct) AS employment_rate_pct\n",
+        "  FROM workspace.prueba.metric_labour_rates_quarterly\n",
+        "  WHERE territory_code = 'ES' AND education_level_code IN ('ED0', 'ED1-2', 'ED3_4', 'ED5-8')\n",
+        "  GROUP BY ALL)\n",
+        "WHERE employment_rate_pct IS NOT NULL\n",
+        "  AND period_start_date >= (SELECT add_months(MAX(period_start_date), -33) FROM workspace.prueba.fct_labour_rates_quarterly)"
+      ]
+    },
+    {
+      "name": "ds_q_advantage",
+      "displayName": "EPA trimestral, ventaja de los estudios superiores",
+      "queryLines": [
+        "SELECT * FROM (\n",
+        "  SELECT reference_period_code, sex_code, age_group_code, age_group_name,\n",
+        "    MEASURE(employment_advantage_higher_education_pct) AS advantage_pts\n",
+        "  FROM workspace.prueba.metric_labour_rates_quarterly\n",
+        "  WHERE territory_code = 'ES'\n",
+        "  GROUP BY ALL)\n",
+        "WHERE advantage_pts IS NOT NULL"
+      ]
+    },
+    {
+      "name": "ds_f_rank",
+      "displayName": "EPA por campo, total de sexos",
+      "queryLines": [
+        "SELECT reference_period_code, age_group_code, age_group_name, field_of_education_name,\n",
+        "  MEASURE(activity_rate_pct) AS activity_rate_pct, MEASURE(unemployment_rate_pct) AS unemployment_rate_pct,\n",
+        "  MEASURE(employment_rate_pct) AS employment_rate_pct\n",
+        "FROM workspace.prueba.metric_labour_rates_by_field_annual\n",
+        "WHERE territory_code = 'ES' AND sex_code = 'T' AND field_of_education_code <> 'TOTAL' AND NOT residual_category_flag\n",
+        "GROUP BY ALL"
+      ]
+    },
+    {
+      "name": "ds_f_residual",
+      "displayName": "EPA por campo, categorías residuales",
+      "queryLines": [
+        "SELECT reference_period_code, age_group_code, age_group_name, field_of_education_code, field_of_education_name,\n",
+        "  MEASURE(activity_rate_pct) AS activity_rate_pct, MEASURE(unemployment_rate_pct) AS unemployment_rate_pct,\n",
+        "  MEASURE(employment_rate_pct) AS employment_rate_pct\n",
+        "FROM workspace.prueba.metric_labour_rates_by_field_annual\n",
+        "WHERE territory_code = 'ES' AND sex_code = 'T' AND residual_category_flag\n",
+        "GROUP BY ALL"
+      ]
+    },
+    {
+      "name": "ds_f_gender",
+      "displayName": "EPA por campo, mujeres y hombres",
+      "queryLines": [
+        "SELECT reference_period_code, age_group_code, age_group_name, field_of_education_name,\n",
+        "  CASE sex_code WHEN 'F' THEN 'Mujeres' ELSE 'Hombres' END AS sex_name,\n",
+        "  MEASURE(employment_rate_pct) AS employment_rate_pct\n",
+        "FROM workspace.prueba.metric_labour_rates_by_field_annual\n",
+        "WHERE territory_code = 'ES' AND sex_code IN ('F', 'M') AND field_of_education_code <> 'TOTAL' AND NOT residual_category_flag\n",
+        "GROUP BY ALL"
+      ]
+    },
+    {
+      "name": "ds_e_trend",
+      "displayName": "Eurostat, España y UE-27",
+      "queryLines": [
+        "SELECT reference_period_code, education_level_code, education_level_name, years_since_graduation_code,\n",
+        "  concat(territory_name, ' · ', CASE years_since_graduation_code WHEN 'Y1-3' THEN '1 a 3 años' WHEN 'Y_LE3' THEN 'hasta 3 años' WHEN 'Y_GT3' THEN 'más de 3 años' WHEN 'Y_LE5' THEN 'hasta 5 años' WHEN 'Y_GT5' THEN 'más de 5 años' ELSE 'todos los tramos' END) AS series_name,\n",
+        "  MEASURE(employment_rate_pct) AS employment_rate_pct\n",
+        "FROM workspace.prueba.metric_recent_graduates_employment_annual\n",
+        "WHERE territory_code IN ('ES', 'EU27_2020') AND reference_period_code >= '2016'\n",
+        "  AND education_level_code IN ('ED0-2', 'ED3_4', 'ED5-8', 'TOTAL')\n",
+        "GROUP BY ALL"
+      ]
+    },
+    {
+      "name": "ds_e_gap",
+      "displayName": "Eurostat, diferencia España menos UE-27 en el último año",
+      "queryLines": [
+        "SELECT education_level_name, years_since_graduation_code,\n",
+        "  concat('España menos UE-27 · ', CASE years_since_graduation_code WHEN 'Y1-3' THEN '1 a 3 años' WHEN 'Y_LE3' THEN 'hasta 3 años' WHEN 'Y_GT3' THEN 'más de 3 años' WHEN 'Y_LE5' THEN 'hasta 5 años' WHEN 'Y_GT5' THEN 'más de 5 años' ELSE 'todos los tramos' END) AS series_name,\n",
+        "  MEASURE(employment_gap_spain_eu_pct) AS gap_pts\n",
+        "FROM workspace.prueba.metric_recent_graduates_employment_annual\n",
+        "WHERE reference_period_code = (SELECT MAX(year_code) FROM workspace.prueba.fct_recent_graduates_employment_annual)\n",
+        "  AND education_level_code IN ('ED0-2', 'ED3_4', 'ED5-8', 'TOTAL')\n",
+        "GROUP BY ALL"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "p1",
+      "displayName": "1. Situación actual",
+      "layout": [
+        {
+          "widget": {
+            "name": "t01",
+            "textbox_spec": "# Situación actual\nEPA · Trimestral · Personas con estudios superiores (ISCED 5 a 8), ambos sexos, España. El INE publica estas tablas solo para el total de sexos"
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "f02",
+            "queries": [
+              {
+                "name": "f_ds_q_higher_reference_period_code",
+                "query": {
+                  "datasetName": "ds_q_higher",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "reference_period_code",
+                      "expression": "`reference_period_code`"
+                    },
+                    {
+                      "name": "reference_period_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "f_ds_q_kpi_reference_period_code",
+                "query": {
+                  "datasetName": "ds_q_kpi",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "reference_period_code",
+                      "expression": "`reference_period_code`"
+                    },
+                    {
+                      "name": "reference_period_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "reference_period_code",
+                    "displayName": "Trimestre",
+                    "queryName": "f_ds_q_higher_reference_period_code"
+                  },
+                  {
+                    "fieldName": "reference_period_code",
+                    "displayName": "Trimestre",
+                    "queryName": "f_ds_q_kpi_reference_period_code"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Trimestre"
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "2026-Q3"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "c03",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_q_kpi",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "max(employment_25_29_pct)",
+                      "expression": "MAX(`employment_25_29_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(employment_25_29_pct)",
+                  "displayName": "Tasa de empleo, 25 a 29 años (%)",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de empleo, 25 a 29 años (%)",
+                "showDescription": true,
+                "description": "EPA · Trimestral"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "c04",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_q_kpi",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "max(employment_30_34_pct)",
+                      "expression": "MAX(`employment_30_34_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(employment_30_34_pct)",
+                  "displayName": "Tasa de empleo, 30 a 34 años (%)",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de empleo, 30 a 34 años (%)",
+                "showDescription": true,
+                "description": "EPA · Trimestral"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "c05",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_q_kpi",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "max(unemployment_16_24_pct)",
+                      "expression": "MAX(`unemployment_16_24_pct`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(unemployment_16_24_pct)",
+                  "displayName": "Tasa de paro, 16 a 24 años (%)",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de paro, 16 a 24 años (%)",
+                "showDescription": true,
+                "description": "EPA · Trimestral"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "w06",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_q_higher",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "age_group_name",
+                      "expression": "`age_group_name`"
+                    },
+                    {
+                      "name": "employment_rate_pct",
+                      "expression": "`employment_rate_pct`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "age_group_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Tramo de edad",
+                  "axis": {
+                    "title": "Tramo de edad"
+                  }
+                },
+                "y": {
+                  "fieldName": "employment_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Tasa de empleo (%)",
+                  "axis": {
+                    "title": "Tasa de empleo (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de empleo por tramo de edad (%)",
+                "showDescription": true,
+                "description": "EPA · Trimestral. Tramos que publica el INE para el empleo"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w07",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_q_higher",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "age_group_name",
+                      "expression": "`age_group_name`"
+                    },
+                    {
+                      "name": "unemployment_rate_pct",
+                      "expression": "`unemployment_rate_pct`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "age_group_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Tramo de edad",
+                  "axis": {
+                    "title": "Tramo de edad"
+                  }
+                },
+                "y": {
+                  "fieldName": "unemployment_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Tasa de paro (%)",
+                  "axis": {
+                    "title": "Tasa de paro (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de paro por tramo de edad (%)",
+                "showDescription": true,
+                "description": "EPA · Trimestral. Tramos que publica el INE para el paro; no se comparan con los del empleo"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 5,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "t08",
+            "textbox_spec": "Fuente: INE (CC BY 4.0) · Fuente: Eurostat. Estadísticas públicas agregadas; no es una estadística oficial. Prototipo de manymetrics.ai."
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 6,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "p2",
+      "displayName": "2. Evolución y ventaja",
+      "layout": [
+        {
+          "widget": {
+            "name": "t09",
+            "textbox_spec": "# Evolución y ventaja\nEPA · Trimestral · Ambos sexos, España (el INE publica estas tablas solo para el total de sexos)"
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "f10",
+            "queries": [
+              {
+                "name": "f_ds_q_levels_age_group_code",
+                "query": {
+                  "datasetName": "ds_q_levels",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "age_group_code",
+                      "expression": "`age_group_code`"
+                    },
+                    {
+                      "name": "age_group_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "age_group_code",
+                    "displayName": "Tramo de edad (líneas)",
+                    "queryName": "f_ds_q_levels_age_group_code"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tramo de edad (líneas)"
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "Y25T29"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "f11",
+            "queries": [
+              {
+                "name": "f_ds_q_advantage_reference_period_code",
+                "query": {
+                  "datasetName": "ds_q_advantage",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "reference_period_code",
+                      "expression": "`reference_period_code`"
+                    },
+                    {
+                      "name": "reference_period_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "reference_period_code",
+                    "displayName": "Trimestre (barras)",
+                    "queryName": "f_ds_q_advantage_reference_period_code"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Trimestre (barras)"
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "2026-Q3"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 1,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "w12",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_q_levels",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "period_start_date",
+                      "expression": "`period_start_date`"
+                    },
+                    {
+                      "name": "employment_rate_pct",
+                      "expression": "`employment_rate_pct`"
+                    },
+                    {
+                      "name": "education_level_name",
+                      "expression": "`education_level_name`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "period_start_date",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Trimestre",
+                  "axis": {
+                    "title": "Trimestre"
+                  }
+                },
+                "y": {
+                  "fieldName": "employment_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Tasa de empleo (%)",
+                  "axis": {
+                    "title": "Tasa de empleo (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "education_level_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": ""
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de empleo por nivel de formación, últimos 12 trimestres (%)",
+                "showDescription": true,
+                "description": "EPA · Trimestral. Un tramo de edad"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w13",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_q_advantage",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "age_group_name",
+                      "expression": "`age_group_name`"
+                    },
+                    {
+                      "name": "advantage_pts",
+                      "expression": "`advantage_pts`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "age_group_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Tramo de edad",
+                  "axis": {
+                    "title": "Tramo de edad"
+                  }
+                },
+                "y": {
+                  "fieldName": "advantage_pts",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Puntos",
+                  "axis": {
+                    "title": "Puntos"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Ventaja de los estudios superiores sobre la segunda etapa de secundaria (puntos)",
+                "showDescription": true,
+                "description": "EPA · Trimestral. Tasa de empleo de ISCED 5 a 8 menos ISCED 3 y 4, mismo trimestre y tramo"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "t14",
+            "textbox_spec": "Fuente: INE (CC BY 4.0) · Fuente: Eurostat. Estadísticas públicas agregadas; no es una estadística oficial. Prototipo de manymetrics.ai."
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "p3",
+      "displayName": "3. Campos de formación",
+      "layout": [
+        {
+          "widget": {
+            "name": "t15",
+            "textbox_spec": "# Campos de formación\nEPA · Anual (variables de submuestra) · Personas formadas en el campo (incluye FP y estudios universitarios; CNED-2014 / ISCED-F 2013), España"
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "f16",
+            "queries": [
+              {
+                "name": "f_ds_f_rank_reference_period_code",
+                "query": {
+                  "datasetName": "ds_f_rank",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "reference_period_code",
+                      "expression": "`reference_period_code`"
+                    },
+                    {
+                      "name": "reference_period_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "f_ds_f_residual_reference_period_code",
+                "query": {
+                  "datasetName": "ds_f_residual",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "reference_period_code",
+                      "expression": "`reference_period_code`"
+                    },
+                    {
+                      "name": "reference_period_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "f_ds_f_gender_reference_period_code",
+                "query": {
+                  "datasetName": "ds_f_gender",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "reference_period_code",
+                      "expression": "`reference_period_code`"
+                    },
+                    {
+                      "name": "reference_period_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "reference_period_code",
+                    "displayName": "Año",
+                    "queryName": "f_ds_f_rank_reference_period_code"
+                  },
+                  {
+                    "fieldName": "reference_period_code",
+                    "displayName": "Año",
+                    "queryName": "f_ds_f_residual_reference_period_code"
+                  },
+                  {
+                    "fieldName": "reference_period_code",
+                    "displayName": "Año",
+                    "queryName": "f_ds_f_gender_reference_period_code"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Año"
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "2025"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "f17",
+            "queries": [
+              {
+                "name": "f_ds_f_rank_age_group_code",
+                "query": {
+                  "datasetName": "ds_f_rank",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "age_group_code",
+                      "expression": "`age_group_code`"
+                    },
+                    {
+                      "name": "age_group_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "f_ds_f_residual_age_group_code",
+                "query": {
+                  "datasetName": "ds_f_residual",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "age_group_code",
+                      "expression": "`age_group_code`"
+                    },
+                    {
+                      "name": "age_group_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "f_ds_f_gender_age_group_code",
+                "query": {
+                  "datasetName": "ds_f_gender",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "age_group_code",
+                      "expression": "`age_group_code`"
+                    },
+                    {
+                      "name": "age_group_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "age_group_code",
+                    "displayName": "Tramo de edad",
+                    "queryName": "f_ds_f_rank_age_group_code"
+                  },
+                  {
+                    "fieldName": "age_group_code",
+                    "displayName": "Tramo de edad",
+                    "queryName": "f_ds_f_residual_age_group_code"
+                  },
+                  {
+                    "fieldName": "age_group_code",
+                    "displayName": "Tramo de edad",
+                    "queryName": "f_ds_f_gender_age_group_code"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tramo de edad"
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "Y-GE16"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 1,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "w18",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_f_rank",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "field_of_education_name",
+                      "expression": "`field_of_education_name`"
+                    },
+                    {
+                      "name": "employment_rate_pct",
+                      "expression": "`employment_rate_pct`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "field_of_education_name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "displayName": "Campo",
+                  "axis": {
+                    "title": "Campo"
+                  }
+                },
+                "y": {
+                  "fieldName": "employment_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Tasa de empleo (%)",
+                  "axis": {
+                    "title": "Tasa de empleo (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de empleo por campo (%), calculada",
+                "showDescription": true,
+                "description": "EPA · Anual. Empleo = actividad × (1 − paro / 100). Si falta un dato, la cifra queda vacía, nunca a 0."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "tb19",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_f_rank",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "field_of_education_name",
+                      "expression": "`field_of_education_name`"
+                    },
+                    {
+                      "name": "activity_rate_pct",
+                      "expression": "`activity_rate_pct`"
+                    },
+                    {
+                      "name": "unemployment_rate_pct",
+                      "expression": "`unemployment_rate_pct`"
+                    },
+                    {
+                      "name": "employment_rate_pct",
+                      "expression": "`employment_rate_pct`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "field_of_education_name",
+                    "displayName": "Campo",
+                    "title": "Campo"
+                  },
+                  {
+                    "fieldName": "activity_rate_pct",
+                    "displayName": "Actividad (%)",
+                    "title": "Actividad (%)"
+                  },
+                  {
+                    "fieldName": "unemployment_rate_pct",
+                    "displayName": "Paro (%)",
+                    "title": "Paro (%)"
+                  },
+                  {
+                    "fieldName": "employment_rate_pct",
+                    "displayName": "Empleo calculado (%)",
+                    "title": "Empleo calculado (%)"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Actividad, paro y empleo calculado por campo",
+                "showDescription": true,
+                "description": "EPA · Anual. Empleo = actividad × (1 − paro / 100). Si falta un dato, la cifra queda vacía, nunca a 0."
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "w20",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_f_gender",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "field_of_education_name",
+                      "expression": "`field_of_education_name`"
+                    },
+                    {
+                      "name": "employment_rate_pct",
+                      "expression": "`employment_rate_pct`"
+                    },
+                    {
+                      "name": "sex_name",
+                      "expression": "`sex_name`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "field_of_education_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Campo",
+                  "axis": {
+                    "title": "Campo"
+                  }
+                },
+                "y": {
+                  "fieldName": "employment_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Tasa de empleo (%)",
+                  "axis": {
+                    "title": "Tasa de empleo (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "sex_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": ""
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de empleo de mujeres y hombres por campo (%), calculada",
+                "showDescription": true,
+                "description": "EPA · Anual. El filtro de sexo no se aplica a este gráfico"
+              },
+              "mark": {
+                "layout": "group"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "tb21",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_f_residual",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "field_of_education_code",
+                      "expression": "`field_of_education_code`"
+                    },
+                    {
+                      "name": "field_of_education_name",
+                      "expression": "`field_of_education_name`"
+                    },
+                    {
+                      "name": "activity_rate_pct",
+                      "expression": "`activity_rate_pct`"
+                    },
+                    {
+                      "name": "unemployment_rate_pct",
+                      "expression": "`unemployment_rate_pct`"
+                    },
+                    {
+                      "name": "employment_rate_pct",
+                      "expression": "`employment_rate_pct`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "field_of_education_code",
+                    "displayName": "Código",
+                    "title": "Código"
+                  },
+                  {
+                    "fieldName": "field_of_education_name",
+                    "displayName": "Categoría",
+                    "title": "Categoría"
+                  },
+                  {
+                    "fieldName": "activity_rate_pct",
+                    "displayName": "Actividad (%)",
+                    "title": "Actividad (%)"
+                  },
+                  {
+                    "fieldName": "unemployment_rate_pct",
+                    "displayName": "Paro (%)",
+                    "title": "Paro (%)"
+                  },
+                  {
+                    "fieldName": "employment_rate_pct",
+                    "displayName": "Empleo calculado (%)",
+                    "title": "Empleo calculado (%)"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Categorías residuales (00 y 99), aparte",
+                "showDescription": true,
+                "description": "No son campos reales: programas generales y no consta"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 9,
+            "width": 2,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "t22",
+            "textbox_spec": "Fuente: INE (CC BY 4.0) · Fuente: Eurostat. Estadísticas públicas agregadas; no es una estadística oficial. Prototipo de manymetrics.ai."
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 6,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "p4",
+      "displayName": "4. España frente a la UE",
+      "layout": [
+        {
+          "widget": {
+            "name": "t23",
+            "textbox_spec": "# España frente a la UE\nEurostat · Anual · Personas de 20 a 34 años, según años desde la titulación (por defecto, 1 a 3)"
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "f24",
+            "queries": [
+              {
+                "name": "f_ds_e_trend_years_since_graduation_code",
+                "query": {
+                  "datasetName": "ds_e_trend",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "years_since_graduation_code",
+                      "expression": "`years_since_graduation_code`"
+                    },
+                    {
+                      "name": "years_since_graduation_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "f_ds_e_gap_years_since_graduation_code",
+                "query": {
+                  "datasetName": "ds_e_gap",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "years_since_graduation_code",
+                      "expression": "`years_since_graduation_code`"
+                    },
+                    {
+                      "name": "years_since_graduation_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "years_since_graduation_code",
+                    "displayName": "Años desde la titulación (obligatorio)",
+                    "queryName": "f_ds_e_trend_years_since_graduation_code"
+                  },
+                  {
+                    "fieldName": "years_since_graduation_code",
+                    "displayName": "Años desde la titulación (obligatorio)",
+                    "queryName": "f_ds_e_gap_years_since_graduation_code"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Años desde la titulación (obligatorio)"
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "Y1-3"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "f25",
+            "queries": [
+              {
+                "name": "f_ds_e_trend_education_level_code",
+                "query": {
+                  "datasetName": "ds_e_trend",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "name": "education_level_code",
+                      "expression": "`education_level_code`"
+                    },
+                    {
+                      "name": "education_level_code_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "education_level_code",
+                    "displayName": "Nivel de formación (líneas)",
+                    "queryName": "f_ds_e_trend_education_level_code"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Nivel de formación (líneas)"
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "STRING",
+                    "values": [
+                      {
+                        "value": "ED5-8"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 1,
+            "width": 2,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "w26",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_e_trend",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "reference_period_code",
+                      "expression": "`reference_period_code`"
+                    },
+                    {
+                      "name": "employment_rate_pct",
+                      "expression": "`employment_rate_pct`"
+                    },
+                    {
+                      "name": "series_name",
+                      "expression": "`series_name`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "reference_period_code",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Año",
+                  "axis": {
+                    "title": "Año"
+                  }
+                },
+                "y": {
+                  "fieldName": "employment_rate_pct",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Tasa de empleo (%)",
+                  "axis": {
+                    "title": "Tasa de empleo (%)"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "series_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": ""
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Tasa de empleo, España y UE-27 (%)",
+                "showDescription": true,
+                "description": "Eurostat · Anual. El tramo elegido aparece en la leyenda"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w27",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_e_gap",
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "name": "education_level_name",
+                      "expression": "`education_level_name`"
+                    },
+                    {
+                      "name": "gap_pts",
+                      "expression": "`gap_pts`"
+                    },
+                    {
+                      "name": "series_name",
+                      "expression": "`series_name`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "education_level_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": "Nivel",
+                  "axis": {
+                    "title": "Nivel"
+                  }
+                },
+                "y": {
+                  "fieldName": "gap_pts",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Puntos",
+                  "axis": {
+                    "title": "Puntos"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "color": {
+                  "fieldName": "series_name",
+                  "scale": {
+                    "type": "categorical"
+                  },
+                  "displayName": ""
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "España menos UE-27 por nivel, último año (puntos)",
+                "showDescription": true,
+                "description": "Eurostat · Anual"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "t28",
+            "textbox_spec": "**Marcas de Eurostat que hay que leer con la cifra:** las cifras de España de 2025 llevan la marca d (la definición difiere) y las de 2021, ruptura de serie (en España y en la UE). El acercamiento a la media europea se presenta con estas dos marcas a la vista."
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "t29",
+            "textbox_spec": "Fuente: INE (CC BY 4.0) · Fuente: Eurostat. Estadísticas públicas agregadas; no es una estadística oficial. Prototipo de manymetrics.ai."
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 6,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    }
+  }
+}
