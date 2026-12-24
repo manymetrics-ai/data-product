@@ -1,0 +1,117 @@
+# Findings file of graduate_employability: the single source of figures for the executive report, the one-page
+# summary, the public page, the video script, the presentation script and the publications (blog and LinkedIn).
+# Every figure has a control query against the metric views; before publishing, every query must return the value.
+# Language of statements: Spanish (audience). Decided by the owner on 2026-12-24.
+product: graduate_employability
+verified_on: "2026-12-24"
+latest_periods: {quarterly: "2026-Q3", annual_by_field: "2025", eurostat: "2025"}
+citation: "Fuente: INE (CC BY 4.0) · Fuente: Eurostat. Estadísticas públicas agregadas; no es una estadística oficial."
+findings:
+  - id: H1
+    analysis: A1
+    statement_es: A los 30 años, casi nueve de cada diez personas con estudios superiores trabajan.
+    figures:
+      - {label: "Tasa de empleo, estudios superiores, 30 a 34 años", value: 88.56, unit: "%", period: "2026-Q3"}
+      - {label: "Tasa de empleo, estudios superiores, 25 a 29 años", value: 79.44, unit: "%", period: "2026-Q3"}
+      - {label: "Tasa de empleo, estudios superiores, 20 a 24 años", value: 55.62, unit: "%", period: "2026-Q3"}
+    source: INE, EPA trimestral (tabla 67562)
+    caveats: []
+    control_sql: >-
+      SELECT age_group_code, MEASURE(employment_rate_pct) FROM workspace.prueba.metric_labour_rates_quarterly
+      WHERE territory_code = 'ES' AND education_level_code = 'ED5-8' AND reference_period_code = '2026-Q3'
+      AND age_group_code IN ('Y20T24', 'Y25T29', 'Y30T34') GROUP BY ALL
+  - id: H2
+    analysis: A1
+    statement_es: Uno de cada cinco jóvenes de 16 a 24 años con estudios superiores que busca trabajo no lo encuentra.
+    figures:
+      - {label: "Tasa de paro, estudios superiores, 16 a 24 años", value: 20.31, unit: "%", period: "2026-Q3"}
+      - {label: "Tasa de paro, estudios superiores, 25 a 54 años", value: 6.30, unit: "%", period: "2026-Q3"}
+      - {label: "Tasa de paro, estudios superiores, 55 a 74 años", value: 5.82, unit: "%", period: "2026-Q3"}
+    source: INE, EPA trimestral (tabla 67576)
+    caveats: ["Los tramos de edad del paro no son los del empleo; no se comparan entre sí"]
+    control_sql: >-
+      SELECT age_group_code, MEASURE(unemployment_rate_pct) FROM workspace.prueba.metric_labour_rates_quarterly
+      WHERE territory_code = 'ES' AND education_level_code = 'ED5-8' AND reference_period_code = '2026-Q3'
+      AND age_group_code IN ('Y16T24', 'Y25T54', 'Y55T74') GROUP BY ALL
+  - id: H3
+    analysis: A2
+    statement_es: El empleo de 25 a 29 años con estudios superiores se mantiene estable, en torno al 79 %, en los últimos tres años.
+    figures:
+      - {label: "Tasa de empleo, 25 a 29 años, estudios superiores", value: 79.32, unit: "%", period: "2023-Q4"}
+      - {label: "Tasa de empleo, 25 a 29 años, estudios superiores", value: 79.44, unit: "%", period: "2026-Q3"}
+      - {label: "Máximo", value: 82.11, unit: "%", period: "2026-Q2"}
+      - {label: "Mínimo", value: 77.02, unit: "%", period: "2024-Q3"}
+    source: INE, EPA trimestral (tabla 67562)
+    caveats: []
+    control_sql: >-
+      SELECT reference_period_code, MEASURE(employment_rate_pct) FROM workspace.prueba.metric_labour_rates_quarterly
+      WHERE territory_code = 'ES' AND education_level_code = 'ED5-8' AND age_group_code = 'Y25T29' GROUP BY ALL ORDER BY 1
+  - id: H4
+    analysis: A4
+    statement_es: Entre los 20 y los 24 años, tener estudios superiores supone 16 puntos más de empleo que tener bachillerato o FP de grado medio.
+    figures:
+      - {label: "Ventaja, 20 a 24 años", value: 16.44, unit: "puntos", period: "2026-Q3"}
+      - {label: "Ventaja, 55 a 64 años", value: 10.44, unit: "puntos", period: "2026-Q3"}
+      - {label: "Ventaja mínima, 40 a 44 años", value: 6.11, unit: "puntos", period: "2026-Q3"}
+    source: INE, EPA trimestral (tabla 67562)
+    caveats: ["Diferencia = tasa de empleo de estudios superiores menos la de segunda etapa de secundaria, mismo trimestre y tramo"]
+    control_sql: >-
+      SELECT age_group_code, MEASURE(employment_advantage_higher_education_pct) FROM workspace.prueba.metric_labour_rates_quarterly
+      WHERE territory_code = 'ES' AND reference_period_code = '2026-Q3' GROUP BY ALL
+  - id: H5
+    analysis: A3
+    statement_es: Las personas formadas en tecnologías de la información son las que más trabajan; las de artes y humanidades, las que menos.
+    figures:
+      - {label: "Tasa de empleo calculada, tecnologías de la información y las comunicaciones", value: 81.72, unit: "%", period: "2025"}
+      - {label: "Tasa de paro, tecnologías de la información y las comunicaciones", value: 7.78, unit: "%", period: "2025"}
+      - {label: "Tasa de empleo calculada, artes, humanidades y lenguas", value: 62.54, unit: "%", period: "2025"}
+    source: INE, EPA variables de submuestra (tablas 65607 y 65618)
+    caveats:
+      - "Empleo calculado: actividad × (1 − paro / 100)"
+      - "Personas formadas en el campo: incluye FP y estudios universitarios; 16 años y más"
+    control_sql: >-
+      SELECT field_of_education_code, MEASURE(employment_rate_pct), MEASURE(unemployment_rate_pct)
+      FROM workspace.prueba.metric_labour_rates_by_field_annual WHERE territory_code = 'ES' AND sex_code = 'T'
+      AND reference_period_code = '2025' AND age_group_code = 'Y-GE16' AND field_of_education_code IN ('06', '02') GROUP BY ALL
+  - id: H6
+    analysis: A6
+    statement_es: En tecnologías de la información las mujeres tienen 5,6 puntos menos de empleo que los hombres; en ciencias sociales, 3,8 puntos más.
+    figures:
+      - {label: "Mujeres menos hombres, tecnologías de la información", value: -5.62, unit: "puntos", period: "2025"}
+      - {label: "Mujeres menos hombres, agricultura y veterinaria", value: -5.08, unit: "puntos", period: "2025"}
+      - {label: "Mujeres menos hombres, artes y humanidades", value: -5.04, unit: "puntos", period: "2025"}
+      - {label: "Mujeres menos hombres, ciencias sociales y periodismo", value: 3.76, unit: "puntos", period: "2025"}
+    source: INE, EPA variables de submuestra (tablas 65607 y 65618)
+    caveats: ["Negativo: a favor de los hombres", "Empleo calculado"]
+    control_sql: >-
+      SELECT field_of_education_code, MEASURE(employment_gap_women_men_pct) FROM workspace.prueba.metric_labour_rates_by_field_annual
+      WHERE territory_code = 'ES' AND reference_period_code = '2025' AND age_group_code = 'Y-GE16'
+      AND field_of_education_code IN ('06', '08', '02', '03') GROUP BY ALL
+  - id: H7
+    analysis: A5
+    statement_es: Los titulados recientes españoles con estudios superiores están a menos de un punto de la media europea.
+    figures:
+      - {label: "España, titulados recientes, estudios superiores", value: 86.1, unit: "%", period: "2025"}
+      - {label: "UE-27, titulados recientes, estudios superiores", value: 86.9, unit: "%", period: "2025"}
+      - {label: "España menos UE-27", value: -0.8, unit: "puntos", period: "2025"}
+      - {label: "España menos UE-27", value: -10.0, unit: "puntos", period: "2021"}
+    source: Eurostat, edat_lfse_24 (titulados de 20 a 34 años, 1 a 3 años desde la titulación)
+    caveats:
+      - "España 2022 a 2025: la definición difiere (marca d de Eurostat)"
+      - "2021: ruptura de serie (marca b), en España y en la UE"
+      - "Vista paralela a la EPA; no se compara directamente con ella"
+    control_sql: >-
+      SELECT reference_period_code, MEASURE(employment_gap_spain_eu_pct) FROM workspace.prueba.metric_recent_graduates_employment_annual
+      WHERE education_level_code = 'ED5-8' AND years_since_graduation_code = 'Y1-3' AND reference_period_code IN ('2021', '2025') GROUP BY ALL
+  - id: H8
+    analysis: A5
+    statement_es: Con bachillerato o FP de grado medio, los titulados recientes españoles están casi 12 puntos por debajo de la media europea.
+    figures:
+      - {label: "España, titulados recientes, segunda etapa de secundaria", value: 65.4, unit: "%", period: "2025"}
+      - {label: "UE-27, titulados recientes, segunda etapa de secundaria", value: 77.2, unit: "%", period: "2025"}
+      - {label: "España menos UE-27", value: -11.8, unit: "puntos", period: "2025"}
+    source: Eurostat, edat_lfse_24
+    caveats: ["España 2025: la definición difiere (marca d de Eurostat)"]
+    control_sql: >-
+      SELECT MEASURE(employment_gap_spain_eu_pct) FROM workspace.prueba.metric_recent_graduates_employment_annual
+      WHERE education_level_code = 'ED3_4' AND years_since_graduation_code = 'Y1-3' AND reference_period_code = '2025'
