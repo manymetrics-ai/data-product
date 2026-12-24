@@ -37,7 +37,7 @@ gantt
   17 Data and crossings review :done, t17, 2026-12-24, 1d
   11 Gold tables and metric views :done, t11, 2026-12-24, 1d
   section E5 Benchmarking
-  12 Spain vs EU, Bachelor vs Master :done, t12, 2026-12-24, 1d
+  12 Spain vs EU :done, t12, 2026-12-24, 1d
   section E6 Consumption
   13 Dashboard                :t13, 2027-01-08, 2d
   14 Genie space              :t14, 2027-01-08, 2d
