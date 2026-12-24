@@ -2,15 +2,15 @@
 
 Backlog and schedule of the data products in this repository. The working backlog lives in Jira; this page is a copy updated at the end of each working day.
 
-Last update: 2026-12-23. Effort is estimated in hours; a story is done when its acceptance criterion is met.
+Last update: 2026-12-24. Effort is estimated in hours; a story is done when its acceptance criterion is met.
 
 ## Progress
 
 | Product | Done | Total | Progress |
 |---|---|---|---|
-| graduate_employability | 28 h (stories 1 to 5) | 74 h | 38 % |
+| graduate_employability | 36 h (stories 1 to 6) | 74 h | 49 % |
 | Insurance Data Product (planned) | 0 h | 45 h | 0 % |
-| All | 28 h | 119 h | 24 % |
+| All | 36 h | 119 h | 30 % |
 
 ## graduate_employability
 
@@ -27,7 +27,7 @@ gantt
   section E2 Ingestion
   4 Download sources          :done, t4, 2026-12-23, 1d
   5 Pipeline with expectations :done, t5, 2026-12-23, 1d
-  6 Dimensions                :t6, 2027-01-02, 1d
+  6 Dimensions                :done, t6, 2026-12-24, 1d
   section E3 Contract
   7 Source contracts          :t7, 2027-01-03, 1d
   8 Output contracts and card :t8, 2027-01-03, 1d
@@ -53,7 +53,7 @@ gantt
 | 3 | E1 | Repository with READMEs, glossary, policies and CI | CI runs on every pull request | 8 | 27/12 | Done 23/12 |
 | 4 | E2 | Download INE, Eurostat and SIIU into the landing Volume automatically | Files with source and extraction date | 6 | 29/12 | Done 23/12 (SIIU pending its download address) |
 | 5 | E2 | Pipeline with expectations and quarantine before bronze | Failing rows in quarantine with their reason | 6 | 31/12 | Done 23/12 |
-| 6 | E2 | Education, degree and territory dimensions | Every level and field in the facts has a match | 8 | 02/01 | To do |
+| 6 | E2 | Education, degree and territory dimensions | Every level and field in the facts has a match | 8 | 02/01 | Done 24/12 (degree dimension waits for SIIU) |
 | 7 | E3 | One contract per source | Contracts valid against the ODCS JSON Schema | 3 | 03/01 | To do |
 | 8 | E3 | Output contracts and ODPS card with the ten dimensions | CI validates contract and card | 4 | 03/01 | To do |
 | 9 | E3 | CI rejects changes without contract, dimensions or glossary term | An incomplete change fails in CI | 3 | 04/01 | To do (partly covered by the current CI) |
