@@ -129,7 +129,7 @@
             "x": 0,
             "y": 0,
             "width": 6,
-            "height": 1
+            "height": 2
           }
         },
         {
@@ -208,7 +208,7 @@
           },
           "position": {
             "x": 0,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 1
           }
@@ -257,7 +257,7 @@
           },
           "position": {
             "x": 0,
-            "y": 2,
+            "y": 3,
             "width": 2,
             "height": 3
           }
@@ -306,7 +306,7 @@
           },
           "position": {
             "x": 2,
-            "y": 2,
+            "y": 3,
             "width": 2,
             "height": 3
           }
@@ -355,7 +355,7 @@
           },
           "position": {
             "x": 4,
-            "y": 2,
+            "y": 3,
             "width": 2,
             "height": 3
           }
@@ -420,7 +420,7 @@
           },
           "position": {
             "x": 0,
-            "y": 5,
+            "y": 6,
             "width": 3,
             "height": 6
           }
@@ -485,7 +485,7 @@
           },
           "position": {
             "x": 3,
-            "y": 5,
+            "y": 6,
             "width": 3,
             "height": 6
           }
@@ -497,7 +497,7 @@
           },
           "position": {
             "x": 0,
-            "y": 11,
+            "y": 12,
             "width": 6,
             "height": 1
           }
@@ -518,7 +518,7 @@
             "x": 0,
             "y": 0,
             "width": 6,
-            "height": 1
+            "height": 2
           }
         },
         {
@@ -526,17 +526,17 @@
             "name": "f10",
             "queries": [
               {
-                "name": "f_ds_q_levels_age_group_code",
+                "name": "f_ds_q_levels_age_group_name",
                 "query": {
                   "datasetName": "ds_q_levels",
                   "disaggregated": false,
                   "fields": [
                     {
-                      "name": "age_group_code",
-                      "expression": "`age_group_code`"
+                      "name": "age_group_name",
+                      "expression": "`age_group_name`"
                     },
                     {
-                      "name": "age_group_code_associativity",
+                      "name": "age_group_name_associativity",
                       "expression": "COUNT_IF(`associative_filter_predicate_group`)"
                     }
                   ]
@@ -549,9 +549,9 @@
               "encodings": {
                 "fields": [
                   {
-                    "fieldName": "age_group_code",
+                    "fieldName": "age_group_name",
                     "displayName": "Tramo de edad (líneas)",
-                    "queryName": "f_ds_q_levels_age_group_code"
+                    "queryName": "f_ds_q_levels_age_group_name"
                   }
                 ]
               },
@@ -565,7 +565,7 @@
                     "dataType": "STRING",
                     "values": [
                       {
-                        "value": "Y25T29"
+                        "value": "De 25 a 29 años"
                       }
                     ]
                   }
@@ -575,7 +575,7 @@
           },
           "position": {
             "x": 0,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 1
           }
@@ -634,7 +634,7 @@
           },
           "position": {
             "x": 2,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 1
           }
@@ -690,7 +690,7 @@
                   }
                 },
                 "label": {
-                  "show": true
+                  "show": false
                 },
                 "color": {
                   "fieldName": "education_level_name",
@@ -710,7 +710,7 @@
           },
           "position": {
             "x": 0,
-            "y": 2,
+            "y": 3,
             "width": 3,
             "height": 6
           }
@@ -775,7 +775,7 @@
           },
           "position": {
             "x": 3,
-            "y": 2,
+            "y": 3,
             "width": 3,
             "height": 6
           }
@@ -787,7 +787,7 @@
           },
           "position": {
             "x": 0,
-            "y": 8,
+            "y": 9,
             "width": 6,
             "height": 1
           }
@@ -808,7 +808,7 @@
             "x": 0,
             "y": 0,
             "width": 6,
-            "height": 1
+            "height": 2
           }
         },
         {
@@ -909,7 +909,7 @@
           },
           "position": {
             "x": 0,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 1
           }
@@ -977,24 +977,24 @@
                 "fields": [
                   {
                     "fieldName": "age_group_code",
-                    "displayName": "Tramo de edad",
+                    "displayName": "Tramo de edad (Y-GE16 = 16 y más años)",
                     "queryName": "f_ds_f_rank_age_group_code"
                   },
                   {
                     "fieldName": "age_group_code",
-                    "displayName": "Tramo de edad",
+                    "displayName": "Tramo de edad (Y-GE16 = 16 y más años)",
                     "queryName": "f_ds_f_residual_age_group_code"
                   },
                   {
                     "fieldName": "age_group_code",
-                    "displayName": "Tramo de edad",
+                    "displayName": "Tramo de edad (Y-GE16 = 16 y más años)",
                     "queryName": "f_ds_f_gender_age_group_code"
                   }
                 ]
               },
               "frame": {
                 "showTitle": true,
-                "title": "Tramo de edad"
+                "title": "Tramo de edad (Y-GE16 = 16 y más años)"
               },
               "selection": {
                 "defaultSelection": {
@@ -1012,7 +1012,7 @@
           },
           "position": {
             "x": 2,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 1
           }
@@ -1080,9 +1080,9 @@
           },
           "position": {
             "x": 0,
-            "y": 2,
+            "y": 3,
             "width": 3,
-            "height": 7
+            "height": 8
           }
         },
         {
@@ -1118,27 +1118,123 @@
             "spec": {
               "version": 1,
               "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "condensed": true,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "withRowNumber": false,
               "encodings": {
                 "columns": [
                   {
-                    "fieldName": "field_of_education_name",
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "string",
                     "displayName": "Campo",
-                    "title": "Campo"
+                    "fieldName": "field_of_education_name",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100000,
+                    "preserveWhitespace": false,
+                    "title": "Campo",
+                    "type": "string",
+                    "useMonospaceFont": false,
+                    "visible": true
                   },
                   {
-                    "fieldName": "activity_rate_pct",
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
                     "displayName": "Actividad (%)",
-                    "title": "Actividad (%)"
+                    "fieldName": "activity_rate_pct",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100001,
+                    "preserveWhitespace": false,
+                    "title": "Actividad (%)",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.00"
                   },
                   {
-                    "fieldName": "unemployment_rate_pct",
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
                     "displayName": "Paro (%)",
-                    "title": "Paro (%)"
+                    "fieldName": "unemployment_rate_pct",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100002,
+                    "preserveWhitespace": false,
+                    "title": "Paro (%)",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.00"
                   },
                   {
-                    "fieldName": "employment_rate_pct",
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
                     "displayName": "Empleo calculado (%)",
-                    "title": "Empleo calculado (%)"
+                    "fieldName": "employment_rate_pct",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100003,
+                    "preserveWhitespace": false,
+                    "title": "Empleo calculado (%)",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.00"
                   }
                 ]
               },
@@ -1152,9 +1248,9 @@
           },
           "position": {
             "x": 3,
-            "y": 2,
+            "y": 3,
             "width": 3,
-            "height": 7
+            "height": 8
           }
         },
         {
@@ -1231,9 +1327,9 @@
           },
           "position": {
             "x": 0,
-            "y": 9,
+            "y": 11,
             "width": 4,
-            "height": 6
+            "height": 8
           }
         },
         {
@@ -1273,32 +1369,150 @@
             "spec": {
               "version": 1,
               "widgetType": "table",
+              "allowHTMLByDefault": false,
+              "condensed": true,
+              "itemsPerPage": 25,
+              "paginationSize": "default",
+              "withRowNumber": false,
               "encodings": {
                 "columns": [
                   {
-                    "fieldName": "field_of_education_code",
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "string",
                     "displayName": "Código",
-                    "title": "Código"
+                    "fieldName": "field_of_education_code",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100000,
+                    "preserveWhitespace": false,
+                    "title": "Código",
+                    "type": "string",
+                    "useMonospaceFont": false,
+                    "visible": true
                   },
                   {
-                    "fieldName": "field_of_education_name",
+                    "alignContent": "left",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "string",
                     "displayName": "Categoría",
-                    "title": "Categoría"
+                    "fieldName": "field_of_education_name",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100001,
+                    "preserveWhitespace": false,
+                    "title": "Categoría",
+                    "type": "string",
+                    "useMonospaceFont": false,
+                    "visible": true
                   },
                   {
-                    "fieldName": "activity_rate_pct",
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
                     "displayName": "Actividad (%)",
-                    "title": "Actividad (%)"
+                    "fieldName": "activity_rate_pct",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100002,
+                    "preserveWhitespace": false,
+                    "title": "Actividad (%)",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.00"
                   },
                   {
-                    "fieldName": "unemployment_rate_pct",
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
                     "displayName": "Paro (%)",
-                    "title": "Paro (%)"
+                    "fieldName": "unemployment_rate_pct",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100003,
+                    "preserveWhitespace": false,
+                    "title": "Paro (%)",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.00"
                   },
                   {
-                    "fieldName": "employment_rate_pct",
+                    "alignContent": "right",
+                    "allowHTML": false,
+                    "allowSearch": false,
+                    "booleanValues": [
+                      "false",
+                      "true"
+                    ],
+                    "displayAs": "number",
                     "displayName": "Empleo calculado (%)",
-                    "title": "Empleo calculado (%)"
+                    "fieldName": "employment_rate_pct",
+                    "highlightLinks": false,
+                    "imageHeight": "",
+                    "imageTitleTemplate": "{{ @ }}",
+                    "imageUrlTemplate": "{{ @ }}",
+                    "imageWidth": "",
+                    "linkOpenInNewTab": true,
+                    "linkTextTemplate": "{{ @ }}",
+                    "linkTitleTemplate": "{{ @ }}",
+                    "linkUrlTemplate": "{{ @ }}",
+                    "order": 100004,
+                    "preserveWhitespace": false,
+                    "title": "Empleo calculado (%)",
+                    "type": "float",
+                    "useMonospaceFont": false,
+                    "visible": true,
+                    "numberFormat": "0.00"
                   }
                 ]
               },
@@ -1312,9 +1526,9 @@
           },
           "position": {
             "x": 4,
-            "y": 9,
+            "y": 11,
             "width": 2,
-            "height": 6
+            "height": 8
           }
         },
         {
@@ -1324,7 +1538,7 @@
           },
           "position": {
             "x": 0,
-            "y": 15,
+            "y": 19,
             "width": 6,
             "height": 1
           }
@@ -1345,7 +1559,7 @@
             "x": 0,
             "y": 0,
             "width": 6,
-            "height": 1
+            "height": 2
           }
         },
         {
@@ -1394,19 +1608,19 @@
                 "fields": [
                   {
                     "fieldName": "years_since_graduation_code",
-                    "displayName": "Años desde la titulación (obligatorio)",
+                    "displayName": "Años desde la titulación, obligatorio (Y1-3 = 1 a 3 años)",
                     "queryName": "f_ds_e_trend_years_since_graduation_code"
                   },
                   {
                     "fieldName": "years_since_graduation_code",
-                    "displayName": "Años desde la titulación (obligatorio)",
+                    "displayName": "Años desde la titulación, obligatorio (Y1-3 = 1 a 3 años)",
                     "queryName": "f_ds_e_gap_years_since_graduation_code"
                   }
                 ]
               },
               "frame": {
                 "showTitle": true,
-                "title": "Años desde la titulación (obligatorio)"
+                "title": "Años desde la titulación, obligatorio (Y1-3 = 1 a 3 años)"
               },
               "selection": {
                 "defaultSelection": {
@@ -1424,7 +1638,7 @@
           },
           "position": {
             "x": 0,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 1
           }
@@ -1458,14 +1672,14 @@
                 "fields": [
                   {
                     "fieldName": "education_level_code",
-                    "displayName": "Nivel de formación (líneas)",
+                    "displayName": "Nivel (líneas; ED5-8 = superiores)",
                     "queryName": "f_ds_e_trend_education_level_code"
                   }
                 ]
               },
               "frame": {
                 "showTitle": true,
-                "title": "Nivel de formación (líneas)"
+                "title": "Nivel (líneas; ED5-8 = superiores)"
               },
               "selection": {
                 "defaultSelection": {
@@ -1483,7 +1697,7 @@
           },
           "position": {
             "x": 2,
-            "y": 1,
+            "y": 2,
             "width": 2,
             "height": 1
           }
@@ -1539,7 +1753,7 @@
                   }
                 },
                 "label": {
-                  "show": true
+                  "show": false
                 },
                 "color": {
                   "fieldName": "series_name",
@@ -1559,7 +1773,7 @@
           },
           "position": {
             "x": 0,
-            "y": 2,
+            "y": 3,
             "width": 4,
             "height": 6
           }
@@ -1635,7 +1849,7 @@
           },
           "position": {
             "x": 4,
-            "y": 2,
+            "y": 3,
             "width": 2,
             "height": 6
           }
@@ -1647,7 +1861,7 @@
           },
           "position": {
             "x": 0,
-            "y": 8,
+            "y": 9,
             "width": 6,
             "height": 1
           }
@@ -1659,7 +1873,7 @@
           },
           "position": {
             "x": 0,
-            "y": 9,
+            "y": 10,
             "width": 6,
             "height": 1
           }
