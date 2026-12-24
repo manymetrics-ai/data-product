@@ -1,0 +1,12 @@
+education_level_code,education_level_name,education_level_es_name,parent_education_level_code,ine_education_level_name
+TOTAL,All ISCED 2011 levels,Todos los niveles,,Total
+ED0-2,"Less than primary, primary and lower secondary education (levels 0-2)","Hasta primera etapa de educación secundaria (niveles 0 a 2)",TOTAL,
+ED0,Less than primary education (level 0),Menos que primaria (nivel 0),ED0-2,Menos que primaria (nivel 0)
+ED1-2,Primary and lower secondary education (levels 1 and 2),Educación primaria y primera etapa de educación secundaria (niveles 1 y 2),ED0-2,Educación primaria y primera etapa de educación secundaria (niveles 1 y 2)
+ED3_4,Upper secondary and post-secondary non-tertiary education (levels 3 and 4),Segunda etapa de educación secundaria y educación postsecundaria no superior (niveles 3 y 4),ED3-8,Segunda etapa de educación secundaria y educación postsecundaria no superior (niveles 3 y 4)
+ED34_44,Upper secondary and post-secondary non-tertiary education - general (levels 34 and 44),Segunda etapa de educación secundaria y postsecundaria no superior - general,ED3_4,
+ED35_45,Upper secondary and post-secondary non-tertiary education - vocational (levels 35 and 45),Segunda etapa de educación secundaria y postsecundaria no superior - profesional,ED3_4,
+ED5-8,Tertiary education (levels 5-8),Educación superior (niveles 5 a 8),ED3-8,Educación superior
+ED3-8,"Upper secondary, post-secondary non-tertiary and tertiary education (levels 3-8)","Segunda etapa de secundaria, postsecundaria no superior y educación superior (niveles 3 a 8)",TOTAL,
+ED0-4,"Less than primary, primary, secondary and post-secondary non-tertiary education (levels 0-4)","Hasta educación postsecundaria no superior (niveles 0 a 4)",TOTAL,
+NRP,No response,Sin respuesta,TOTAL,

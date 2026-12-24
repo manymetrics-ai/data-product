@@ -3,7 +3,7 @@ sources:
   - source_name: ine_epa_employment_rate_quarterly
     publisher: INE
     role: current_data
-    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/67562?nult=12
+    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/67562?nult=12&tip=AM
     format: json
     licence: CC BY 4.0
     citation: "Fuente: INE"
@@ -11,7 +11,7 @@ sources:
   - source_name: ine_epa_unemployment_rate_quarterly
     publisher: INE
     role: current_data
-    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/67576?nult=12
+    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/67576?nult=12&tip=AM
     format: json
     licence: CC BY 4.0
     citation: "Fuente: INE"
@@ -19,7 +19,7 @@ sources:
   - source_name: ine_epa_activity_rate_by_field
     publisher: INE
     role: detail_by_field
-    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65607?nult=5
+    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65607?nult=5&tip=AM
     format: json
     licence: CC BY 4.0
     citation: "Fuente: INE"
@@ -27,7 +27,7 @@ sources:
   - source_name: ine_epa_unemployment_rate_by_field
     publisher: INE
     role: detail_by_field
-    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65618?nult=5
+    url: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/65618?nult=5&tip=AM
     format: json
     licence: CC BY 4.0
     citation: "Fuente: INE"

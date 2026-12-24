@@ -1,6 +1,6 @@
 """Lakeflow declarative pipeline: landing Volume -> quality gate -> bronze or quarantine.
 
-For each file in the landing Volume the pipeline joins its manifest.json (source, url,
+For the latest file of each source in the landing Volume the pipeline joins its manifest.json (source, url,
 licence, citation, extracted_at), parses it, evaluates the rules below and routes each row:
   - every rule passes  -> bronze_* table
   - any rule fails     -> quarantine_* table, with the failed rules in failed_rules_name
@@ -28,10 +28,14 @@ EUROSTAT_SOURCES = ["eurostat_recent_graduates_employment"]
 
 INE_SCHEMA = StructType([
     StructField("source_name", StringType()), StructField("series_code", StringType()),
-    StructField("series_name", StringType()), StructField("unit_code", StringType()),
-    StructField("scale_code", StringType()), StructField("year_code", StringType()),
+    StructField("series_name", StringType()), StructField("unit_name", StringType()),
+    StructField("ine_territory_code", StringType()), StructField("ine_sex_name", StringType()),
+    StructField("sex_code", StringType()), StructField("ine_age_group_name", StringType()),
+    StructField("age_group_code", StringType()), StructField("ine_education_level_name", StringType()),
+    StructField("ine_field_of_education_name", StringType()), StructField("ine_data_type_name", StringType()),
+    StructField("indicator_code", StringType()), StructField("year_code", StringType()),
     StructField("period_code", StringType()), StructField("period_start_date", DateType()),
-    StructField("data_type_code", StringType()), StructField("value_pct", DoubleType()),
+    StructField("data_status_name", StringType()), StructField("value_pct", DoubleType()),
     StructField("secret_flag", BooleanType()),
 ])
 EUROSTAT_SCHEMA = StructType([
@@ -48,6 +52,9 @@ INE_RULES = {
     "manifest_ok": "manifest_ok_flag = true",
     "extracted_at_present": "extracted_at IS NOT NULL",
     "series_name_present": "series_name IS NOT NULL",
+    "indicator_known": "indicator_code IS NOT NULL",
+    "sex_known": "sex_code IS NOT NULL",
+    "age_group_known": "age_group_code IS NOT NULL",
     "year_in_range": "CAST(year_code AS INT) BETWEEN 2000 AND 2100",
     "value_present_unless_secret": "value_pct IS NOT NULL OR secret_flag = true",
     "rate_between_0_and_100": "value_pct IS NULL OR value_pct BETWEEN 0 AND 100",
@@ -63,7 +70,7 @@ EUROSTAT_RULES = {
 
 
 def _files(sources, data_file):
-    """Read data files and their manifests from the landing Volume (small files)."""
+    """Read the latest data file of each source (each file is a full snapshot)."""
     rows = []
     for name in sources:
         try:
@@ -71,8 +78,9 @@ def _files(sources, data_file):
                 .select("value", F.col("_metadata.file_path").alias("file_path")).collect()  # noqa: F821
         except Exception:  # no file yet for this source
             continue
-        for f in files:
-            rows.append((name, f["file_path"], f["value"]))
+        if files:
+            latest = max(files, key=lambda f: f["file_path"])  # folders are named by run date
+            rows.append((name, latest["file_path"], latest["value"]))
     return rows
 
 

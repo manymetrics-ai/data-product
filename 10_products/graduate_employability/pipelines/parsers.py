@@ -1,34 +1,72 @@
 """Pure Python parsers for the files in the landing Volume (no Spark needed, easy to test).
 
-parse_ine: INE Tempus JSON (list of series, each with a Data list).
+parse_ine: INE Tempus JSON requested with tip=AM (friendly names and MetaData per series).
 parse_eurostat: Eurostat JSON-stat 2.0 dataset.
 Every row keeps the raw value; checks are applied later by the pipeline rules.
 """
 import json
-from datetime import datetime, timezone
+import re
+from datetime import date
+
+INDICATORS = {
+    "tasa de empleo de la poblacion": "employment_rate",
+    "tasa de paro de la poblacion": "unemployment_rate",
+    "tasa de actividad": "activity_rate",
+}
+SEXES = {"ambos sexos": "T", "hombres": "M", "mujeres": "F"}
 
 
-def _ms_to_date(ms):
-    """INE dates come as epoch milliseconds; keep only the date (UTC)."""
-    if ms is None:
+def normalise(text):
+    """Lower case, no accents, single spaces: used to match source labels."""
+    if text is None:
         return None
-    return datetime.fromtimestamp(ms / 1000, tz=timezone.utc).date()
+    table = str.maketrans("áéíóúüñ", "aeiouun")
+    return re.sub(r"\s+", " ", text.strip().lower().translate(table))
+
+
+def age_group_code(code, name):
+    if code:
+        return code
+    n = normalise(name) or ""
+    m = re.match(r"de (\d+) a (\d+) anos", n)
+    if m:
+        return f"Y{m.group(1)}T{m.group(2)}"
+    m = re.match(r"de (\d+) y mas anos", n)
+    if m:
+        return f"Y_GE{m.group(1)}"
+    return "TOTAL" if n == "total" else None
 
 
 def parse_ine(text: str, source_name: str) -> list[dict]:
     rows = []
     for series in json.loads(text):
+        meta = {m.get("T3_Variable", "").strip(): m for m in series.get("MetaData", []) or []}
+        age = meta.get("Grupos de edad") or meta.get("Semiintervalos de edad") or {}
+        level = meta.get("Nivel de formación alcanzado") or {}
+        field = meta.get("Sector del nivel de formación alcanzado") or {}
+        data_type = (meta.get("Tipo de dato") or {}).get("Nombre")
+        sex = (meta.get("Sexo") or {}).get("Nombre")
+        territory = meta.get("Total Nacional") or {}
         for point in series.get("Data", []) or []:
+            fecha = point.get("Fecha")
             rows.append({
                 "source_name": source_name,
                 "series_code": series.get("COD"),
                 "series_name": series.get("Nombre"),
-                "unit_code": str(series.get("FK_Unidad")) if series.get("FK_Unidad") is not None else None,
-                "scale_code": str(series.get("FK_Escala")) if series.get("FK_Escala") is not None else None,
+                "unit_name": series.get("T3_Unidad"),
+                "ine_territory_code": territory.get("Codigo"),
+                "ine_sex_name": sex,
+                "sex_code": SEXES.get(normalise(sex)) if sex else None,
+                "ine_age_group_name": age.get("Nombre"),
+                "age_group_code": age_group_code(age.get("Codigo"), age.get("Nombre")) if age else "TOTAL",
+                "ine_education_level_name": level.get("Nombre") if level else "Total",
+                "ine_field_of_education_name": field.get("Nombre") if field else "Total",
+                "ine_data_type_name": data_type,
+                "indicator_code": INDICATORS.get(normalise(data_type)) if data_type else None,
                 "year_code": str(point.get("Anyo")) if point.get("Anyo") is not None else None,
-                "period_code": str(point.get("FK_Periodo")) if point.get("FK_Periodo") is not None else None,
-                "period_start_date": _ms_to_date(point.get("Fecha")),
-                "data_type_code": str(point.get("FK_TipoDato")) if point.get("FK_TipoDato") is not None else None,
+                "period_code": point.get("T3_Periodo"),
+                "period_start_date": date.fromisoformat(fecha[:10]) if fecha else None,
+                "data_status_name": point.get("T3_TipoDato"),
                 "value_pct": float(point["Valor"]) if point.get("Valor") is not None else None,
                 "secret_flag": bool(point.get("Secreto", False)),
             })
@@ -38,7 +76,6 @@ def parse_ine(text: str, source_name: str) -> list[dict]:
 def parse_eurostat(text: str, source_name: str) -> list[dict]:
     ds = json.loads(text)
     ids, sizes = ds["id"], ds["size"]
-    # position -> code for every dimension
     pos_to_code = {
         d: {pos: code for code, pos in ds["dimension"][d]["category"]["index"].items()}
         for d in ids
