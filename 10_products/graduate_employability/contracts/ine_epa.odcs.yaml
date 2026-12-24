@@ -6,7 +6,6 @@ name: INE Labour Force Survey rates
 version: 1.0.0
 status: active
 domain: labour_market
-dataProduct: graduate_employability
 description:
   purpose: Employment, unemployment and activity rates of the INE Labour Force Survey (EPA), tables 67562, 67576, 65607 and
     65618.

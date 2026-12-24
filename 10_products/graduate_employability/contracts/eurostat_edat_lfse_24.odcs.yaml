@@ -6,7 +6,6 @@ name: Eurostat employment rates of recent graduates
 version: 1.0.0
 status: active
 domain: labour_market
-dataProduct: graduate_employability
 description:
   purpose: Employment rates of recent graduates (20 to 34 years), Eurostat dataset edat_lfse_24.
   usage: 'Source contract of the Bronze layer: its quality rules are the quality gate before Bronze.'
