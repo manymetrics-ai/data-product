@@ -1,58 +1,170 @@
 # Shared glossary (KS-01). One entry per term, English and Spanish.
 terms:
-  - id: employment_rate
-    label: {en: Employment rate, es: Tasa de empleo}
-    definition:
-      en: Employed people as a percentage of the population of the same group.
-      es: Personas ocupadas en porcentaje de la población del mismo grupo.
-    source: INE, Labour Force Survey methodology
-    related: [unemployment_rate, activity_rate]
-  - id: unemployment_rate
-    label: {en: Unemployment rate, es: Tasa de paro}
-    definition:
-      en: Unemployed people as a percentage of the active population of the same group.
-      es: Personas paradas en porcentaje de la población activa del mismo grupo.
-    source: INE, Labour Force Survey methodology
-    related: [employment_rate, activity_rate]
-  - id: activity_rate
-    label: {en: Activity rate, es: Tasa de actividad}
-    definition:
-      en: Active people (employed or unemployed) as a percentage of the population of the same group.
-      es: Personas activas (ocupadas o paradas) en porcentaje de la población del mismo grupo.
-    source: INE, Labour Force Survey methodology
-    related: [employment_rate, unemployment_rate]
-  - id: education_level
-    label: {en: Education level, es: Nivel de formación}
-    definition:
-      en: Highest level of education completed, mapped to ISCED 2011.
-      es: Nivel de formación más alto alcanzado, con su equivalencia ISCED 2011.
-    source: INE and Eurostat (ISCED 2011)
-    related: [field_of_education]
-  - id: field_of_education
-    label: {en: Field of education, es: Campo de formación}
-    definition:
-      en: Subject area of the highest level of education completed, as published in the EPA sub-sample variables.
-      es: Área de estudio del nivel de formación más alto alcanzado, tal como la publica la EPA en sus variables de submuestra.
-    source: INE, EPA sub-sample variables
-    related: [education_level]
-  - id: recent_graduate
-    label: {en: Recent graduate, es: Titulado reciente}
-    definition:
-      en: Person aged 20 to 34 who completed their highest level of education 1 to 3 years before and is not in education or training.
-      es: Persona de 20 a 34 años que terminó su nivel más alto de formación hace 1 a 3 años y no está estudiando ni formándose.
-    source: Eurostat, edat_lfse_24 metadata
-    related: [employment_rate]
-  - id: affiliation_rate
-    label: {en: Social Security affiliation rate, es: Tasa de afiliación}
-    definition:
-      en: Graduates registered with Social Security as a percentage of all graduates of the cohort.
-      es: Egresados dados de alta en la Seguridad Social en porcentaje del total de egresados de la promoción.
-    source: Ministry of Science, Innovation and Universities, SIIU methodology
-    related: [graduate_cohort]
-  - id: graduate_cohort
-    label: {en: Graduate cohort, es: Promoción de egresados}
-    definition:
-      en: Group of people who completed the same degree in the same academic year.
-      es: Grupo de personas que terminaron la misma titulación en el mismo curso académico.
-    source: Ministry of Science, Innovation and Universities, SIIU methodology
-    related: [affiliation_rate]
+- id: employment_rate
+  label:
+    en: Employment rate
+    es: Tasa de empleo
+  definition:
+    en: Employed people as a percentage of the population of the same group.
+    es: Personas ocupadas en porcentaje de la población del mismo grupo.
+  source: INE, Labour Force Survey methodology
+  related:
+  - unemployment_rate
+  - activity_rate
+- id: unemployment_rate
+  label:
+    en: Unemployment rate
+    es: Tasa de paro
+  definition:
+    en: Unemployed people as a percentage of the active population of the same group.
+    es: Personas paradas en porcentaje de la población activa del mismo grupo.
+  source: INE, Labour Force Survey methodology
+  related:
+  - employment_rate
+  - activity_rate
+- id: activity_rate
+  label:
+    en: Activity rate
+    es: Tasa de actividad
+  definition:
+    en: Active people (employed or unemployed) as a percentage of the population of the same group.
+    es: Personas activas (ocupadas o paradas) en porcentaje de la población del mismo grupo.
+  source: INE, Labour Force Survey methodology
+  related:
+  - employment_rate
+  - unemployment_rate
+- id: education_level
+  label:
+    en: Education level
+    es: Nivel de formación
+  definition:
+    en: Highest level of education completed, mapped to ISCED 2011.
+    es: Nivel de formación más alto alcanzado, con su equivalencia ISCED 2011.
+  source: INE and Eurostat (ISCED 2011)
+  related:
+  - field_of_education
+- id: field_of_education
+  label:
+    en: Field of education
+    es: Campo de formación
+  definition:
+    en: Subject area of the highest level of education completed, as published in the EPA sub-sample variables.
+    es: Área de estudio del nivel de formación más alto alcanzado, tal como la publica la EPA en sus variables de
+      submuestra.
+  source: INE, EPA sub-sample variables
+  related:
+  - education_level
+- id: recent_graduate
+  label:
+    en: Recent graduate
+    es: Titulado reciente
+  definition:
+    en: Person aged 20 to 34 who completed their highest level of education 1 to 3 years before and is not in education
+      or training.
+    es: Persona de 20 a 34 años que terminó su nivel más alto de formación hace 1 a 3 años y no está estudiando
+      ni formándose.
+  source: Eurostat, edat_lfse_24 metadata
+  related:
+  - employment_rate
+- id: affiliation_rate
+  label:
+    en: Social Security affiliation rate
+    es: Tasa de afiliación
+  definition:
+    en: Graduates registered with Social Security as a percentage of all graduates of the cohort.
+    es: Egresados dados de alta en la Seguridad Social en porcentaje del total de egresados de la promoción.
+  source: Ministry of Science, Innovation and Universities, SIIU methodology
+  related:
+  - graduate_cohort
+- id: graduate_cohort
+  label:
+    en: Graduate cohort
+    es: Promoción de egresados
+  definition:
+    en: Group of people who completed the same degree in the same academic year.
+    es: Grupo de personas que terminaron la misma titulación en el mismo curso académico.
+  source: Ministry of Science, Innovation and Universities, SIIU methodology
+  related:
+  - affiliation_rate
+- id: territory
+  label:
+    en: Territory
+    es: Territorio
+  definition:
+    en: Country or group of countries a value refers to, identified by its Eurostat code.
+    es: País o grupo de países al que se refiere un valor, identificado por su código de Eurostat.
+  source: Eurostat geographical codes
+  related:
+  - education_level
+- id: reference_period
+  label:
+    en: Reference period
+    es: Periodo de referencia
+  definition:
+    en: Year, quarter or other period a value refers to; it is always shown next to the figure.
+    es: Año, trimestre u otro periodo al que se refiere un valor; se muestra siempre junto a la cifra.
+  source: INE and Eurostat metadata
+  related:
+  - employment_rate
+- id: indicator
+  label:
+    en: Indicator
+    es: Indicador
+  definition:
+    en: Statistic a value measures, for example the employment rate or the unemployment rate.
+    es: Estadística que mide un valor, por ejemplo la tasa de empleo o la tasa de paro.
+  source: INE, Labour Force Survey methodology
+  related:
+  - employment_rate
+  - unemployment_rate
+  - activity_rate
+- id: sex
+  label:
+    en: Sex
+    es: Sexo
+  definition:
+    en: 'Sex breakdown of a value: total, men or women.'
+    es: 'Desglose por sexo de un valor: total, hombres o mujeres.'
+  source: INE and Eurostat metadata
+  related: []
+- id: age_group
+  label:
+    en: Age group
+    es: Grupo de edad
+  definition:
+    en: Range of ages a value refers to, coded as Y followed by the first and last age, for example Y25T34.
+    es: Tramo de edad al que se refiere un valor, codificado como Y más la primera y la última edad, por ejemplo
+      Y25T34.
+  source: INE and Eurostat metadata
+  related: []
+- id: years_since_graduation
+  label:
+    en: Years since graduation
+    es: Años desde la titulación
+  definition:
+    en: Time since a person completed their highest level of education, used to define recent graduates.
+    es: Tiempo desde que una persona terminó su nivel de formación más alto; sirve para definir a los titulados
+      recientes.
+  source: Eurostat, edat_lfse_24 metadata
+  related:
+  - recent_graduate
+- id: citation
+  label:
+    en: Citation
+    es: Cita
+  definition:
+    en: How the source of a value must be cited when it is reused.
+    es: Cómo debe citarse la fuente de un valor cuando se reutiliza.
+  source: Terms of use of each source
+  related:
+  - licence
+- id: licence
+  label:
+    en: Licence
+    es: Licencia
+  definition:
+    en: Terms under which the data of a source can be reused.
+    es: Condiciones con las que pueden reutilizarse los datos de una fuente.
+  source: Terms of use of each source
+  related:
+  - citation

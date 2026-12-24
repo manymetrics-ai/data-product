@@ -2,10 +2,11 @@
 
 1. Naming: product folders, product ids and contract column names follow 00_policies/naming.yaml.
 2. Glossary: every term has an id, English and Spanish labels and definitions, and a source.
-3. Product cards: every odps.yaml declares the ten dimensions of 00_policies/dimensions.yaml,
+3. Product cards: every odps.yaml is valid ODPS v1.1.0 and declares the ten dimensions of 00_policies/dimensions.yaml,
    each with an allowed status and non-empty evidence.
 4. Contracts: every contract is valid ODCS v3.2.0; table and column names follow the naming
    convention in every layer; gold columns must reference a glossary term.
+5. Every product has source and output contracts, and every port of its card points to one.
 Exit code 1 if any check fails.
 """
 import json
@@ -34,6 +35,7 @@ suffixes = tuple(naming.get("column_suffixes", {}).keys())
 exceptions = set(naming.get("column_exceptions", []))
 layer_prefixes = {v: k for k, v in naming.get("layer_table_prefixes", {}).items()}
 odcs = Draft201909Validator(json.loads((ROOT / "00_policies/odcs-json-schema-v3.2.0.json").read_text(encoding="utf-8")))
+odps = Draft201909Validator(json.loads((ROOT / "00_policies/odps-json-schema-v1.1.0.json").read_text(encoding="utf-8")))
 dims_policy = load(ROOT / "00_policies/dimensions.yaml")
 dimensions = list(dims_policy.get("dimensions", {}).keys())
 status_values = set(dims_policy.get("status_values", []))
@@ -66,6 +68,8 @@ for product in sorted(p for p in products_dir.iterdir() if p.is_dir()):
         errors.append(f"{rel}: missing odps.yaml")
         continue
     card = load(card_path)
+    for err in sorted(odps.iter_errors(card), key=str)[:5]:
+        errors.append(f"{rel}/odps.yaml: not valid ODPS v1.1.0 at {err.json_path}: {err.message[:120]}")
     if card.get("id") != product.name:
         errors.append(f"{rel}/odps.yaml: id must match the folder name")
     props = {p.get("property"): p.get("value") or {} for p in card.get("customProperties", [])}
@@ -80,9 +84,11 @@ for product in sorted(p for p in products_dir.iterdir() if p.is_dir()):
             errors.append(f"{rel}/odps.yaml: dimension '{dim}' has no evidence")
 
     # 4. Contracts: valid ODCS, naming convention in every layer, glossary terms in Gold
+    contract_ids = set()
     for contract_path in sorted((product / "contracts").glob("*.yaml")):
         crel = contract_path.relative_to(ROOT)
         contract = load(contract_path)
+        contract_ids.add(contract.get("id"))
         for err in sorted(odcs.iter_errors(contract), key=str)[:5]:
             errors.append(f"{crel}: not valid ODCS v3.2.0 at {err.json_path}: {err.message[:120]}")
         props = {p.get("property"): p.get("value") for p in contract.get("customProperties", []) or []}
@@ -101,9 +107,23 @@ for product in sorted(p for p in products_dir.iterdir() if p.is_dir()):
                 if name not in exceptions and not name.endswith(suffixes):
                     errors.append(f"{crel}: column '{name}' has no allowed suffix")
                 if layer == "gold" and name not in exceptions:
-                    term = col.get("businessName") or col.get("glossary_term")
-                    if term not in term_ids:
+                    cprops = {p.get("property"): p.get("value") for p in col.get("customProperties", []) or []}
+                    if cprops.get("glossaryTerm") not in term_ids:
                         errors.append(f"{crel}: gold column '{name}' is not linked to a glossary term")
+    layers_found = set()
+    for cp in (product / "contracts").glob("*.yaml"):
+        c = load(cp)
+        layers_found.update(p.get("value") for p in c.get("customProperties", []) or [] if p.get("property") == "layer")
+    if "bronze" not in layers_found:
+        errors.append(f"{rel}: no source contract (layer bronze)")
+    if "gold" not in layers_found:
+        errors.append(f"{rel}: no output contract (layer gold)")
+    if not card.get("inputPorts") or not card.get("outputPorts"):
+        errors.append(f"{rel}/odps.yaml: input and output ports are required")
+    # 5. Every port of the product card points to an existing contract
+    for port in (card.get("inputPorts") or []) + (card.get("outputPorts") or []):
+        if port.get("contractId") not in contract_ids:
+            errors.append(f"{rel}/odps.yaml: port '{port.get('name')}' points to an unknown contract")
 
 if errors:
     print("Checks failed:")

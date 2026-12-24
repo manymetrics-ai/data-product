@@ -1,0 +1,587 @@
+# Output contract (ODCS v3.2.0): what the product promises to its consumers.
+# Facts are contract-first: they are built in story DF-18 and must meet this contract.
+apiVersion: v3.2.0
+kind: DataContract
+id: graduate_employability_output
+name: Graduate employability (Gold)
+version: 1.0.0
+status: draft
+domain: labour_market
+dataProduct: graduate_employability
+description:
+  purpose: 'What the product promises to its consumers: the Gold dimensions and facts, their meaning, their quality and how
+    often they are refreshed.'
+  usage: Query through SQL, the metric views, the AI/BI dashboard or Genie. Always show the reference period next to each
+    figure.
+  limitations: Public aggregated statistics, not official statistics. SIIU (by degree) is not included until its download
+    is enabled.
+tags:
+- graduate_employability
+- output
+- gold
+servers:
+- server: dev
+  type: databricks
+  host: https://dbc-603e49c2-97a5.cloud.databricks.com
+  catalog: workspace
+  schema: prueba
+schema:
+- name: dim_education_level
+  physicalName: dim_education_level
+  physicalType: table
+  businessName: Education level
+  description: 'Education levels: ISCED 2011 groups as Eurostat codes them, with the INE label they map.'
+  dataGranularityDescription: One row per education level
+  properties:
+  - name: education_level_code
+    logicalType: string
+    physicalType: string
+    description: Common code (ISCED 2011 group, Eurostat coding)
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: education_level
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
+  - name: education_level_name
+    logicalType: string
+    physicalType: string
+    description: Name in English
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: education_level
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
+  - name: education_level_es_name
+    logicalType: string
+    physicalType: string
+    description: Name in Spanish
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: education_level
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
+  - name: parent_education_level_code
+    logicalType: string
+    physicalType: string
+    description: Code of the wider group
+    customProperties:
+    - property: glossaryTerm
+      value: education_level
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
+  - name: ine_education_level_name
+    logicalType: string
+    physicalType: string
+    description: INE label mapped to this code
+    customProperties:
+    - property: glossaryTerm
+      value: education_level
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
+- name: dim_field_of_education
+  physicalName: dim_field_of_education
+  physicalType: table
+  businessName: Field of education
+  description: 'Fields of education: ISCED-F 2013 broad fields, with the INE label they map.'
+  dataGranularityDescription: One row per field
+  properties:
+  - name: field_of_education_code
+    logicalType: string
+    physicalType: string
+    description: ISCED-F 2013 broad field code
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: field_of_education
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#field_of_education
+  - name: field_of_education_name
+    logicalType: string
+    physicalType: string
+    description: Name in English
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: field_of_education
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#field_of_education
+  - name: field_of_education_es_name
+    logicalType: string
+    physicalType: string
+    description: Name in Spanish
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: field_of_education
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#field_of_education
+  - name: ine_field_of_education_name
+    logicalType: string
+    physicalType: string
+    description: INE label mapped to this code
+    customProperties:
+    - property: glossaryTerm
+      value: field_of_education
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#field_of_education
+- name: dim_territory
+  physicalName: dim_territory
+  physicalType: table
+  businessName: Territory
+  description: Territories with their Eurostat code and INE code.
+  dataGranularityDescription: One row per territory
+  properties:
+  - name: territory_code
+    logicalType: string
+    physicalType: string
+    description: Eurostat country or aggregate code
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: territory
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+  - name: territory_name
+    logicalType: string
+    physicalType: string
+    description: Name in English
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: territory
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+  - name: territory_es_name
+    logicalType: string
+    physicalType: string
+    description: Name in Spanish
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: territory
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+  - name: ine_territory_code
+    logicalType: string
+    physicalType: string
+    description: INE territory code
+    customProperties:
+    - property: glossaryTerm
+      value: territory
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+  - name: eurostat_geo_code
+    logicalType: string
+    physicalType: string
+    description: Eurostat geo code
+    customProperties:
+    - property: glossaryTerm
+      value: territory
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+- name: fct_labour_rates_quarterly
+  physicalName: fct_labour_rates_quarterly
+  physicalType: table
+  businessName: Quarterly labour market rates by education level
+  description: Employment and unemployment rates from the quarterly Labour Force Survey (current data).
+  dataGranularityDescription: One row per indicator, quarter, territory, sex, age group and education level
+  properties:
+  - name: indicator_code
+    logicalType: string
+    physicalType: string
+    description: employment_rate or unemployment_rate
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: indicator
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#indicator
+  - name: period_start_date
+    logicalType: date
+    physicalType: date
+    description: First day of the quarter
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: reference_period
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
+  - name: year_code
+    logicalType: string
+    physicalType: string
+    description: Year
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: reference_period
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
+  - name: period_code
+    logicalType: string
+    physicalType: string
+    description: 'Quarter: T1 to T4'
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: reference_period
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
+  - name: territory_code
+    logicalType: string
+    physicalType: string
+    description: Territory
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: territory
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+  - name: sex_code
+    logicalType: string
+    physicalType: string
+    description: 'Sex: T, M or F'
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: sex
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#sex
+  - name: age_group_code
+    logicalType: string
+    physicalType: string
+    description: Age group
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: age_group
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#age_group
+  - name: education_level_code
+    logicalType: string
+    physicalType: string
+    description: Education level
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: education_level
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
+  - name: rate_pct
+    logicalType: number
+    physicalType: double
+    description: Value of the indicator in percent
+    customProperties:
+    - property: glossaryTerm
+      value: indicator
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#indicator
+  - &id001
+    name: citation_name
+    logicalType: string
+    physicalType: string
+    description: How the source must be cited
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: citation
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#citation
+  - &id002
+    name: licence_name
+    logicalType: string
+    physicalType: string
+    description: Licence of the source
+    required: true
+    customProperties:
+    - property: glossaryTerm
+      value: licence
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#licence
+  quality:
+  - name: rate_pct_between_0_and_100
+    description: A rate is between 0 and 100
+    type: custom
+    dimension: accuracy
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: rate_pct IS NULL OR rate_pct BETWEEN 0 AND 100
+  - name: one_row_per_grain
+    description: One row per indicator, quarter, territory, sex, age group and education level
+    type: custom
+    dimension: uniqueness
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: COUNT(*) OVER (PARTITION BY indicator_code, period_start_date, territory_code, sex_code, age_group_code,
+      education_level_code) = 1
+- name: fct_labour_rates_by_field_annual
+  physicalName: fct_labour_rates_by_field_annual
+  physicalType: table
+  businessName: Annual labour market rates by field of education
+  description: 'Activity, unemployment and employment rates by field of education (EPA sub-sample variables). The employment
+    rate is derived: activity rate x (1 - unemployment rate / 100); for ICT in 2025 it gives 81.72, the figure published by
+    INE.'
+  dataGranularityDescription: One row per year, territory, sex, age group and field of education
+  properties:
+  - name: year_code
+    logicalType: string
+    physicalType: string
+    description: Year
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: reference_period
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
+  - name: territory_code
+    logicalType: string
+    physicalType: string
+    description: Territory
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: territory
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+  - name: sex_code
+    logicalType: string
+    physicalType: string
+    description: 'Sex: T, M or F'
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: sex
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#sex
+  - name: age_group_code
+    logicalType: string
+    physicalType: string
+    description: Age group
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: age_group
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#age_group
+  - name: field_of_education_code
+    logicalType: string
+    physicalType: string
+    description: Field of education
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: field_of_education
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#field_of_education
+  - name: activity_rate_pct
+    logicalType: number
+    physicalType: double
+    description: Activity rate in percent
+    customProperties:
+    - property: glossaryTerm
+      value: activity_rate
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#activity_rate
+  - name: unemployment_rate_pct
+    logicalType: number
+    physicalType: double
+    description: Unemployment rate in percent
+    customProperties:
+    - property: glossaryTerm
+      value: unemployment_rate
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#unemployment_rate
+  - name: employment_rate_pct
+    logicalType: number
+    physicalType: double
+    description: Employment rate in percent, derived
+    customProperties:
+    - property: glossaryTerm
+      value: employment_rate
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#employment_rate
+  - *id001
+  - *id002
+  quality:
+  - name: activity_rate_pct_between_0_and_100
+    description: A rate is between 0 and 100
+    type: custom
+    dimension: accuracy
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: activity_rate_pct IS NULL OR activity_rate_pct BETWEEN 0 AND 100
+  - name: unemployment_rate_pct_between_0_and_100
+    description: A rate is between 0 and 100
+    type: custom
+    dimension: accuracy
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: unemployment_rate_pct IS NULL OR unemployment_rate_pct BETWEEN 0 AND 100
+  - name: employment_rate_pct_between_0_and_100
+    description: A rate is between 0 and 100
+    type: custom
+    dimension: accuracy
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: employment_rate_pct IS NULL OR employment_rate_pct BETWEEN 0 AND 100
+  - name: employment_rate_derivation
+    description: The employment rate equals activity rate x (1 - unemployment rate / 100), rounded to 2 decimals
+    type: custom
+    dimension: consistency
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: employment_rate_pct IS NULL OR ABS(employment_rate_pct - ROUND(activity_rate_pct * (1 - unemployment_rate_pct
+      / 100), 2)) < 0.01
+- name: fct_recent_graduates_employment_annual
+  physicalName: fct_recent_graduates_employment_annual
+  physicalType: table
+  businessName: Employment rate of recent graduates
+  description: Employment rate of recent graduates (20 to 34 years) in Spain and the EU (Eurostat edat_lfse_24).
+  dataGranularityDescription: One row per year, territory, education level and years since graduation
+  properties:
+  - name: year_code
+    logicalType: string
+    physicalType: string
+    description: Year
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: reference_period
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#reference_period
+  - name: territory_code
+    logicalType: string
+    physicalType: string
+    description: Territory
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: territory
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#territory
+  - name: education_level_code
+    logicalType: string
+    physicalType: string
+    description: Education level
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: education_level
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#education_level
+  - name: duration_code
+    logicalType: string
+    physicalType: string
+    description: Years since completing education
+    required: true
+    primaryKey: true
+    customProperties:
+    - property: glossaryTerm
+      value: years_since_graduation
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#years_since_graduation
+  - name: employment_rate_pct
+    logicalType: number
+    physicalType: double
+    description: Employment rate of recent graduates in percent
+    customProperties:
+    - property: glossaryTerm
+      value: recent_graduate
+    authoritativeDefinitions:
+    - type: businessDefinition
+      url: https://github.com/manymetrics-ai/data-product/blob/main/01_glossary/terms.yaml#recent_graduate
+  - *id001
+  - *id002
+  quality:
+  - name: employment_rate_pct_between_0_and_100
+    description: A rate is between 0 and 100
+    type: custom
+    dimension: accuracy
+    severity: error
+    businessImpact: operational
+    engine: databricks-lakeflow-expectations
+    implementation: employment_rate_pct IS NULL OR employment_rate_pct BETWEEN 0 AND 100
+slaProperties:
+- property: frequency
+  value: 1
+  unit: w
+  element: fct_labour_rates_quarterly
+- property: latency
+  value: 7
+  unit: d
+  element: fct_labour_rates_quarterly
+team:
+  name: manymetrics.ai
+  members:
+  - username: manymetrics.ai
+    role: owner
+support:
+- channel: issues
+  url: https://github.com/manymetrics-ai/data-product/issues
+customProperties:
+- property: layer
+  value: gold
+- property: qualityEngine
+  value: databricks-lakeflow-expectations

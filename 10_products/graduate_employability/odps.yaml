@@ -1,35 +1,73 @@
-# Product card in Open Data Product Standard (ODPS) format.
+# Product card in Open Data Product Standard (ODPS) v1.1.0 format.
 # The ten dimensions are declared as custom properties, each with status and evidence.
-apiVersion: v1.0.0
+apiVersion: v1.1.0
 kind: DataProduct
 id: graduate_employability
 name: graduate_employability
-version: 0.1.0
+version: 0.2.0
 status: draft
+domain: labour_market
+type: aggregate
 description:
   purpose: >-
-    Labour market outcomes of people with higher education in Spain,
-    by education level and field of education, compared with the EU.
+    Labour market outcomes of people with higher education in Spain, by education level and
+    field of education, compared with the EU.
+  usage: >-
+    Query the Gold tables through SQL, the metric views, the AI/BI dashboard or Genie.
+    Always show the reference period next to each figure.
+  limitations: >-
+    Public aggregated statistics, not official statistics. Detail by degree (SIIU) is not
+    included until its download is enabled.
+tags: [labour_market, education, public_data]
+context:
+  instructions: >-
+    Use fct_labour_rates_quarterly for current data (latest quarter), fct_labour_rates_by_field_annual
+    for the detail by field of education and fct_recent_graduates_employment_annual to compare Spain
+    with the EU. Join facts to dimensions by their common codes.
+  verifiedStatements:
+    - question: "What was the employment rate of people with higher education in the latest quarter, by age group?"
+    - question: "Which five fields of education had the highest employment rate last year?"
+      answer: "Use fct_labour_rates_by_field_annual, latest year_code, sex_code T, age group total; ICT 2025 = 81.72."
+    - question: "How does the employment rate of recent graduates in Spain compare with the EU over the last five years?"
+  constraints:
+    - constraint: "Show the reference period next to every figure."
+    - constraint: "Do not present derived rates as published figures without saying they are derived."
+inputPorts:
+  - name: ine_epa
+    version: 1.0.0
+    contractId: graduate_employability_source_ine_epa
+  - name: eurostat_edat_lfse_24
+    version: 1.0.0
+    contractId: graduate_employability_source_eurostat_edat_lfse_24
+outputPorts:
+  - name: gold
+    description: Gold dimensions and facts
+    type: tables
+    version: 1.0.0
+    contractId: graduate_employability_output
 team:
   name: manymetrics.ai
+support:
+  - channel: issues
+    url: https://github.com/manymetrics-ai/data-product/issues
 customProperties:
   - property: d1_business_value
-    value: {status: partial, evidence: "Use cases defined in the product note"}
+    value: {status: partial, evidence: "Use cases and users defined; verified questions in context"}
   - property: d2_ownership
-    value: {status: met, evidence: "Single owner: manymetrics.ai"}
+    value: {status: met, evidence: "Single owner manymetrics.ai in the card and in every contract"}
   - property: d3_data_architecture
-    value: {status: partial, evidence: "Landing Volume, bronze, silver, gold star schema"}
+    value: {status: partial, evidence: "Landing Volume, quality gate, Bronze, Silver and Gold dimensions running; Gold facts in story DF-18"}
   - property: d4_data_quality
-    value: {status: pending, evidence: "Expectations generated from source contracts (story DF-12)"}
+    value: {status: met, evidence: "Rules in the source contracts applied as expectations; failing rows in quarantine with the rule name"}
   - property: d5_data_ai_governance
-    value: {status: partial, evidence: "00_policies and 02_ai_inventory"}
+    value: {status: partial, evidence: "Policies in 00_policies, AI inventory in 02_ai_inventory; risk classification pending"}
   - property: d6_metadata_semantics
-    value: {status: partial, evidence: "Shared glossary in 01_glossary"}
+    value: {status: partial, evidence: "Shared glossary; every Gold column linked to a glossary term in the output contract"}
   - property: d7_contracts_interoperability
-    value: {status: pending, evidence: "ODCS contract per source (story DF-14)"}
+    value: {status: met, evidence: "ODCS v3.2.0 contracts for sources and outputs validated by CI; ISCED 2011, ISCED-F 2013 and Eurostat country codes"}
   - property: d8_security_privacy
     value: {status: met, evidence: "Public aggregated data only, no personal data"}
   - property: d9_operations_performance
-    value: {status: pending, evidence: "Freshness checks against the publication calendar"}
+    value: {status: partial, evidence: "Weekly job (paused until the first scheduled run); frequency and latency in the output contract"}
   - property: ar_ai_readiness
-    value: {status: pending, evidence: "Genie space with a reviewed test question set"}
+    value: {status: partial, evidence: "Verified questions declared for Genie; Genie space in story DF-21"}
