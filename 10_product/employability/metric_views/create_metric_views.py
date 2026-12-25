@@ -1,4 +1,4 @@
-"""Create or replace the metric views of graduate_employability (story DF-18, second part).
+"""Create or replace the metric views of employability (story DF-18, second part).
 
 Each metric_*.yaml file in this folder is a Unity Catalog metric view definition (YAML specification 1.1).
 ${catalog} and ${schema} are replaced with the values of the target, then the view is created with

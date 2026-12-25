@@ -24,15 +24,15 @@ variables:
 
 resources:
   dashboards:
-    graduate_employability:
+    employability:
       display_name: "Graduate employability (EPA and Eurostat)"
-      file_path: ./dashboards/graduate_employability.lvdash.json
+      file_path: ./dashboards/employability.lvdash.json
       warehouse_id: ${var.warehouse_id}
       embed_credentials: false   # each viewer uses their own permissions; shared only inside the account
   jobs:
-    graduate_employability_ingest:
-      name: graduate_employability_ingest
-      description: Downloads the public sources of graduate_employability, refreshes the pipeline, creates the metric views and cleans superseded downloads.
+    employability_ingest:
+      name: employability_ingest
+      description: Downloads the public sources of employability, refreshes the pipeline, creates the metric views and cleans superseded downloads.
       tasks:
         - task_key: ingest_sources
           environment_key: default
@@ -47,7 +47,7 @@ resources:
           depends_on:
             - task_key: ingest_sources
           pipeline_task:
-            pipeline_id: ${resources.pipelines.graduate_employability_bronze.id}
+            pipeline_id: ${resources.pipelines.employability_bronze.id}
         - task_key: create_metric_views
           depends_on:
             - task_key: refresh_bronze
@@ -87,8 +87,8 @@ resources:
         pause_status: PAUSED                       # switched on after the first manual run
 
   pipelines:
-    graduate_employability_bronze:
-      name: graduate_employability_bronze
+    employability_bronze:
+      name: employability_bronze
       catalog: ${var.catalog}
       schema: ${var.schema}
       serverless: true

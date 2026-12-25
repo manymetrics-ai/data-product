@@ -43,7 +43,7 @@ flowchart LR
     INE["INE · EPA<br/>API, trimestral y anual"]
     EUR["Eurostat · edat_lfse_24<br/>API"]
   end
-  subgraph P["Producto de datos: graduate_employability"]
+  subgraph P["Producto de datos: employability"]
     C["Contratos de datos (ODCS)<br/>y ficha de producto (ODPS)"]
     Q["Controles de calidad<br/>y cuarentena"]
     M["Metric views<br/>una definición por cifra"]
@@ -70,7 +70,7 @@ flowchart LR
   end
   CI --> BUN["Bundle · 90_deploy/databricks.yml"]
   subgraph DBX["Databricks · Unity Catalog"]
-    JOB["Job graduate_employability_ingest"]
+    JOB["Job employability_ingest"]
     T1["ingest_sources"] --> VOL[("Volume de llegada<br/>respuesta + manifiesto")]
     VOL --> PIPE["Pipeline declarativo<br/>contrato como expectations"]
     PIPE --> QU[("quarantine_*")]
@@ -89,7 +89,7 @@ flowchart LR
 
 ## Informe
 
-[Empleabilidad con estudios superiores en España, diciembre de 2026 (PDF)](10_product/employability/report/graduate_employability_report_2026.pdf). Cada cifra sale de las metric views anteriores.
+[Empleabilidad con estudios superiores en España, diciembre de 2026 (PDF)](10_product/employability/report/employability_report_2026.pdf). Cada cifra sale de las metric views anteriores.
 
 ## Estructura
 

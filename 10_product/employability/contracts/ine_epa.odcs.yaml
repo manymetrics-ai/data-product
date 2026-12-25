@@ -1,7 +1,7 @@
 # Data contract (ODCS v3.2.0). Its quality rules are applied by the pipeline as the quality gate before Bronze.
 apiVersion: v3.2.0
 kind: DataContract
-id: graduate_employability_source_ine_epa
+id: employability_source_ine_epa
 name: INE Labour Force Survey rates
 version: 1.0.0
 status: active
@@ -12,7 +12,7 @@ description:
   usage: 'Source contract of the Bronze layer: its quality rules are the quality gate before Bronze.'
   limitations: 'Public aggregated statistics. Licence: CC BY 4.0, cite INE.'
 tags:
-- graduate_employability
+- employability
 - source
 - bronze
 servers:

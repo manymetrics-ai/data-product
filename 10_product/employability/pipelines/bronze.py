@@ -129,13 +129,13 @@ def stg_ine_series_values():
 
 
 @dlt.table(comment="INE rows that pass every rule of the quality gate",
-           table_properties={"product": "graduate_employability", "layer": "bronze"})
+           table_properties={"product": "employability", "layer": "bronze"})
 def bronze_ine_series_values():
     return dlt.read("stg_ine_series_values").where(F.size("failed_rules_name") == 0).drop("failed_rules_name")
 
 
 @dlt.table(comment="INE rows that fail at least one rule, with the failed rules",
-           table_properties={"product": "graduate_employability", "layer": "quarantine"})
+           table_properties={"product": "employability", "layer": "quarantine"})
 def quarantine_ine_series_values():
     return dlt.read("stg_ine_series_values").where(F.size("failed_rules_name") > 0)
 
@@ -148,12 +148,12 @@ def stg_eurostat_values():
 
 
 @dlt.table(comment="Eurostat rows that pass every rule of the quality gate",
-           table_properties={"product": "graduate_employability", "layer": "bronze"})
+           table_properties={"product": "employability", "layer": "bronze"})
 def bronze_eurostat_values():
     return dlt.read("stg_eurostat_values").where(F.size("failed_rules_name") == 0).drop("failed_rules_name")
 
 
 @dlt.table(comment="Eurostat rows that fail at least one rule, with the failed rules",
-           table_properties={"product": "graduate_employability", "layer": "quarantine"})
+           table_properties={"product": "employability", "layer": "quarantine"})
 def quarantine_eurostat_values():
     return dlt.read("stg_eurostat_values").where(F.size("failed_rules_name") > 0)

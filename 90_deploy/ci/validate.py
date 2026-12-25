@@ -90,11 +90,8 @@ for product in sorted(p for p in products_dir.iterdir() if p.is_dir()):
     card = load(card_path)
     for err in sorted(odps.iter_errors(card), key=str)[:5]:
         errors.append(f"{rel}/odps.yaml: not valid ODPS v1.1.0 at {err.json_path}: {err.message[:120]}")
-    # The folder may carry a short name chosen by the owner (10_product/employability),
-    # as long as the product id ends with it (graduate_employability).
-    pid = card.get("id") or ""
-    if pid != product.name and not pid.endswith("_" + product.name):
-        errors.append(f"{rel}/odps.yaml: id must match the folder name or end with _<folder name>")
+    if card.get("id") != product.name:
+        errors.append(f"{rel}/odps.yaml: id must match the folder name")
     props = {p.get("property"): p.get("value") or {} for p in card.get("customProperties", [])}
     for dim in dimensions:
         value = props.get(dim)

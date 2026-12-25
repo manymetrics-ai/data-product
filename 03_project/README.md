@@ -8,15 +8,15 @@ Last update: 2026-12-24. Effort is estimated in hours; a story is done when its 
 
 | Product | Done | Total | Progress |
 |---|---|---|---|
-| graduate_employability | 67 h (stories 1 to 14 and 17) | 81 h | 83 % |
+| employability | 67 h (stories 1 to 14 and 17) | 81 h | 83 % |
 | Insurance Data Product (planned) | 0 h | 46 h | 0 % |
 | All | 67 h | 127 h | 53 % |
 
-## graduate_employability
+## employability
 
 ```mermaid
 gantt
-  title graduate_employability
+  title employability
   dateFormat YYYY-MM-DD
   axisFormat %d/%m
   excludes 2026-12-25, 2027-01-01, 2027-01-06

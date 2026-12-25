@@ -17,18 +17,18 @@ def _csv(name):
 
 
 @dlt.table(comment="Education levels: ISCED 2011 groups as Eurostat codes them, with the INE label they map",
-           table_properties={"product": "graduate_employability", "layer": "gold"})
+           table_properties={"product": "employability", "layer": "gold"})
 def dim_education_level():
     return _csv("education_level.csv")
 
 
 @dlt.table(comment="Fields of education: ISCED-F 2013 broad fields, with the INE label they map",
-           table_properties={"product": "graduate_employability", "layer": "gold"})
+           table_properties={"product": "employability", "layer": "gold"})
 def dim_field_of_education():
     return _csv("field_of_education.csv")
 
 
 @dlt.table(comment="Territories: Eurostat country codes, with the INE territory code",
-           table_properties={"product": "graduate_employability", "layer": "gold"})
+           table_properties={"product": "employability", "layer": "gold"})
 def dim_territory():
     return _csv("territory.csv")

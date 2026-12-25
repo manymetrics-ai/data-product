@@ -1,4 +1,4 @@
-"""Gold facts of graduate_employability, built to the output contract (contracts/output_gold.odcs.yaml).
+"""Gold facts of employability, built to the output contract (contracts/output_gold.odcs.yaml).
 
 Three facts, one per grain, never mixed (decisions of the data review, owner's note section 8.4):
   - fct_labour_rates_quarterly: EPA quarterly rates by education level (current data)
@@ -15,7 +15,7 @@ from pyspark.sql import functions as F
 
 CONTRACTS = os.path.join(os.path.dirname(spark.conf.get("source_dir")), "contracts")  # noqa: F821
 RULE_ENGINE = "databricks-lakeflow-expectations"
-PROPS = {"product": "graduate_employability", "layer": "gold"}
+PROPS = {"product": "employability", "layer": "gold"}
 DERIVATION = "activity_rate_pct * (1 - unemployment_rate_pct / 100)"
 
 

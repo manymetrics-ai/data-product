@@ -1,4 +1,4 @@
-# Sources of graduate_employability. Verified by API on 2026-12-23 (story DF-8 and DF-11).
+# Sources of employability. Verified by API on 2026-12-23 (story DF-8 and DF-11).
 sources:
   - source_name: ine_epa_employment_rate_quarterly
     publisher: INE

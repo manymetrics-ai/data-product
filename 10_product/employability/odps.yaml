@@ -2,8 +2,8 @@
 # The ten dimensions are declared as custom properties, each with status and evidence.
 apiVersion: v1.1.0
 kind: DataProduct
-id: graduate_employability
-name: graduate_employability
+id: employability
+name: employability
 version: 0.2.0
 status: draft
 domain: labour_market
@@ -35,16 +35,16 @@ context:
 inputPorts:
   - name: ine_epa
     version: 1.0.0
-    contractId: graduate_employability_source_ine_epa
+    contractId: employability_source_ine_epa
   - name: eurostat_edat_lfse_24
     version: 1.0.0
-    contractId: graduate_employability_source_eurostat_edat_lfse_24
+    contractId: employability_source_eurostat_edat_lfse_24
 outputPorts:
   - name: gold
     description: Gold dimensions and facts
     type: tables
     version: 1.0.0
-    contractId: graduate_employability_output
+    contractId: employability_output
 team:
   name: manymetrics.ai
 support:

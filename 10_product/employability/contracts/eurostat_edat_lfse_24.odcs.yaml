@@ -1,7 +1,7 @@
 # Data contract (ODCS v3.2.0). Its quality rules are applied by the pipeline as the quality gate before Bronze.
 apiVersion: v3.2.0
 kind: DataContract
-id: graduate_employability_source_eurostat_edat_lfse_24
+id: employability_source_eurostat_edat_lfse_24
 name: Eurostat employment rates of recent graduates
 version: 1.0.0
 status: active
@@ -11,7 +11,7 @@ description:
   usage: 'Source contract of the Bronze layer: its quality rules are the quality gate before Bronze.'
   limitations: 'Public aggregated statistics. Licence: Eurostat reuse policy, acknowledgement required.'
 tags:
-- graduate_employability
+- employability
 - source
 - bronze
 servers:

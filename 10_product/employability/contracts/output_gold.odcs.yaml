@@ -2,7 +2,7 @@
 # Facts are contract-first: they are built in story DF-18 and must meet this contract.
 apiVersion: v3.2.0
 kind: DataContract
-id: graduate_employability_output
+id: employability_output
 name: Graduate employability (Gold)
 version: 1.0.0
 status: draft
@@ -15,7 +15,7 @@ description:
   limitations: Public aggregated statistics, not official statistics. SIIU (by degree) is not included until its download
     is enabled.
 tags:
-- graduate_employability
+- employability
 - output
 - gold
 servers:

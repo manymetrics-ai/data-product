@@ -59,7 +59,7 @@ def _eurostat_metadata():
 
 
 @dlt.table(comment="INE EPA rates with common codes: one row per indicator, period, sex, age group, level and field",
-           table_properties={"product": "graduate_employability", "layer": "silver"})
+           table_properties={"product": "employability", "layer": "silver"})
 @dlt.expect_all({
     "education_level_mapped": "education_level_code IS NOT NULL",
     "field_of_education_mapped": "field_of_education_code IS NOT NULL",
@@ -87,7 +87,7 @@ def silver_ine_epa_rates():
 
 
 @dlt.table(comment="Eurostat employment rates of recent graduates with common codes",
-           table_properties={"product": "graduate_employability", "layer": "silver"})
+           table_properties={"product": "employability", "layer": "silver"})
 @dlt.expect_all({
     "education_level_mapped": "education_level_code IS NOT NULL",
     "territory_mapped": "territory_code IS NOT NULL",
