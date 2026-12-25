@@ -16,7 +16,7 @@ variables:
     description: Landing Volume (files as downloaded, before bronze)
   housekeeping_dry_run:
     description: "true lists what housekeeping would delete; false deletes (authorised by the owner on 2026-12-25)"
-    default: "true"
+    default: "false"
   warehouse_id:
     description: SQL warehouse that runs the dashboard queries
     lookup:
