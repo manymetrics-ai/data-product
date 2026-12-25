@@ -115,3 +115,32 @@ findings:
     control_sql: >-
       SELECT MEASURE(employment_gap_spain_eu_pct) FROM workspace.prueba.metric_recent_graduates_employment_annual
       WHERE education_level_code = 'ED3_4' AND years_since_graduation_code = 'Y1-3' AND reference_period_code = '2025'
+# Series behind the charts of the executive deck (2026-12-25). Same control queries as the findings above, all rows.
+chart_series:
+  - id: S1
+    for: H4
+    label: "Ventaja de los estudios superiores, puntos de empleo, por edad (2026-Q3)"
+    values: {Y20T24: 16.44, Y25T29: 7.92, Y30T34: 7.06, Y35T39: 6.42, Y40T44: 6.11, Y45T49: 6.46, Y50T54: 7.41, Y55T64: 10.44}
+    control_sql: same as H4
+  - id: S2
+    for: H5
+    label: "Tasa de empleo calculada por campo de formación, 16 años o más (2025)"
+    values: {"06": 81.72, "08": 76.51, "04": 73.26, "07": 72.58, "05": 72.23, "03": 70.60, "09": 70.46, "10": 67.53, "01": 66.57, "02": 62.54}
+    control_sql: >-
+      SELECT field_of_education_code, MEASURE(employment_rate_pct) FROM workspace.prueba.metric_labour_rates_by_field_annual
+      WHERE territory_code = 'ES' AND sex_code = 'T' AND reference_period_code = '2025' AND age_group_code = 'Y-GE16' GROUP BY ALL
+  - id: S3
+    for: H6
+    label: "Mujeres menos hombres, puntos de empleo, por campo (2025)"
+    values: {"06": -5.62, "08": -5.08, "02": -5.04, "10": -4.99, "09": -3.31, "04": -2.53, "05": -1.68, "01": -1.19, "07": 0.50, "03": 3.76}
+    control_sql: >-
+      SELECT field_of_education_code, MEASURE(employment_gap_women_men_pct) FROM workspace.prueba.metric_labour_rates_by_field_annual
+      WHERE territory_code = 'ES' AND reference_period_code = '2025' AND age_group_code = 'Y-GE16' GROUP BY ALL
+  - id: S4
+    for: H7
+    label: "España menos UE-27, titulados recientes con estudios superiores, puntos (Y1-3)"
+    values: {"2016": -9.6, "2017": -7.3, "2018": -7.1, "2019": -7.9, "2020": -7.8, "2021": -10.0, "2022": -4.2, "2023": -5.3, "2024": -3.5, "2025": -0.8}
+    caveats: ["2021: ruptura de serie", "España 2022 a 2025: la definición difiere"]
+    control_sql: >-
+      SELECT reference_period_code, MEASURE(employment_gap_spain_eu_pct) FROM workspace.prueba.metric_recent_graduates_employment_annual
+      WHERE education_level_code = 'ED5-8' AND years_since_graduation_code = 'Y1-3' GROUP BY ALL ORDER BY 1
