@@ -33,6 +33,64 @@ SIIU follows each graduating cohort for four years, so it always lags. It is alw
 4. Metric views define each figure once. They feed an AI/BI dashboard and a Genie space.
 5. Every pull request runs the checks in `90_deploy/ci`: naming convention, glossary, data contracts and the ten dimensions of each product card.
 
+## Architecture
+
+Strategic view: where the data comes from, what the product guarantees and who uses it.
+
+```mermaid
+flowchart LR
+  subgraph S["Public sources"]
+    INE["INE · EPA<br/>API, quarterly and annual"]
+    EUR["Eurostat · edat_lfse_24<br/>API"]
+  end
+  subgraph P["Data product: graduate_employability"]
+    C["Data contracts (ODCS)<br/>and product card (ODPS)"]
+    Q["Quality gates<br/>and quarantine"]
+    M["Metric views<br/>one definition per figure"]
+  end
+  subgraph U["Who uses it"]
+    D["AI/BI dashboard"]
+    G["Genie: questions in Spanish"]
+    R["Report and public page"]
+  end
+  INE --> C
+  EUR --> C
+  C --> Q --> M
+  M --> D
+  M --> G
+  M --> R
+```
+
+Technical view: how it runs in Databricks and how every change is checked.
+
+```mermaid
+flowchart LR
+  subgraph GH["GitHub"]
+    PR["Pull request"] --> CI["CI · 90_deploy/ci<br/>naming, glossary, contracts,<br/>product card, measures"]
+  end
+  CI --> BUN["Bundle · 90_deploy/databricks.yml"]
+  subgraph DBX["Databricks · Unity Catalog"]
+    JOB["Job graduate_employability_ingest"]
+    T1["ingest_sources"] --> VOL[("Volume landing<br/>raw response + manifest")]
+    VOL --> PIPE["Declarative pipeline<br/>contract as expectations"]
+    PIPE --> QU[("quarantine_*")]
+    PIPE --> B[("Bronze · bronze_*")] --> SI[("Silver · silver_*")] --> GO[("Gold · dim_* / fct_*")]
+    GO --> MV["Metric views · metric_*"]
+    MV --> GEN["Genie"]
+    MV --> DASH["AI/BI"]
+    HK["housekeeping<br/>keeps last 13 good downloads"] -.-> VOL
+    JOB --> T1
+    JOB --> PIPE
+    JOB --> MV
+    JOB --> HK
+  end
+  BUN --> JOB
+```
+
+## Report
+
+[Graduate employability in Spain, December 2026 (PDF, in Spanish)](10_products/graduate_employability/report/graduate_employability_report_2026.pdf). Every figure comes from the metric views above.
+
 ## Repository layout
 
 | Folder | Contents |
