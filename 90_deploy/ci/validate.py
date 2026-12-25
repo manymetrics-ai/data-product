@@ -73,6 +73,9 @@ for mv in sorted((ROOT / "10_products").glob("*/metric_views/*.yaml")):
     for m in d.get("measures", []) or []:
         if not m.get("comment") and m.get("name") != "row_cnt":
             errors.append(f"{rel}: measure '{m.get('name')}' needs a comment")
+        expr = str(m.get("expr", ""))
+        if expr.count("(") != expr.count(")"):
+            errors.append(f"{rel}: measure '{m.get('name')}' has unbalanced parentheses")
 
 # 1 and 3. Products
 products_dir = ROOT / "10_products"
