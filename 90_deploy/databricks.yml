@@ -5,7 +5,7 @@ bundle:
 
 sync:
   paths:
-    - ../10_products
+    - ../10_product
 
 variables:
   catalog:
@@ -37,10 +37,10 @@ resources:
         - task_key: ingest_sources
           environment_key: default
           spark_python_task:
-            python_file: ../10_products/graduate_employability/ingest/ingest_sources.py
+            python_file: ../10_product/employability/ingest/ingest_sources.py
             parameters:
               - --sources
-              - ${workspace.file_path}/10_products/graduate_employability/ingest/sources.yaml
+              - ${workspace.file_path}/10_product/employability/ingest/sources.yaml
               - --landing
               - /Volumes/${var.catalog}/${var.schema}/${var.landing_volume}
         - task_key: refresh_bronze
@@ -53,10 +53,10 @@ resources:
             - task_key: refresh_bronze
           environment_key: default
           spark_python_task:
-            python_file: ../10_products/graduate_employability/metric_views/create_metric_views.py
+            python_file: ../10_product/employability/metric_views/create_metric_views.py
             parameters:
               - --dir
-              - ${workspace.file_path}/10_products/graduate_employability/metric_views
+              - ${workspace.file_path}/10_product/employability/metric_views
               - --catalog
               - ${var.catalog}
               - --schema
@@ -66,12 +66,12 @@ resources:
             - task_key: refresh_bronze
           environment_key: default
           spark_python_task:
-            python_file: ../10_products/graduate_employability/housekeeping/housekeeping.py
+            python_file: ../10_product/employability/housekeeping/housekeeping.py
             parameters:
               - --landing
               - /Volumes/${var.catalog}/${var.schema}/${var.landing_volume}
               - --config
-              - ${workspace.file_path}/10_products/graduate_employability/housekeeping/protected.yaml
+              - ${workspace.file_path}/10_product/employability/housekeeping/protected.yaml
               - --dry-run
               - ${var.housekeeping_dry_run}
       environments:
@@ -92,19 +92,19 @@ resources:
       catalog: ${var.catalog}
       schema: ${var.schema}
       serverless: true
-      root_path: ../10_products/graduate_employability/pipelines
+      root_path: ../10_product/employability/pipelines
       libraries:
         - file:
-            path: ../10_products/graduate_employability/pipelines/bronze.py
+            path: ../10_product/employability/pipelines/bronze.py
         - file:
-            path: ../10_products/graduate_employability/pipelines/gold_dims.py
+            path: ../10_product/employability/pipelines/gold_dims.py
         - file:
-            path: ../10_products/graduate_employability/pipelines/silver.py
+            path: ../10_product/employability/pipelines/silver.py
         - file:
-            path: ../10_products/graduate_employability/pipelines/gold_facts.py
+            path: ../10_product/employability/pipelines/gold_facts.py
       configuration:
         landing_path: /Volumes/${var.catalog}/${var.schema}/${var.landing_volume}
-        source_dir: ${workspace.file_path}/10_products/graduate_employability/pipelines
+        source_dir: ${workspace.file_path}/10_product/employability/pipelines
 
 targets:
   dev:

@@ -10,7 +10,7 @@ Open data products built on Databricks Free Edition, with data contracts, qualit
 
 | Folder | Product | Question it answers | Status |
 |---|---|---|---|
-| `10_products/graduate_employability` | Graduate employability | How do people with higher education fare in the labour market in Spain, by education level and field, and how does Spain compare with the EU? | In progress (first wave) |
+| `10_product/employability` | Graduate employability | How do people with higher education fare in the labour market in Spain, by education level and field, and how does Spain compare with the EU? | In progress (first wave) |
 
 ## Data sources
 
@@ -89,7 +89,7 @@ flowchart LR
 
 ## Report
 
-[Graduate employability in Spain, December 2026 (PDF, in Spanish)](10_products/graduate_employability/report/graduate_employability_report_2026.pdf). Every figure comes from the metric views above.
+[Graduate employability in Spain, December 2026 (PDF, in Spanish)](10_product/employability/report/graduate_employability_report_2026.pdf). Every figure comes from the metric views above.
 
 ## Repository layout
 
@@ -99,7 +99,7 @@ flowchart LR
 | `01_glossary` | Shared glossary (English and Spanish) used by every product |
 | `02_ai_inventory` | AI systems used in the prototypes, with their risk classification |
 | `03_project` | Backlog, schedule (Gantt) and progress of each product |
-| `10_products` | One folder per data product: product card (ODPS), contracts (ODCS), pipelines and metric views |
+| `10_product` | One folder per data product: product card (ODPS), contracts (ODCS), pipelines and metric views |
 | `90_deploy` | Declarative Automation Bundles and the CI checks |
 
 ## Standards

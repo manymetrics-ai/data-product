@@ -59,7 +59,7 @@ for term in glossary.get("terms", []):
 
 # 6. Metric views: file name with the metric_ prefix, valid YAML 1.1, source is a gold fact
 mv_prefix = naming.get("metric_view_prefix", "metric_")
-for mv in sorted((ROOT / "10_products").glob("*/metric_views/*.yaml")):
+for mv in sorted((ROOT / "10_product").glob("*/metric_views/*.yaml")):
     rel = mv.relative_to(ROOT)
     if not mv.stem.startswith(mv_prefix) or not name_re.match(mv.stem):
         errors.append(f"{rel}: metric view name must start with '{mv_prefix}' and follow the naming convention")
@@ -78,7 +78,7 @@ for mv in sorted((ROOT / "10_products").glob("*/metric_views/*.yaml")):
             errors.append(f"{rel}: measure '{m.get('name')}' has unbalanced parentheses")
 
 # 1 and 3. Products
-products_dir = ROOT / "10_products"
+products_dir = ROOT / "10_product"
 for product in sorted(p for p in products_dir.iterdir() if p.is_dir()):
     rel = product.relative_to(ROOT)
     if not name_re.match(product.name):
@@ -90,8 +90,11 @@ for product in sorted(p for p in products_dir.iterdir() if p.is_dir()):
     card = load(card_path)
     for err in sorted(odps.iter_errors(card), key=str)[:5]:
         errors.append(f"{rel}/odps.yaml: not valid ODPS v1.1.0 at {err.json_path}: {err.message[:120]}")
-    if card.get("id") != product.name:
-        errors.append(f"{rel}/odps.yaml: id must match the folder name")
+    # The folder may carry a short name chosen by the owner (10_product/employability),
+    # as long as the product id ends with it (graduate_employability).
+    pid = card.get("id") or ""
+    if pid != product.name and not pid.endswith("_" + product.name):
+        errors.append(f"{rel}/odps.yaml: id must match the folder name or end with _<folder name>")
     props = {p.get("property"): p.get("value") or {} for p in card.get("customProperties", [])}
     for dim in dimensions:
         value = props.get(dim)

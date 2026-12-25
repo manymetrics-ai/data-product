@@ -10,7 +10,7 @@ Productos de datos abiertos construidos en Databricks Free Edition, con contrato
 
 | Carpeta | Producto | Pregunta que responde | Estado |
 |---|---|---|---|
-| `10_products/graduate_employability` | Empleabilidad de titulados | Cómo les va en el mercado laboral a las personas con estudios superiores en España, por nivel y campo de formación, y cómo está España frente a la UE | En construcción (primera oleada) |
+| `10_product/employability` | Empleabilidad de titulados | Cómo les va en el mercado laboral a las personas con estudios superiores en España, por nivel y campo de formación, y cómo está España frente a la UE | En construcción (primera oleada) |
 
 ## Fuentes
 
@@ -89,7 +89,7 @@ flowchart LR
 
 ## Informe
 
-[Empleabilidad con estudios superiores en España, diciembre de 2026 (PDF)](10_products/graduate_employability/report/graduate_employability_report_2026.pdf). Cada cifra sale de las metric views anteriores.
+[Empleabilidad con estudios superiores en España, diciembre de 2026 (PDF)](10_product/employability/report/graduate_employability_report_2026.pdf). Cada cifra sale de las metric views anteriores.
 
 ## Estructura
 
@@ -99,7 +99,7 @@ flowchart LR
 | `01_glossary` | Glosario común (inglés y español) para todos los productos |
 | `02_ai_inventory` | Sistemas de IA de los prototipos con su clasificación de riesgo |
 | `03_project` | Backlog, cronograma (Gantt) y avance de cada producto |
-| `10_products` | Una carpeta por producto: ficha (ODPS), contratos (ODCS), pipelines y metric views |
+| `10_product` | Una carpeta por producto: ficha (ODPS), contratos (ODCS), pipelines y metric views |
 | `90_deploy` | Declarative Automation Bundles y comprobaciones de la CI |
 
 ## Estándares
