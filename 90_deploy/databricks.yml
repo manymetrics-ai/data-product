@@ -70,6 +70,8 @@ resources:
             parameters:
               - --landing
               - /Volumes/${var.catalog}/${var.schema}/${var.landing_volume}
+              - --config
+              - ${workspace.file_path}/10_products/graduate_employability/housekeeping/protected.yaml
               - --dry-run
               - ${var.housekeeping_dry_run}
       environments:

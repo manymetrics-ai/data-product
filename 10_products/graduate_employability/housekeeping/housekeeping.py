@@ -14,6 +14,7 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 
 import yaml
 
@@ -36,43 +37,50 @@ def plan(runs, today, protected=()):
     return [p for p in delete if p not in keep_always and not any(p.startswith(x) for x in protected)]
 
 
-def _dbutils():
-    from databricks.sdk.runtime import dbutils  # available in Databricks jobs
-    return dbutils
-
-
-def _manifest_ok(fs, run_path):
+def _manifest_ok(run_path):
     try:
-        return bool(json.loads(fs.head(run_path.rstrip("/") + "/manifest.json", 65536)).get("ok"))
+        with open(os.path.join(run_path, "manifest.json")) as f:
+            return bool(json.load(f).get("ok"))
     except Exception:  # no manifest or unreadable: the run failed
         return False
 
 
+def _remove(path):
+    if os.path.isdir(path):
+        shutil.rmtree(path)
+    else:
+        os.remove(path)
+
+
 def main():
+    # Volumes are mounted as normal folders in Databricks jobs, the same way ingest_sources.py writes them.
+    # The config path comes as a parameter: __file__ is not defined in a Databricks Python task.
     ap = argparse.ArgumentParser()
     ap.add_argument("--landing", required=True)
+    ap.add_argument("--config", required=True)
     ap.add_argument("--dry-run", default="true")
     args = ap.parse_args()
     dry = args.dry_run.lower() != "false"
-    cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "protected.yaml")
-    cfg = yaml.safe_load(open(cfg_path)) or {}
-    protected = [p for p in (cfg.get("protected_paths") or [])]
-    fs = _dbutils().fs
+    with open(args.config) as f:
+        cfg = yaml.safe_load(f) or {}
+    protected = list(cfg.get("protected_paths") or [])
     today = dt.date.today()
-    to_delete = [p for p in (cfg.get("one_off_delete") or []) if not any(p.startswith(x) for x in protected)]
-    for src in fs.ls(args.landing):
-        if not src.isDir():
+    to_delete = [p for p in (cfg.get("one_off_delete") or [])
+                 if os.path.exists(p) and not any(p.startswith(x) for x in protected)]
+    for src in sorted(os.listdir(args.landing)):
+        src_path = os.path.join(args.landing, src)
+        if not os.path.isdir(src_path):
             continue
-        runs = [{"name": r.name.rstrip("/"), "path": r.path, "ok": _manifest_ok(fs, r.path)}
-                for r in fs.ls(src.path) if r.isDir()]
+        runs = [{"name": r, "path": os.path.join(src_path, r), "ok": _manifest_ok(os.path.join(src_path, r))}
+                for r in sorted(os.listdir(src_path)) if os.path.isdir(os.path.join(src_path, r))]
         to_delete += plan(runs, today, protected)
     print(f"housekeeping mode={'dry-run' if dry else 'delete'} items={len(to_delete)}")
     for p in to_delete:
         print(("WOULD DELETE " if dry else "DELETE ") + p)
         if not dry:
             try:
-                fs.rm(p, recurse=True)
-            except Exception as e:  # already gone or not found: report and continue
+                _remove(p)
+            except Exception as e:  # already gone: report and continue
                 print(f"SKIP {p}: {e}")
 
 
