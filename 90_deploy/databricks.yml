@@ -14,6 +14,9 @@ variables:
     description: Schema that holds the landing Volume
   landing_volume:
     description: Landing Volume (files as downloaded, before bronze)
+  housekeeping_dry_run:
+    description: "true lists what housekeeping would delete; false deletes (authorised by the owner on 2026-12-25)"
+    default: "true"
   warehouse_id:
     description: SQL warehouse that runs the dashboard queries
     lookup:
@@ -29,7 +32,7 @@ resources:
   jobs:
     graduate_employability_ingest:
       name: graduate_employability_ingest
-      description: Downloads the public sources of graduate_employability, refreshes the pipeline and creates the metric views.
+      description: Downloads the public sources of graduate_employability, refreshes the pipeline, creates the metric views and cleans superseded downloads.
       tasks:
         - task_key: ingest_sources
           environment_key: default
@@ -58,6 +61,17 @@ resources:
               - ${var.catalog}
               - --schema
               - ${var.schema}
+        - task_key: housekeeping
+          depends_on:
+            - task_key: refresh_bronze
+          environment_key: default
+          spark_python_task:
+            python_file: ../10_products/graduate_employability/housekeeping/housekeeping.py
+            parameters:
+              - --landing
+              - /Volumes/${var.catalog}/${var.schema}/${var.landing_volume}
+              - --dry-run
+              - ${var.housekeeping_dry_run}
       environments:
         - environment_key: default
           spec:

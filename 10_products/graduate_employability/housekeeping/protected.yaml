@@ -1,0 +1,11 @@
+# Housekeeping configuration (rule 9 of the prototypes guidelines).
+# protected_paths: files or folders never deleted, e.g. source documents behind published figures.
+protected_paths: []
+# one_off_delete: leftovers removed once (authorised by the owner on 2026-12-25).
+one_off_delete:
+  - /Volumes/workspace/prueba/llegada/prueba.csv
+  - /Volumes/workspace/prueba/llegada/eurostat_recent_graduates_employment/20261223/_manifest.json
+  - /Volumes/workspace/prueba/llegada/ine_epa_activity_rate_by_field/20261223/_manifest.json
+  - /Volumes/workspace/prueba/llegada/ine_epa_unemployment_rate_by_field/20261223/_manifest.json
+  - /Volumes/workspace/prueba/llegada/ine_epa_employment_rate_quarterly/20261223/_manifest.json
+  - /Volumes/workspace/prueba/llegada/ine_epa_unemployment_rate_quarterly/20261223/_manifest.json
