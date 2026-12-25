@@ -68,7 +68,7 @@ flowchart LR
   subgraph GH["GitHub"]
     PR["Pull request"] --> CI["CI · 90_deploy/ci<br/>naming, glossary, contracts,<br/>product card, measures"]
   end
-  CI --> BUN["Bundle · 90_deploy/databricks.yml"]
+  CI -- "merge, then manual deploy:<br/>databricks bundle deploy" --> BUN["Bundle · 90_deploy/databricks.yml"]
   subgraph DBX["Databricks · Unity Catalog"]
     JOB["Job employability_ingest"]
     T1["ingest_sources"] --> VOL[("Volume landing<br/>raw response + manifest")]
